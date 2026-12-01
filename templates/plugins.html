@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>插件生态与原生插槽 — Reeve</title>
+  <meta name="description" content="探索 Reeve 原生声明式插件生态：85 款官方内置工具插件与液态玻璃主题、7 大原生界面插件槽协议、/create 对话创造模式与官方插件开发 AI 技能包（Skills）。" />
+  <link rel="canonical" href="https://usereeve.si/plugins.html" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="stylesheet" href="./styles.css?v=20261201-5" />
+</head>
+<body data-page="plugins">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="page-grid-bg" aria-hidden="true"></div>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <!-- Floating Island Navigation -->
+  <div class="navbar-wrap">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="./index.html" class="brand" aria-label="Reeve Home">
+          <img class="brand-icon brand-mark-dark" src="./assets/reeve-mark-dark.png" alt="Reeve" width="24" height="24" />
+          <img class="brand-icon brand-mark-light" src="./assets/reeve-mark-light.png" alt="Reeve" width="24" height="24" />
+          <span>Reeve</span>
+          <span class="version-chip">v0.1.030</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+          <a href="./index.html" data-i18n="nav.home">首页</a>
+          <a href="./harness.html" data-i18n="nav.harness">Harness</a>
+          <a href="./plugins.html" class="active" data-i18n="nav.plugins">插件生态</a>
+          <a href="./docs.html" data-i18n="nav.docs">使用文档</a>
+          <a href="./download.html" data-i18n="nav.download">下载</a>
+          <a href="https://github.com/MokitaStark/reeve-releases/issues" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.feedback">反馈</span><span class="nav-ext-arrow" aria-hidden="true">↗</span></a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="icon-btn" href="https://github.com/MokitaStark/reeve-plugins" target="_blank" rel="noopener noreferrer" aria-label="Official Plugins Repository" title="MokitaStark/reeve-plugins">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+          </a>
+          <button class="icon-btn" id="langToggle" type="button" aria-label="Switch Language">EN</button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <a class="btn btn-primary btn-sm" href="./download.html" data-i18n="nav.cta">下载 v0.1.030</a>
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <!-- Subpage Hero -->
+    <section class="subpage-hero">
+      <div class="container">
+        <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap;">
+          <div class="subpage-hero-inner">
+            <span class="eyebrow">OFFICIAL PLUGIN ECOSYSTEM · CONTRACT V1 · NPM COMPATIBLE</span>
+            <h1 class="subpage-title">
+              <span class="hero-title-main" data-i18n="plg.title1">零 WebView 原生插件生态，</span><br />
+              <span class="hero-title-muted" data-i18n="plg.title2">85 款官方扩展、统一授权与 npm 兼容。</span>
+            </h1>
+            <p class="subpage-desc" data-i18n-html="plg.desc">
+              每个插件运行在独立的 JSON-Line 子进程中，返回声明式原生 UI 节点树直连 Reeve 桌面端。<strong>85 款官方插件保持零 <code>node_modules</code> 极速离线</strong>，同时第三方生态全面兼容 <strong><code>npm:</code> 包安装与构建脚本审批</strong>，配备统一 OAuth/CLI 授权保险箱、权限风险预审批与 SHA-256 验签、原子回滚、双语预览画廊与 <code>reeve plugin</code> 官方 CLI。
+            </p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="https://github.com/MokitaStark/reeve-plugins" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="plg.repoBtn">查看官方插件仓库 →</a>
+            <a href="./docs.html#plugin-dev" class="btn btn-secondary" data-i18n="plg.docBtn">插件开发指南</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official 85 Extensions Searchable Catalog -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:24px;">
+          <span class="eyebrow">NEWLY SHIPPED · DESIGN &amp; ENGINEERING GOVERNANCE</span>
+          <h2 class="section-title" data-i18n="plg.newTitle">全新研发：4 款高阶设计工程与代码治理官方插件</h2>
+          <p class="section-desc" data-i18n="plg.newDesc">
+            面向 AI 设计工程师与大型代码库的零依赖本地离线治理工具包，点击任意卡片即可查看暴露工具、插槽与权限详情。
+          </p>
+        </div>
+
+        <div class="new-plugins-strip reveal">
+          <article class="new-plugin-spotlight" data-open-plugin="design-engineer-kit" tabindex="0" role="button" aria-label="Design Engineer Kit">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                <div class="plugin-icon-box"><img src="./assets/plugin-icons/design-engineer-kit.svg" alt="Design Engineer Kit" /></div>
+                <span class="mono" style="font-size:11px; color:var(--accent); overflow:hidden; text-overflow:ellipsis;">design-engineer-kit</span>
+              </div>
+              <span class="tag tag-green">config</span>
+            </div>
+            <div data-lang-block="zh">
+              <h3>设计工程规范套件</h3>
+              <p>零进程开销纯声明式套件，内置 Design DNA 初始化、UI 质感打磨、WCAG 无障碍修复与多视角 UX 评审 4 套 Skills + 输入框快捷条。</p>
+            </div>
+            <div data-lang-block="en" hidden>
+              <h3>Design Engineer Kit</h3>
+              <p>Zero-overhead declarative kit bundling 4 Skills (Design DNA, UI polish, WCAG a11y, UX critique) plus composer dock shortcuts.</p>
+            </div>
+            <div class="plugin-card-footer">
+              <span class="mono">4 skills · 2 slots</span>
+              <div class="plugin-card-actions">
+                <span class="plugin-card-more" data-i18n="plg.viewDetail">详情</span>
+                <button type="button" class="plugin-install-mini" data-install-plugin="design-engineer-kit" data-i18n="plg.install">安装</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="new-plugin-spotlight" data-open-plugin="design-tokens" tabindex="0" role="button" aria-label="Design Tokens">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                <div class="plugin-icon-box"><img src="./assets/plugin-icons/design-tokens.svg" alt="Design Tokens" /></div>
+                <span class="mono" style="font-size:11px; color:var(--accent); overflow:hidden; text-overflow:ellipsis;">design-tokens</span>
+              </div>
+              <span class="tag tag-blue">worker</span>
+            </div>
+            <div data-lang-block="zh">
+              <h3>Design Tokens 治理与同步</h3>
+              <p>扫描 CSS / Tailwind / TSX / Vue 硬编码色值与非标尺寸漂移，将 <code>.reeve/design-tokens.json</code> 一键生成为 CSS / Tailwind v4 / SwiftUI。</p>
+            </div>
+            <div data-lang-block="en" hidden>
+              <h3>Design Tokens Governance</h3>
+              <p>Scans CSS/Tailwind/TSX/Vue for hardcoded color &amp; spacing drift and compiles <code>.reeve/design-tokens.json</code> to CSS / Tailwind v4 / SwiftUI.</p>
+            </div>
+            <div class="plugin-card-footer">
+              <span class="mono">tokens · drift audit</span>
+              <div class="plugin-card-actions">
+                <span class="plugin-card-more" data-i18n="plg.viewDetail">详情</span>
+                <button type="button" class="plugin-install-mini" data-install-plugin="design-tokens" data-i18n="plg.install">安装</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="new-plugin-spotlight" data-open-plugin="arch-lens" tabindex="0" role="button" aria-label="Architecture Lens">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                <div class="plugin-icon-box"><img src="./assets/plugin-icons/arch-lens.svg" alt="Arch Lens" /></div>
+                <span class="mono" style="font-size:11px; color:var(--accent); overflow:hidden; text-overflow:ellipsis;">arch-lens</span>
+              </div>
+              <span class="tag tag-blue">read-only</span>
+            </div>
+            <div data-lang-block="zh">
+              <h3>代码架构与依赖透视</h3>
+              <p>离线解析 JS/TS、Go、Python、Rust 模块依赖图，支持 Tarjan 循环依赖检测、变更影响半径（Blast Radius）与 Mermaid 图谱导出。</p>
+            </div>
+            <div data-lang-block="en" hidden>
+              <h3>Architecture &amp; Dep Lens</h3>
+              <p>Offline dependency graph analyzer for JS/TS, Go, Python, and Rust with Tarjan cycle detection, Blast Radius, and Mermaid export.</p>
+            </div>
+            <div class="plugin-card-footer">
+              <span class="mono">100% read-only</span>
+              <div class="plugin-card-actions">
+                <span class="plugin-card-more" data-i18n="plg.viewDetail">详情</span>
+                <button type="button" class="plugin-install-mini" data-install-plugin="arch-lens" data-i18n="plg.install">安装</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="new-plugin-spotlight" data-open-plugin="env-guard" tabindex="0" role="button" aria-label="Env Guard">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                <div class="plugin-icon-box"><img src="./assets/plugin-icons/env-guard.svg" alt="Env Guard" /></div>
+                <span class="mono" style="font-size:11px; color:var(--accent); overflow:hidden; text-overflow:ellipsis;">env-guard</span>
+              </div>
+              <span class="tag tag-amber">security</span>
+            </div>
+            <div data-lang-block="zh">
+              <h3>环境变量与密钥守卫</h3>
+              <p>跨语言比对 <code>.env*</code> 漂移与硬编码密钥风险、校验 <code>.gitignore</code> 防护并安全同步 <code>.env.example</code>，永不向模型暴露明文密钥。</p>
+            </div>
+            <div data-lang-block="en" hidden>
+              <h3>Env &amp; Secret Guard</h3>
+              <p>Detects <code>.env*</code> drift and hardcoded secrets, audits <code>.gitignore</code>, and syncs <code>.env.example</code> without exposing plaintext values.</p>
+            </div>
+            <div class="plugin-card-footer">
+              <span class="mono">zero-leak · offline</span>
+              <div class="plugin-card-actions">
+                <span class="plugin-card-more" data-i18n="plg.viewDetail">详情</span>
+                <button type="button" class="plugin-install-mini" data-install-plugin="env-guard" data-i18n="plg.install">安装</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-head" style="margin-bottom:28px;">
+          <span class="eyebrow">OFFICIAL REGISTRY</span>
+          <h2 class="section-title" data-i18n="plg.catTitle">全部 85 款官方内置插件与主题</h2>
+          <p class="section-desc" data-i18n="plg.catDesc">
+            数据同步自 Reeve 官方插件目录，涵盖 79 款自带原生右侧诊断面板、规范套件与矢量图标的官方插件及 6 套双模式液态玻璃渐变主题。点击任意应用卡片可查看完整详情。
+          </p>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="search-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="pluginSearchInput" class="search-input" type="search" data-i18n-placeholder="plg.searchPh" placeholder="搜索插件名称、ID、工具名、授权方式或能力（如 cloudflare、oauth、wrangler、arch-lens、a2ui）…" aria-label="Search plugins" />
+          </div>
+          <div class="plugin-quick-filters" id="pluginQuickFilters" aria-label="Capability Filters"></div>
+          <span class="catalog-count tabular" id="pluginMatchCount">85 / 85</span>
+        </div>
+
+        <div class="plugin-filter-bar" id="pluginCategoryBar" role="tablist" aria-label="Plugin Categories"></div>
+
+        <div class="plugin-cards-grid" id="officialPluginCards"></div>
+      </div>
+    </section>
+
+    <!-- Three Production Pillars of the Plugin Platform -->
+    <section class="section section-bordered" id="plugin-platform">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">SECURITY · NPM COMPATIBILITY · LIFECYCLE</span>
+          <h2 class="section-title" data-i18n="plg.archTitle">面向生产交付的插件平台三大能力底座</h2>
+          <p class="section-desc" data-i18n="plg.archDesc">
+            从安装前的权限与哈希门禁，到开发期的 npm 兼容、DevLink 热重载与自动化单测，再到运行时的 ctx.effect 自动回收与依赖治理，全面打通企业级插件生态闭环。
+          </p>
+        </div>
+
+        <div class="plugin-pillars-grid reveal" data-lang-block="zh">
+          <div class="bezel-shell">
+            <div class="eco-panel" style="height:100%;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <span class="mono" style="font-size:11px; color:var(--accent);">01 · SECURITY &amp; AUTH</span>
+                <span class="tag tag-green">Contract v1</span>
+              </div>
+              <h3 class="cell-title" style="font-size:16.5px;">安全契约、统一授权与原子回滚</h3>
+              <ul class="spec-list" style="margin:0;">
+                <li><span class="spec-check">✓</span><span><strong>平台统一授权保险箱</strong>：22 款官方云/协作插件支持 OAuth 2.0 PKCE 浏览器一键登录、9 种受控 CLI 本机会话复用与加密凭据注入，零明文密钥落盘。</span></li>
+                <li><span class="spec-check">✓</span><span><strong>安装前权限预审批 &amp; SHA-256</strong>：按低/中/高三级风险弹窗审批权限，所有市场包强校验 UTF-8 确定性 <code>SHA-256</code> 摘要与 <code>contractVersion: 1</code> 门禁。</span></li>
+                <li><span class="spec-check">✓</span><span><strong>声明式表单配置与原子回滚</strong>：<code>configSchema</code> 自动渲染原生配置项；每次升级保留备份快照，支持一键原子回滚并复核权限变化。</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bezel-shell">
+            <div class="eco-panel" style="height:100%;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <span class="mono" style="font-size:11px; color:var(--accent);">02 · NPM &amp; CLI TOOLCHAIN</span>
+                <span class="tag tag-blue">npm: ready</span>
+              </div>
+              <h3 class="cell-title" style="font-size:16.5px;">npm 包兼容与官方 CLI 工程流</h3>
+              <ul class="spec-list" style="margin:0;">
+                <li><span class="spec-check">✓</span><span><strong><code>npm:</code> 安装与供应链隔离</strong>：85 款官方插件坚持零 <code>node_modules</code> 离线极速启动；第三方插件兼容 <code>npm:</code> 安装，顶层 <code>preinstall/postinstall</code> 需显式审批，传递依赖默认 <code>--ignore-scripts</code>。</span></li>
+                <li><span class="spec-check">✓</span><span><strong><code>reeve plugin</code> 官方 CLI</strong>：内置 <code>create</code>（5 套零依赖脚手架含 <code>config-starter</code>）、<code>dev</code>（DevLink 源码监听热重载）、<code>verify</code>、<code>logs --follow</code> 与 <code>pack</code>。</span></li>
+                <li><span class="spec-check">✓</span><span><strong>脱敏日志环 &amp; <code>@reeve/plugin-test</code></strong>：Worker 保留最近 200 条脱敏内存日志环，配套官方测试 SDK 支持 Mock 与真实子进程 IPC 离线单测。</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bezel-shell">
+            <div class="eco-panel" style="height:100%;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <span class="mono" style="font-size:11px; color:var(--accent);">03 · RICH META &amp; LIFECYCLE</span>
+                <span class="tag tag-amber">ctx.effect</span>
+              </div>
+              <h3 class="cell-title" style="font-size:16.5px;">双语预览画廊、自动回收与依赖治理</h3>
+              <ul class="spec-list" style="margin:0;">
+                <li><span class="spec-check">✓</span><span><strong>双语与先看后装富详情</strong>：零代码执行静态读取最多 8 种 BCP-47 <code>locale/*.json</code>、<code>docs/DETAIL.md</code> 与静态预览图（含 SVG 净化与 4096px 解压炸弹护栏）。</span></li>
+                <li><span class="spec-check">✓</span><span><strong><code>ctx.effect</code> / <code>ctx.onDispose</code> 自动回收</strong>：停用、激活失败回滚或热重载时按 LIFO 逆序自动回收定时器与连接，单项异常隔离、超时兜底防泄漏。</span></li>
+                <li><span class="spec-check">✓</span><span><strong>声明式 <code>dependencies</code> 治理</strong>：支持 SemVer 区间、DFS 环路拦截（<code>409</code>）、缺失依赖等待态、停用/卸载反向 <code>DependedBy</code> 提醒与 Kahn 拓扑重启恢复。</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="plugin-pillars-grid reveal" data-lang-block="en" hidden>
+          <div class="bezel-shell">
+            <div class="eco-panel" style="height:100%;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <span class="mono" style="font-size:11px; color:var(--accent);">01 · SECURITY &amp; AUTH</span>
+                <span class="tag tag-green">Contract v1</span>
+              </div>
+              <h3 class="cell-title" style="font-size:16.5px;">Security Contract, Unified Auth &amp; Rollback</h3>
+              <ul class="spec-list" style="margin:0;">
+                <li><span class="spec-check">✓</span><span><strong>Unified Credential Vault</strong>: 22 official cloud &amp; collaboration plugins support browser OAuth 2.0 PKCE, 9 allowlisted local CLI session probes, and encrypted token injection—zero plaintext secrets on disk.</span></li>
+                <li><span class="spec-check">✓</span><span><strong>Pre-Install Approval &amp; SHA-256</strong>: Low/Medium/High permission risk consent dialogs, deterministic UTF-8 <code>SHA-256</code> integrity checks, and strict <code>contractVersion: 1</code> gating.</span></li>
+                <li><span class="spec-check">✓</span><span><strong>Config Forms &amp; Atomic Rollback</strong>: Declarative <code>configSchema</code> renders native settings forms; upgrades snapshot the prior version for one-click atomic rollback with permission re-checks.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bezel-shell">
+            <div class="eco-panel" style="height:100%;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <span class="mono" style="font-size:11px; color:var(--accent);">02 · NPM &amp; CLI TOOLCHAIN</span>
+                <span class="tag tag-blue">npm: ready</span>
+              </div>
+              <h3 class="cell-title" style="font-size:16.5px;">npm Compatibility &amp; Official CLI Workflow</h3>
+              <ul class="spec-list" style="margin:0;">
+                <li><span class="spec-check">✓</span><span><strong><code>npm:</code> Packages &amp; Supply-Chain Isolation</strong>: All 85 official built-ins stay zero-<code>node_modules</code> offline; third-party plugins support <code>npm:</code> installs with explicit build-script approval and transitive <code>--ignore-scripts</code>.</span></li>
+                <li><span class="spec-check">✓</span><span><strong><code>reeve plugin</code> Official CLI</strong>: Ships <code>create</code> (5 starter templates including zero-code <code>config-starter</code>), <code>dev</code> (DevLink watch hot-reload), <code>verify</code>, <code>logs --follow</code>, and <code>pack</code>.</span></li>
+                <li><span class="spec-check">✓</span><span><strong>Redacted Log Ring &amp; <code>@reeve/plugin-test</code></strong>: Each worker keeps a 200-entry redacted log ring; the official test SDK supports both mock contexts and real child-process IPC tests.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bezel-shell">
+            <div class="eco-panel" style="height:100%;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <span class="mono" style="font-size:11px; color:var(--accent);">03 · RICH META &amp; LIFECYCLE</span>
+                <span class="tag tag-amber">ctx.effect</span>
+              </div>
+              <h3 class="cell-title" style="font-size:16.5px;">Bilingual Previews, Auto-Cleanup &amp; Dependencies</h3>
+              <ul class="spec-list" style="margin:0;">
+                <li><span class="spec-check">✓</span><span><strong>Zero-Exec Bilingual Rich Details</strong>: Statically loads up to 8 BCP-47 <code>locale/*.json</code> files, on-demand <code>docs/DETAIL.md</code>, and sanitized preview galleries (with 4096px decompression-bomb guards).</span></li>
+                <li><span class="spec-check">✓</span><span><strong><code>ctx.effect</code> / <code>ctx.onDispose</code> Cleanup</strong>: Runs registered disposers in LIFO order on stop, reload, or failed activation with error isolation and bounded timeouts.</span></li>
+                <li><span class="spec-check">✓</span><span><strong>Declarative <code>dependencies</code></strong>: Enforces SemVer ranges, DFS cycle rejection (<code>409</code>), graceful waiting states, reverse <code>DependedBy</code> warnings on disable/remove, and Kahn topological restore.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 Real Native Plugin Slots + 4 Manifest Kinds -->
+    <section class="section section-bordered">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">NATIVE PLUGIN SLOTS &amp; PROTOCOL</span>
+          <h2 class="section-title" data-i18n="plg.slotsSecTitle">7 大原生界面插槽与四种插件形态</h2>
+          <p class="section-desc" data-i18n-html="plg.slotsSecDesc">
+            插件无需塞入沉重的 iframe 或 Electron WebView，只需返回声明式 JSON 节点树（22 种 <code>PluginUINode</code> 组件 + 安全清洗 <code>.svg</code> + 6 种交互 Action），即刻渲染为与桌面完全一致的原生组件。
+          </p>
+        </div>
+
+        <div class="ecosystem-grid reveal" data-lang-block="zh">
+          <div class="bezel-shell">
+            <div class="eco-panel">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <h3 class="cell-title" style="font-size:17px;">7 大原生插件槽协议 ID</h3>
+                <span class="tag tag-blue">protocol.PluginSlot*</span>
+              </div>
+              <div class="slot-list">
+                <div class="slot-item">
+                  <div><div class="slot-id">main</div><div class="slot-desc">主内容区全幅工作台面板（左侧栏自动生成导航入口）</div></div>
+                  <span class="tag">Full View</span>
+                </div>
+                <div class="slot-item">
+                  <div><div class="slot-id">sidebar.nav</div><div class="slot-desc">左侧导航栏扩展入口（同 <code>id</code> 自动与 <code>main</code> 主面板配对合并）</div></div>
+                  <span class="tag">Sidebar</span>
+                </div>
+                <div class="slot-item">
+                  <div><div class="slot-id">right_panel</div><div class="slot-desc">顶栏工具胶囊图标 + 右侧可拖拽分栏诊断面板</div></div>
+                  <span class="tag">Inspector</span>
+                </div>
+                <div class="slot-item">
+                  <div><div class="slot-id">conversation.header.utilities</div><div class="slot-desc">主区顶栏右侧状态胶囊，支持点击展开毛玻璃微面板</div></div>
+                  <span class="tag">Utility</span>
+                </div>
+                <div class="slot-item">
+                  <div><div class="slot-id">conversation.composer.dock</div><div class="slot-desc">对话输入框正上方停靠条（快捷提示词、计时器、SVG 挂件）</div></div>
+                  <span class="tag">Dock</span>
+                </div>
+                <div class="slot-item">
+                  <div><div class="slot-id">conversation.starter</div><div class="slot-desc">新对话空白欢迎页底部的创作引导卡片</div></div>
+                  <span class="tag">Starter</span>
+                </div>
+                <div class="slot-item">
+                  <div><div class="slot-id">conversation.message.footer</div><div class="slot-desc">每条助手消息底栏附加操作按钮（自动传入消息 ID 与正文）</div></div>
+                  <span class="tag">Action</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bezel-shell">
+            <div class="eco-panel" style="height:100%;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <h3 class="cell-title" style="font-size:17px;">四大官方插件清单形态（<code>kind</code>）</h3>
+                <span class="tag tag-green">官方零依赖 · 支持 npm:</span>
+              </div>
+
+              <div class="slot-list">
+                <div class="slot-item">
+                  <div>
+                    <div class="slot-id">"worker" · 工具与动态插槽插件</div>
+                    <div class="slot-desc"><code>reeve.plugin.json</code> + <code>index.mjs</code>（兼容 Bun / Node ≥ 20 / Python / 二进制；第三方支持 <code>npm:</code> 与构建审批），导出 <code>tools</code>、动态 <code>slots</code>、<code>manifest.auth</code>、<code>configSchema</code> 与 <code>ctx.effect</code>。</div>
+                  </div>
+                </div>
+                <div class="slot-item">
+                  <div>
+                    <div class="slot-id">"config" · 静态配置与插槽插件</div>
+                    <div class="slot-desc">仅需 <code>reeve.plugin.json</code>（<code>tools: []</code>，零子进程开销，内置 <code>config-starter</code> 模板），适合分发 <code>skills</code>、静态快捷按钮条或 SVG 装饰卡片。</div>
+                  </div>
+                </div>
+                <div class="slot-item">
+                  <div>
+                    <div class="slot-id">"theme" · 液态玻璃渐变主题</div>
+                    <div class="slot-desc">纯声明式 JSON 定义 <code>themes[].light / dark</code> 共 19 个色彩与氛围光晕令牌，在「设置 → 外观」一键导入热切换。</div>
+                  </div>
+                </div>
+                <div class="slot-item">
+                  <div>
+                    <div class="slot-id">"genui-style" · 生成式 UI 风格包</div>
+                    <div class="slot-desc">定义对话 <code>render_ui</code> 卡片圆角、密度、图表曲线与双模式 8 色色板，跨桌面端与手机端同步生效。</div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-top:auto; padding-top:12px; border-top:1px solid var(--hairline); font-size:13px; color:var(--text-secondary);">
+                <strong>零代码 <code>/create</code> 创造模式：</strong>在对话输入框输入 <code>/create</code>，直接描述你想要的插件，智能体会自动调用 <code>inspect_plugin_slots</code> 编写代码并通过 <code>slotVerification</code> 逐槽自检热挂载。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ecosystem-grid reveal" data-lang-block="en" hidden>
+          <div class="bezel-shell">
+            <div class="eco-panel">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <h3 class="cell-title" style="font-size:17px;">7 Native Slot Protocol IDs</h3>
+                <span class="tag tag-blue">protocol.PluginSlot*</span>
+              </div>
+              <div class="slot-list">
+                <div class="slot-item">
+                  <div><div class="slot-id">main</div><div class="slot-desc">Full-bleed workspace panel in the main content area (auto-registers left sidebar entry)</div></div>
+                  <span class="tag">Full View</span>
+                </div>
+                <div class="slot-item">
+                  <div><div class="slot-id">sidebar.nav</div><div class="slot-desc">Left sidebar navigation item (automatically pairs with matching <code>main</code> panel ID)</div></div>
+                  <span class="tag">Sidebar</span>
+                </div>
+                <div class="slot-item">
+                  <div><div class="slot-id">right_panel</div><div class="slot-desc">Topbar utility capsule icon + resizable right split inspector panel</div></div>
+                  <span class="tag">Inspector</span>
+                </div>
+                <div class="slot-item">
+                  <div><div class="slot-id">conversation.header.utilities</div><div class="slot-desc">Status capsule on the topbar right with click-to-expand frosted popover</div></div>
+                  <span class="tag">Utility</span>
+                </div>
+                <div class="slot-item">
+                  <div><div class="slot-id">conversation.composer.dock</div><div class="slot-desc">Dock strip directly above the chat composer (quick prompts, timers, SVG widgets)</div></div>
+                  <span class="tag">Dock</span>
+                </div>
+                <div class="slot-item">
+                  <div><div class="slot-id">conversation.starter</div><div class="slot-desc">Starter prompt cards shown on new-conversation empty states</div></div>
+                  <span class="tag">Starter</span>
+                </div>
+                <div class="slot-item">
+                  <div><div class="slot-id">conversation.message.footer</div><div class="slot-desc">Custom action button on assistant messages (receives message ID &amp; body)</div></div>
+                  <span class="tag">Action</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bezel-shell">
+            <div class="eco-panel" style="height:100%;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <h3 class="cell-title" style="font-size:17px;">4 Official Manifest Kinds (<code>kind</code>)</h3>
+                <span class="tag tag-green">Zero-dep built-ins · npm: ready</span>
+              </div>
+
+              <div class="slot-list">
+                <div class="slot-item">
+                  <div>
+                    <div class="slot-id">"worker" · Tool &amp; Dynamic Slot Plugin</div>
+                    <div class="slot-desc"><code>reeve.plugin.json</code> + <code>index.mjs</code> (Bun / Node ≥ 20 / Python / native binary; third-party <code>npm:</code> supported with build approval) exporting <code>tools</code>, dynamic <code>slots</code>, <code>manifest.auth</code>, <code>configSchema</code>, and <code>ctx.effect</code>.</div>
+                  </div>
+                </div>
+                <div class="slot-item">
+                  <div>
+                    <div class="slot-id">"config" · Declarative Kit &amp; Static Slots</div>
+                    <div class="slot-desc">Manifest-only (<code>tools: []</code>, zero subprocess overhead; ships with <code>config-starter</code> template) for bundling <code>skills</code>, quick prompt docks, or SVG starter cards.</div>
+                  </div>
+                </div>
+                <div class="slot-item">
+                  <div>
+                    <div class="slot-id">"theme" · Liquid Glass Gradient Theme</div>
+                    <div class="slot-desc">Declarative JSON defining 19 light/dark palette and ambient glow tokens under <code>themes[].light / dark</code> for instant hot-swapping.</div>
+                  </div>
+                </div>
+                <div class="slot-item">
+                  <div>
+                    <div class="slot-id">"genui-style" · Generative UI Style Pack</div>
+                    <div class="slot-desc">Customizes <code>render_ui</code> card radii, density, chart curves, and dual-mode 8-color palettes across desktop and remote views.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-top:auto; padding-top:12px; border-top:1px solid var(--hairline); font-size:13px; color:var(--text-secondary);">
+                <strong>Zero-code <code>/create</code> builder:</strong> Type <code>/create</code> and describe your plugin—the agent invokes <code>inspect_plugin_slots</code>, writes the code, runs <code>slotVerification</code>, and hot-mounts it immediately.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Official Plugin Skills & CLI Quick-Start Boxes -->
+        <div class="skills-cli-stack reveal">
+          <div class="skills-install-box">
+            <div>
+              <div style="font-size:15.5px; font-weight:600; margin-bottom:4px;" data-i18n="plg.skillsTitle">一键安装官方插件与主题编写 AI 技能包（Skills）</div>
+              <div style="font-size:13px; color:var(--text-secondary);" data-i18n-html="plg.skillsDesc">
+                包含 <code>reeve-plugin-dev</code> 与 <code>reeve-theme-dev</code> 两套完整技能，适用于 Reeve、Claude Code、Codex、Gemini CLI、Cursor 与 Antigravity。也可托管私有 <code>registry.json</code> 搭建团队内部插件市场。
+              </div>
+            </div>
+            <div class="skills-cmd">
+              <code id="skillsInstallCmd">npx skills add MokitaStark/reeve-releases</code>
+              <button class="copy-mini-btn" type="button" data-copy-target="skillsInstallCmd" data-i18n="common.copy">复制</button>
+            </div>
+          </div>
+
+          <div class="skills-install-box">
+            <div>
+              <div style="font-size:15.5px; font-weight:600; margin-bottom:4px;" data-i18n="plg.cliTitle">使用官方 reeve plugin CLI 脚手架与热重载开发</div>
+              <div style="font-size:13px; color:var(--text-secondary);" data-i18n-html="plg.cliDesc">
+                内置 <code>create</code>（5 套零依赖模板含 <code>config-starter</code>）、<code>dev</code>（DevLink 源码监听热重载）、<code>verify</code>（双语/预览/依赖/SHA-256 静态审计）与 <code>logs --follow</code> 实时脱敏日志流，配套 <code>@reeve/plugin-test</code> 单测框架。
+              </div>
+            </div>
+            <div class="skills-cmd">
+              <code id="pluginCliCmd">reeve plugin create my-plugin &amp;&amp; reeve plugin dev ./my-plugin</code>
+              <button class="copy-mini-btn" type="button" data-copy-target="pluginCliCmd" data-i18n="common.copy">复制</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Contributors Wall (Chronological Reeve Logo Mosaic) -->
+    <section class="section section-bordered" id="contributors">
+      <div class="container">
+        <div class="bezel-shell reveal">
+          <div class="contributors-shell">
+            <div class="contributors-head">
+              <div style="max-width:660px;">
+                <span class="eyebrow">CONTRIBUTORS WALL · LIVE FROM GITHUB</span>
+                <h2 class="section-title" style="font-size:clamp(1.45rem, 2.5vw, 1.95rem); margin-bottom:8px;" data-i18n="plg.contribTitle">官方插件生态贡献墙</h2>
+                <p class="section-desc" style="font-size:14px;" data-i18n="plg.contribDesc">
+                  按时间轴回放 Reeve 插件生态的每一次贡献与发布，数据实时同步自 GitHub 仓库 MokitaStark/reeve-plugins。悬停预览贡献内容，点击头像查看贡献者详情与主页。
+                </p>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <a href="https://github.com/MokitaStark/reeve-plugins/pulls" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="plg.contribPrBtn">提交插件 PR →</a>
+                <a href="https://github.com/MokitaStark/reeve-plugins/issues/new" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="plg.contribIssueBtn">反馈 / 许愿插件</a>
+              </div>
+            </div>
+
+            <div class="contrib-wall-frame" id="contribWallFrame">
+              <div class="contrib-stage" id="contribStage">
+                <canvas id="contribLogoCanvas" class="contrib-canvas" aria-label="Reeve Contributors &amp; Plugins Timeline Mosaic"></canvas>
+
+                <!-- Top-left Chronological Date & Version HUD -->
+                <div class="contrib-hud-tl">
+                  <div id="contribHudDate" class="contrib-hud-date tabular">2026年11月16日</div>
+                  <div id="contribHudVer" class="contrib-hud-ver mono">v0.1.030</div>
+                </div>
+
+                <!-- Top-right Accumulated Count HUD -->
+                <div class="contrib-hud-tr tabular">
+                  <span id="contribHudPeople">1 人</span>
+                  <span class="contrib-hud-dot">·</span>
+                  <span id="contribHudPlugins">85 款插件</span>
+                </div>
+
+                <!-- Bottom-left Live Chronological Contributor + Plugin Feed -->
+                <div id="contribArrivalFeed" class="contrib-arrival-feed"></div>
+
+                <!-- Interactive Liquid Glass Hover Card -->
+                <div id="contribHoverCard" class="contrib-hover-card" hidden></div>
+              </div>
+
+              <!-- Bottom Playback Controls + Real Chronological Histogram Scrubber -->
+              <div class="contrib-controls">
+                <button type="button" id="contribPlayBtn" class="contrib-ctrl-btn" aria-label="Play or pause timeline">❚❚</button>
+
+                <div id="contribHistTrack" class="contrib-hist-track" role="slider" aria-label="Timeline scrubber" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" tabindex="0">
+                  <div id="contribHistBars" class="contrib-hist-bars"></div>
+                  <div id="contribPlayhead" class="contrib-playhead"></div>
+                </div>
+
+                <button type="button" id="contribReplayBtn" class="contrib-ctrl-btn" aria-label="Replay timeline" title="Replay">↺</button>
+                <button type="button" id="contribFsBtn" class="contrib-ctrl-btn" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contributor Detail Modal -->
+    <div id="contributorDetailModal" class="plugin-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="plugin-modal contrib-detail-modal">
+        <div class="plugin-modal-head" id="contribModalHead"></div>
+        <div class="plugin-modal-body" id="contribModalBody"></div>
+        <div class="plugin-modal-foot" id="contribModalFoot"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <a href="./index.html" class="brand">
+          <img class="brand-icon brand-mark-dark" src="./assets/reeve-mark-dark.png" alt="Reeve" width="20" height="20" />
+          <img class="brand-icon brand-mark-light" src="./assets/reeve-mark-light.png" alt="Reeve" width="20" height="20" />
+          <span>Reeve</span>
+        </a>
+        <span>·</span>
+        <a href="https://usereeve.si" class="mono">usereeve.si</a>
+        <span>·</span>
+        <span>© 2026 Reeve</span>
+      </div>
+      <div class="footer-links">
+        <a href="./index.html" data-i18n="nav.home">首页</a>
+        <a href="./harness.html" data-i18n="nav.harness">Harness</a>
+        <a href="./docs.html" data-i18n="nav.docs">使用文档</a>
+        <a href="./download.html" data-i18n="nav.download">下载</a>
+        <a href="https://github.com/MokitaStark/reeve-plugins" target="_blank" rel="noopener noreferrer" data-i18n="footer.pluginsRepo">官方插件仓库</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./i18n-data.js?v=20261201-5"></script>
+  <script src="./plugins-data.js?v=20261201-5"></script>
+  <script src="./app.js?v=20261201-5"></script>
+</body>
+</html>

@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reeve — 原生多智能体工程工作台与 Agent Harness</title>
+  <meta name="description" content="Reeve 是内置在 Go 原生桌面中的生产级 Multi-Agent Harness 与个人工作台。支持 /orchestrator、/swarm Git Worktree 沙箱并发、实时协作黑板、OS 级执行隔离、ACP 纳管本机 Agent CLI、LoopForge 2D 自动化画布与 85 款官方原生插件。" />
+  <link rel="canonical" href="https://usereeve.si/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://usereeve.si/" />
+  <meta property="og:title" content="Reeve — 原生多智能体工程工作台与 Agent Harness" />
+  <meta property="og:description" content="内置在 Go 原生桌面中的生产级 Multi-Agent Harness：OS 级沙箱、Git Worktree 并发、ACP CLI 混编、Design Board 与 85 款官方原生插件。" />
+  <meta property="og:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="stylesheet" href="./styles.css?v=20261201-5" />
+</head>
+<body data-page="home">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="page-grid-bg" aria-hidden="true"></div>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <!-- Floating Island Navigation -->
+  <div class="navbar-wrap">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="./index.html" class="brand" aria-label="Reeve Home">
+          <img class="brand-icon brand-mark-dark" src="./assets/reeve-mark-dark.png" alt="Reeve" width="24" height="24" />
+          <img class="brand-icon brand-mark-light" src="./assets/reeve-mark-light.png" alt="Reeve" width="24" height="24" />
+          <span>Reeve</span>
+          <span class="version-chip">v0.1.030</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+          <a href="./index.html" class="active" data-i18n="nav.home">首页</a>
+          <a href="./harness.html" data-i18n="nav.harness">Harness</a>
+          <a href="./plugins.html" data-i18n="nav.plugins">插件生态</a>
+          <a href="./docs.html" data-i18n="nav.docs">使用文档</a>
+          <a href="./download.html" data-i18n="nav.download">下载</a>
+          <a href="https://github.com/MokitaStark/reeve-releases/issues" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.feedback">反馈</span><span class="nav-ext-arrow" aria-hidden="true">↗</span></a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="icon-btn" href="https://github.com/MokitaStark/reeve-releases" target="_blank" rel="noopener noreferrer" aria-label="GitHub Releases" title="GitHub Releases">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+          </a>
+          <button class="icon-btn" id="langToggle" type="button" aria-label="Switch Language">EN</button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <a class="btn btn-primary btn-sm" href="./download.html" data-i18n="nav.cta">下载 v0.1.030</a>
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-header">
+          <a href="./download.html" class="release-pill">
+            <span class="release-pill-tag">NEW</span>
+            <span data-i18n="hero.badge">v0.1.030 · Design Board 多方案画板 · 85 款官方扩展 · Production Agent Harness</span>
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <h1 class="hero-title">
+            <span class="hero-title-main" data-i18n="hero.title1">原生多智能体</span><br />
+            <span class="hero-title-muted" data-i18n="hero.title2">工程与执行工作台。</span>
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            不是简单的多模型聊天套壳，而是内置在 Go 原生桌面中的生产级 Agent Harness。在同一工作区编排云端模型与本机 Agent CLI，让多智能体在隔离 Git Worktree 与 OS 级沙箱中并行编码、共享黑板协作并安全交付。
+          </p>
+
+          <div class="hero-cta-row">
+            <a id="heroPrimaryDownload" href="https://github.com/MokitaStark/reeve-releases/releases/download/desktop-v0.1.030/reeve-0.1.030-arm64.dmg" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span id="heroDownloadLabel" data-i18n="hero.downloadMac">下载 macOS (Apple Silicon)</span>
+            </a>
+            <a href="./harness.html" class="btn btn-secondary" data-i18n="hero.exploreHarness">探索 Agent Harness</a>
+            <a href="./docs.html" class="btn btn-secondary" data-i18n="hero.readDocs">阅读使用文档</a>
+          </div>
+
+          <div class="hero-quick-install">
+            <span class="prompt-sign">$</span>
+            <code id="heroInstallCmd">curl -fsSL https://github.com/MokitaStark/reeve-releases/releases/latest/download/install.sh | sh</code>
+            <button class="copy-mini-btn" type="button" data-copy-target="heroInstallCmd" data-i18n="common.copy">复制</button>
+          </div>
+
+          <div class="hero-metrics">
+            <span><span class="dot"></span><span data-i18n="hero.m1">Go / MyGo 原生客户端（零 Electron）</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m2">实测帧构建 &lt; 1ms · 原生流畅交互</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m3">OS 级沙箱 + 每轮自动检查点</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m4">内嵌 SQLite · 零外部依赖</span></span>
+          </div>
+        </div>
+
+        <!-- Real 2x Retina Desktop App Showcase (Orca 6-Tab Switcher × Alma Crosshair Frame) -->
+        <div class="workbench-stage">
+          <div class="wb-mode-bar" role="tablist" aria-label="Reeve Real Desktop Views">
+            <button class="wb-mode-btn active" role="tab" aria-selected="true" data-shot-tab="swarm">
+              <span class="cmd">/swarm</span>
+              <span data-i18n="htab.swarm">蜂群并发 &amp; 沙箱</span>
+            </button>
+            <button class="wb-mode-btn" role="tab" aria-selected="false" data-shot-tab="design">
+              <span class="cmd">/design</span>
+              <span data-i18n="htab.design">多方案设计画板</span>
+            </button>
+            <button class="wb-mode-btn" role="tab" aria-selected="false" data-shot-tab="board">
+              <span class="cmd">/board</span>
+              <span data-i18n="htab.board">实时协作黑板</span>
+            </button>
+            <button class="wb-mode-btn" role="tab" aria-selected="false" data-shot-tab="loopforge">
+              <span class="cmd">LoopForge</span>
+              <span data-i18n="htab.loop">2D 自动化画布</span>
+            </button>
+            <button class="wb-mode-btn" role="tab" aria-selected="false" data-shot-tab="sandbox">
+              <span class="cmd">Sandbox</span>
+              <span data-i18n="htab.sandbox">OS 沙箱 &amp; 权限</span>
+            </button>
+            <button class="wb-mode-btn" role="tab" aria-selected="false" data-shot-tab="genui">
+              <span class="cmd">render_ui</span>
+              <span data-i18n="htab.genui">原生生成式 UI</span>
+            </button>
+          </div>
+
+          <div class="shot-frame">
+            <span class="corner-tick tick-tl" aria-hidden="true">+</span>
+            <span class="corner-tick tick-tr" aria-hidden="true">+</span>
+            <span class="corner-tick tick-bl" aria-hidden="true">+</span>
+            <span class="corner-tick tick-br" aria-hidden="true">+</span>
+
+            <div class="shot-frame-bar">
+              <div class="shot-fig-label">
+                <span class="shot-fig-code" id="heroFigCode">[ fig.01 · /swarm &amp; git-worktree ]</span>
+                <span data-i18n="hero.figMeta">Reeve Desktop v0.1.030 · Go/MyGo Native 2x Retina（随站点主题切换深/浅实机皮肤）</span>
+              </div>
+              <button type="button" id="heroShotZoom" class="shot-zoom-btn" data-i18n="common.zoom">放大原图 ↗</button>
+            </div>
+
+            <div class="shot-stage" data-lightbox-group>
+              <!-- Slide 1: Swarm Panel -->
+              <div class="shot-slide active" data-shot-slide="swarm" data-lightbox-caption="[ fig.01 ] /swarm 蜂群并发与 Git Worktree 沙箱面板" data-lightbox-caption-en="[ fig.01 ] /swarm Parallel Roster & Git Worktree Sandbox Panel">
+                <img class="shot-dark" src="./assets/shots/swarm-panel-dark.webp" alt="Reeve Swarm 蜂群并发与 Git Worktree 隔离沙箱实机截图（深色模式）" loading="eager" />
+                <img class="shot-light" src="./assets/shots/swarm-panel-light.webp" alt="Reeve Swarm 蜂群并发与 Git Worktree 隔离沙箱实机截图（浅色模式）" loading="eager" />
+              </div>
+
+              <!-- Slide 2: AI Design Board -->
+              <div class="shot-slide" data-shot-slide="design" data-lightbox-caption="[ fig.02 ] /design AI Design Engineer 多方案沙箱设计画板" data-lightbox-caption-en="[ fig.02 ] /design AI Design Engineer Multi-Variant Sandbox Board">
+                <img class="shot-dark" src="./assets/shots/design-board-dark.webp" alt="Reeve AI Design Board 多方案设计画板实机截图（深色模式）" loading="lazy" />
+                <img class="shot-light" src="./assets/shots/design-board-light.webp" alt="Reeve AI Design Board 多方案设计画板实机截图（浅色模式）" loading="lazy" />
+              </div>
+
+              <!-- Slide 3: Shared Blackboard -->
+              <div class="shot-slide" data-shot-slide="board" data-lightbox-caption="[ fig.03 ] /board 跨智能体实时共享黑板" data-lightbox-caption-en="[ fig.03 ] /board Cross-Agent Live Shared Blackboard">
+                <img class="shot-dark" src="./assets/shots/swarm-board-dark.webp" alt="Reeve 跨智能体实时共享黑板实机截图（深色模式）" loading="lazy" />
+                <img class="shot-light" src="./assets/shots/swarm-board-light.webp" alt="Reeve 跨智能体实时共享黑板实机截图（浅色模式）" loading="lazy" />
+              </div>
+
+              <!-- Slide 4: LoopForge 2D Canvas -->
+              <div class="shot-slide" data-shot-slide="loopforge" data-lightbox-caption="[ fig.04 ] LoopForge 2D 自动化流程画布与失败返工闭环" data-lightbox-caption-en="[ fig.04 ] LoopForge 2D Automation Canvas & Auto-Rework Loops">
+                <img class="shot-dark" src="./assets/shots/loopforge-dark.webp" alt="Reeve LoopForge 2D 自动化流程画布实机截图（深色模式）" loading="lazy" />
+                <img class="shot-light" src="./assets/shots/loopforge-light.webp" alt="Reeve LoopForge 2D 自动化流程画布实机截图（浅色模式）" loading="lazy" />
+              </div>
+
+              <!-- Slide 5: OS Sandbox & Approvals Settings -->
+              <div class="shot-slide" data-shot-slide="sandbox" data-lightbox-caption="[ fig.05 ] 命令执行 OS 沙箱、两级工具权限与桌面伴侣设置" data-lightbox-caption-en="[ fig.05 ] OS Execution Sandbox, Two-Tier Approvals & Companion Settings">
+                <img class="shot-dark" src="./assets/shots/sandbox-settings-dark.webp" alt="Reeve OS 级沙箱与权限审批设置实机截图（深色模式）" loading="lazy" />
+                <img class="shot-light" src="./assets/shots/sandbox-settings-light.webp" alt="Reeve OS 级沙箱与权限审批设置实机截图（浅色模式）" loading="lazy" />
+              </div>
+
+              <!-- Slide 6: Native GenUI -->
+              <div class="shot-slide" data-shot-slide="genui" data-lightbox-caption="[ fig.06 ] render_ui 零 WebView 对话内原生生成式 UI" data-lightbox-caption-en="[ fig.06 ] render_ui Zero-WebView Native Generative UI">
+                <img class="shot-dark" src="./assets/shots/genui-dark.webp" alt="Reeve 对话内原生生成式 UI 图表实机截图（深色模式）" loading="lazy" />
+                <img class="shot-light" src="./assets/shots/genui-light.webp" alt="Reeve 对话内原生生成式 UI 仪表板实机截图（浅色模式）" loading="lazy" />
+              </div>
+            </div>
+
+            <div class="shot-caption-row">
+              <span id="heroFigDesc">左侧主控对话流与右侧实时 Swarm 成员面板（@主控 / @verifier / @worker-1..3）同屏联动，底栏直接提示「2 个待合入沙箱 · 审阅沙箱」。</span>
+              <span class="mono" style="font-size:11.5px; color:var(--text-muted);" data-i18n="hero.lightboxHint">点击任意实机画面可全屏灯箱检阅细节</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Measured Engineering Specs Strip -->
+    <section class="specs-strip" aria-label="Measured Engineering Specifications">
+      <div class="container">
+        <div class="specs-grid tabular">
+          <div class="spec-stat">
+            <div class="spec-stat-val">&lt; 1ms</div>
+            <div class="spec-stat-label" data-i18n="stat.s1Label">稳态帧构建耗时</div>
+            <div class="spec-stat-sub" data-i18n="stat.s1Sub">Go/MyGo 原生 UI · 双层流式缓存</div>
+          </div>
+          <div class="spec-stat">
+            <div class="spec-stat-val">3 Tiers</div>
+            <div class="spec-stat-label" data-i18n="stat.s2Label">OS 级执行沙箱策略</div>
+            <div class="spec-stat-sub" data-i18n="stat.s2Sub">macOS Seatbelt · Linux bwrap + Landlock</div>
+          </div>
+          <div class="spec-stat">
+            <div class="spec-stat-val">18 Tools</div>
+            <div class="spec-stat-label" data-i18n="stat.s3Label">对外 MCP 工具暴露</div>
+            <div class="spec-stat-sub" data-i18n="stat.s3Sub">双向 MCP · 含工作区补丁与原生 LSP</div>
+          </div>
+          <div class="spec-stat">
+            <div class="spec-stat-val" data-i18n="stat.s4Val">85 Built-in</div>
+            <div class="spec-stat-label" data-i18n="stat.s4Label">官方内置插件与主题</div>
+            <div class="spec-stat-sub" data-i18n="stat.s4Sub">79 款官方工具与套件 + 6 套渐变主题</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bring Your Own Agent / Model Strip -->
+    <section class="compat-strip" aria-label="Supported Models and Agent CLIs">
+      <div class="container">
+        <p class="compat-heading" data-i18n="compat.heading">自带模型 API Key 与本机 CLI 订阅，零厂商锁定 — 云端模型与本地 ACP 智能体在同一项目同权协同</p>
+        <div class="compat-groups">
+          <span class="compat-item"><strong>Anthropic</strong> Claude</span>
+          <span class="compat-item"><strong>OpenAI</strong> &amp; Codex</span>
+          <span class="compat-item"><strong>Google</strong> Gemini</span>
+          <span class="compat-item"><strong>DeepSeek</strong></span>
+          <span class="compat-item"><strong>Claude Code</strong> (ACP)</span>
+          <span class="compat-item"><strong>Gemini CLI</strong> (ACP)</span>
+          <span class="compat-item"><strong>Aider · OpenCode · Goose</strong></span>
+          <span class="compat-item"><strong>Bidirectional MCP</strong></span>
+          <span class="compat-item"><strong>Custom Gateway</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01: Real Screenshot Bento Gallery -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker-row">
+            <span class="section-index-pill">01</span>
+            <span>AGENT CAPABILITIES · REAL NATIVE SCREENS</span>
+          </div>
+          <h2 class="section-title" data-i18n="cap.title">真正面向复杂工程交付的 Agent 能力体系</h2>
+          <p class="section-desc" data-i18n="cap.desc">
+            以下全部画面均由 Reeve 原生桌面端直接渲染。从多角色阶段流水线、共享黑板到 2D 自动化画布与 OS 沙箱控制，每一项能力都已落地可用。
+          </p>
+        </div>
+
+        <div class="shot-bento-grid reveal">
+          <!-- Wide 1 -->
+          <article class="shot-bento-card is-wide">
+            <div class="shot-thumb" data-lightbox-group data-lightbox-caption="多角色阶段流水线 + 双 CLI 终端并行响应" data-lightbox-caption-en="Multi-role stage pipeline + parallel local CLI terminals">
+              <span class="shot-thumb-badge">01 · WORKSPACE &amp; ACP</span>
+              <img class="shot-dark" src="./assets/shots/workspace-dark.webp" alt="Reeve 多角色阶段流水线与双 CLI 并行实机截图" loading="lazy" />
+              <img class="shot-light" src="./assets/shots/workspace-light.webp" alt="Reeve 多角色阶段流水线与双 CLI 并行实机截图（浅色）" loading="lazy" />
+            </div>
+            <div class="shot-card-body">
+              <h3 data-i18n="bento.c1Title">多角色阶段流水线与云端 + 本机 CLI 混编</h3>
+              <p data-i18n-html="bento.c1Desc">顶栏直观展示 <code>需求 → 规划 → 研发 → 测试 → 交付</code> 阶段流转；云端大模型与本机 Codex / Claude Code / Gemini CLI 在同一对话中接力协作，随时点击「切换终端」钻取底层执行过程。</p>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="shot-bento-card">
+            <div class="shot-thumb" data-lightbox-group data-lightbox-caption="OS 级执行沙箱、两级审批与灵动岛/伴宠球设置" data-lightbox-caption-en="OS execution sandbox, two-tier approvals & Dynamic Island / Pet Orb">
+              <span class="shot-thumb-badge">02 · OS SANDBOX</span>
+              <img class="shot-dark" src="./assets/shots/sandbox-settings-dark.webp" alt="Reeve OS 沙箱与工具权限设置实机截图" loading="lazy" />
+              <img class="shot-light" src="./assets/shots/sandbox-settings-light.webp" alt="Reeve OS 沙箱与工具权限设置实机截图（浅色）" loading="lazy" />
+            </div>
+            <div class="shot-card-body">
+              <h3 data-i18n="bento.c2Title">OS 级执行沙箱与桌面伴侣形态</h3>
+              <p data-i18n-html="bento.c2Desc">macOS System Settings 风格居中毛玻璃弹窗，一键配置 <code>关闭 / 工作区可写 / 只读隔离</code> OS 沙箱、两级工具审批及菜单栏 / 灵动岛 / 伴宠球。</p>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="shot-bento-card">
+            <div class="shot-thumb" data-lightbox-group data-lightbox-caption="项目四列任务 DAG 看板与实时运行状态" data-lightbox-caption-en="Four-column task DAG Kanban board with live agent states">
+              <span class="shot-thumb-badge">03 · KANBAN DAG</span>
+              <img class="shot-dark" src="./assets/shots/kanban-dark.webp" alt="Reeve 四列任务 DAG 看板实机截图" loading="lazy" />
+              <img class="shot-light" src="./assets/shots/kanban-light.webp" alt="Reeve 四列任务 DAG 看板实机截图（浅色）" loading="lazy" />
+            </div>
+            <div class="shot-card-body">
+              <h3 data-i18n="bento.c3Title">四列任务 DAG 看板与客观验收</h3>
+              <p data-i18n-html="bento.c3Desc"><code>待开始 / 进行中 / 待验收 / 已完成</code> 全局可视化看板，自动绑定正在后台跑回归检查的智能体会话与父子依赖关系。</p>
+            </div>
+          </article>
+
+          <!-- Wide 4 -->
+          <article class="shot-bento-card is-wide">
+            <div class="shot-thumb" data-lightbox-group data-lightbox-caption="LoopForge 2D 自动化流程画布与失败自动返工闭环" data-lightbox-caption-en="LoopForge 2D automation canvas with auto-rework return loops">
+              <span class="shot-thumb-badge">04 · LOOPFORGE 2D</span>
+              <img class="shot-dark" src="./assets/shots/loopforge-dark.webp" alt="Reeve LoopForge 2D 自动化画布实机截图" loading="lazy" />
+              <img class="shot-light" src="./assets/shots/loopforge-light.webp" alt="Reeve LoopForge 2D 自动化画布实机截图（浅色）" loading="lazy" />
+            </div>
+            <div class="shot-card-body">
+              <h3 data-i18n="bento.c4Title">LoopForge 2D 自动化画布与失败返工闭环</h3>
+              <p data-i18n="bento.c4Desc">支持 AI 自然语言生成流程图、节点单步试跑、测试未通过自动沿虚线回边返工，以及人工审批门与 5 段 Cron 定时巡检。</p>
+            </div>
+          </article>
+
+          <!-- Wide 5 -->
+          <article class="shot-bento-card is-wide">
+            <div class="shot-thumb" data-lightbox-group data-lightbox-caption="实时协作黑板：契约、交接、发现与竞态风险同步" data-lightbox-caption-en="Live shared blackboard: contracts, handoffs, findings & risks">
+              <span class="shot-thumb-badge">05 · SHARED BLACKBOARD</span>
+              <img class="shot-dark" src="./assets/shots/swarm-board-dark.webp" alt="Reeve 跨智能体实时共享黑板实机截图" loading="lazy" />
+              <img class="shot-light" src="./assets/shots/swarm-board-light.webp" alt="Reeve 跨智能体实时共享黑板实机截图（浅色）" loading="lazy" />
+            </div>
+            <div class="shot-card-body">
+              <h3 data-i18n-html="bento.c5Title">实时协作黑板（<code>/board</code>）与并发竞态止损</h3>
+              <p data-i18n-html="bento.c5Desc">并发 Worker 在各自 Git Worktree 中实时发布 <code>契约</code>、<code>交接</code>、<code>发现</code> 与 <code>风险</code>，当 <code>@verifier</code> 捕获并发竞态，<code>@worker-1</code> 立即感知并补齐读写锁回归。</p>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="shot-bento-card">
+            <div class="shot-thumb" data-lightbox-group data-lightbox-caption="Aide 知识库、交付产出与置顶避坑经验记忆" data-lightbox-caption-en="Aide knowledge base, deliverables & pinned lessons learned">
+              <span class="shot-thumb-badge">06 · AIDE KNOWLEDGE</span>
+              <img class="shot-dark" src="./assets/shots/knowledge-dark.webp" alt="Reeve 知识库与长期记忆实机截图" loading="lazy" />
+              <img class="shot-light" src="./assets/shots/knowledge-light.webp" alt="Reeve 知识库与长期记忆实机截图（浅色）" loading="lazy" />
+            </div>
+            <div class="shot-card-body">
+              <h3 data-i18n="bento.c6Title">Aide 知识库、图谱与避坑记忆复利</h3>
+              <p data-i18n="bento.c6Desc">统一沉淀项目规范、交付产出与置顶避坑教训，随时点击「引用到对话」注入上下文，跨会话持续复利。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: AI Design Engineer Closed-Loop Showcase -->
+    <section class="section section-bordered" id="design-engineer">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker-row">
+            <span class="section-index-pill">02</span>
+            <span>NEW · AI DESIGN ENGINEER WORKFLOW</span>
+          </div>
+          <h2 class="section-title" data-i18n="de.title">Design Board 多方案画板与全链路视觉工程闭环</h2>
+          <p class="section-desc" data-i18n="de.desc">
+            告别 AI 写前端“盲人摸象、风格漂移”。Reeve 原生集成从 Design DNA 约束、并发多方案探索、浏览器元素点选反查源码、像素级视觉 Diff 到自动 UI/UX 体检的完整设计工程管线。
+          </p>
+        </div>
+
+        <div class="design-eng-grid reveal">
+          <div class="shot-frame" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <span class="corner-tick tick-tl" aria-hidden="true">+</span>
+            <span class="corner-tick tick-tr" aria-hidden="true">+</span>
+            <span class="corner-tick tick-bl" aria-hidden="true">+</span>
+            <span class="corner-tick tick-br" aria-hidden="true">+</span>
+            <div class="shot-frame-bar">
+              <span class="shot-fig-code">[ fig.07 · .reeve/design-board &amp; audit-score ]</span>
+              <span data-i18n="common.clickZoom">点击放大 ↗</span>
+            </div>
+            <div class="shot-stage" data-lightbox-group data-lightbox-caption="[ fig.07 ] Design Board 多方案沙箱并行探索与自动 UI 体检评分" data-lightbox-caption-en="[ fig.07 ] Design Board Parallel Sandbox Variants & Automated UI Audit Scores">
+              <img class="shot-dark" src="./assets/shots/design-board-dark.webp" alt="Reeve Design Board 多方案设计画板实机界面（深色）" loading="lazy" />
+              <img class="shot-light" src="./assets/shots/design-board-light.webp" alt="Reeve Design Board 多方案设计画板实机界面（浅色）" loading="lazy" />
+            </div>
+            <div class="shot-caption-row" style="margin-top:10px; font-size:12.5px;">
+              <span data-i18n-html="de.cap">每个变体方案运行在独立 Git 分支中，支持 <code>构建 → 抓图 → 体检 → 局部调优</code> 全自动流光状态追踪。</span>
+            </div>
+          </div>
+
+          <div class="design-eng-specs">
+            <div class="design-spec-card">
+              <div class="design-spec-card-head">
+                <span data-i18n="de.s1Title">项目级 Design DNA 与 Token 治理</span>
+                <span class="tag tag-blue">.reeve/DESIGN.md</span>
+              </div>
+              <p data-i18n-html="de.s1Desc">将色彩、字号、圆角与设计原则固化为项目级 <code>DESIGN.md</code> 与 <code>design-tokens.json</code>，配合 <code>design-tokens</code> 插件自动扫描漂移并导出 CSS / Tailwind v4 / SwiftUI。</p>
+            </div>
+
+            <div class="design-spec-card">
+              <div class="design-spec-card-head">
+                <span data-i18n="de.s2Title">浏览器点选/框选反查 DOM 与源码线索</span>
+                <span class="tag">BrowserInspect</span>
+              </div>
+              <p data-i18n="de.s2Desc">在内置浏览器直接点选任意界面元素，即时捕获精确选择器、Computed Styles、组件源码定位线索与局部裁剪图，精准下达原地精修指令。</p>
+            </div>
+
+            <div class="design-spec-card">
+              <div class="design-spec-card-head">
+                <span data-i18n="de.s3Title">多视口双主题矩阵抓图 &amp; 四模式 Design Diff</span>
+                <span class="tag tag-green">Pixel Diff</span>
+              </div>
+              <p data-i18n="de.s3Desc">按多断点与浅/深主题一键批量截图，通过四模式视觉差分（并排 / 卷帘 / 叠加 / 像素差异）零遗漏核验每一像素改动。</p>
+            </div>
+
+            <div class="design-spec-card">
+              <div class="design-spec-card-head">
+                <span data-i18n="de.s4Title">自动 UI/UX 体检、样式熵分析 &amp; 代码直出图</span>
+                <span class="tag tag-amber">render_code_image</span>
+              </div>
+              <p data-i18n-html="de.s4Desc">自动检测 WCAG 对比度、布局溢出、触控目标与样式离散度（颜色/字号/圆角熵），并支持将 HTML/SVG/CSS 代码直接无头渲染为高清 PNG 交付物。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: Reeve Mobile Coming Soon (Restrained Teaser Banner) -->
+    <section class="section section-bordered" id="mobile-companion">
+      <div class="container">
+        <div class="bezel-shell reveal">
+          <div style="padding:36px 34px; border-radius:calc(var(--r-xl) - 7px); background:var(--bg-surface); border:1px solid var(--hairline); display:flex; align-items:center; justify-content:space-between; gap:28px; flex-wrap:wrap;">
+            <div style="max-width:640px;">
+              <div class="section-kicker-row" style="margin-bottom:10px;">
+                <span class="section-index-pill">03</span>
+                <span>REEVE MOBILE · iOS &amp; ANDROID</span>
+                <span class="tag tag-amber" data-i18n="mob.badge">COMING SOON · 敬请期待</span>
+              </div>
+              <h2 class="section-title" style="font-size:clamp(1.45rem, 2.5vw, 1.95rem); margin-bottom:10px;" data-i18n="mob.title">移动端原生伴侣正在精雕细琢，敬请期待</h2>
+              <p class="section-desc" style="font-size:14.5px;" data-i18n-html="mob.desc">
+                我们正在深度打磨 iOS 与 Android 原生移动端客户端（支持局域网 mDNS 自动发现、远程审批与急停、桌面焦点同步与生物识别锁），打磨至与桌面端同等液态玻璃质感后正式发布。当前版本已支持在桌面端开启 <code>/mobile</code> 局域网与 Tailscale 轻量远程访问。
+              </p>
+            </div>
+
+            <div style="display:flex; flex-direction:column; align-items:flex-start; gap:10px; min-width:220px;">
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <span class="tag">iOS / Android Native</span>
+                <span class="tag">LAN Auto-Discovery</span>
+                <span class="tag">Remote Approval</span>
+              </div>
+              <a href="./docs.html#aide-mobile" class="btn btn-secondary btn-sm" data-i18n="mob.cta">查看现有 /mobile 远程协同 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: Flagship Spotlight: Production Agent Harness + Comparison Table -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal" style="display:flex; align-items:flex-end; justify-content:space-between; max-width:none; gap:24px; flex-wrap:wrap;">
+          <div style="max-width:720px;">
+            <div class="section-kicker-row">
+              <span class="section-index-pill">04</span>
+              <span>PRODUCTION AGENT HARNESS</span>
+            </div>
+            <h2 class="section-title" data-i18n="hsec.title">生产级 Agent Harness：让多智能体可控、可验证、可回滚</h2>
+            <p class="section-desc" data-i18n="hsec.desc">
+              真正决定 Agent 能否进生产工程的，不是多花哨的提示词，而是底层的 Harness 底座——沙箱边界、并发调度、上下文工程、代码智能、生命周期钩子与确定性评测闭环。
+            </p>
+          </div>
+          <a href="./harness.html" class="btn btn-primary" data-i18n="hsec.cta">深入查看 Harness 完整架构 →</a>
+        </div>
+
+        <div class="harness-split reveal">
+          <div class="harness-nav" role="tablist" aria-label="Harness Pillars">
+            <button type="button" class="harness-tab active" data-harness-tab="sandbox">
+              <span class="harness-tab-idx">01 · OS SANDBOX</span>
+              <span class="harness-tab-name" data-i18n="hp.t1Name">OS 级执行沙箱与纵深边界</span>
+              <span class="harness-tab-brief" data-i18n="hp.t1Brief">Seatbelt · bwrap + Landlock · 防越界与 SSRF</span>
+            </button>
+            <button type="button" class="harness-tab" data-harness-tab="concurrency">
+              <span class="harness-tab-idx">02 · CONCURRENCY &amp; BG</span>
+              <span class="harness-tab-name" data-i18n="hp.t2Name">多会话并发、异步后台与自唤醒</span>
+              <span class="harness-tab-brief" data-i18n="hp.t2Brief">effectLock · Ctrl+B 持久化 · 子智能体续接</span>
+            </button>
+            <button type="button" class="harness-tab" data-harness-tab="context">
+              <span class="harness-tab-idx">03 · CONTEXT ENGINEERING</span>
+              <span class="harness-tab-name" data-i18n="hp.t3Name">冷启动减负、KV 缓存与工具压缩</span>
+              <span class="harness-tab-brief" data-i18n="hp.t3Brief">activate_toolset · ≤16KB 原样透传 · 轮次分页</span>
+            </button>
+            <button type="button" class="harness-tab" data-harness-tab="codeintel">
+              <span class="harness-tab-idx">04 · CODE INTELLIGENCE</span>
+              <span class="harness-tab-name" data-i18n="hp.t4Name">生产级 LSP 与跨语言 AST-Grep</span>
+              <span class="harness-tab-brief" data-i18n="hp.t4Brief">UTF-8/16 映射 · 32 文档 LRU · 结构化回退</span>
+            </button>
+            <button type="button" class="harness-tab" data-harness-tab="governance">
+              <span class="harness-tab-idx">05 · HOOKS &amp; BIDIRECTIONAL MCP</span>
+              <span class="harness-tab-name" data-i18n="hp.t5Name">11 事件 Hooks 与 18 工具 MCP Server</span>
+              <span class="harness-tab-brief" data-i18n="hp.t5Brief">PreToolUse 改写 · 外部 Agent 同权接入</span>
+            </button>
+            <button type="button" class="harness-tab" data-harness-tab="eval">
+              <span class="harness-tab-idx">06 · TELEMETRY &amp; EVALS</span>
+              <span class="harness-tab-name" data-i18n="hp.t6Name">W3C 轻量遥测与 reeve eval 基准评测</span>
+              <span class="harness-tab-brief" data-i18n="hp.t6Brief">OTLP/HTTP Span · 7 组确定性回归闭环</span>
+            </button>
+          </div>
+
+          <div class="bezel-shell">
+            <div class="harness-detail-box" style="height:100%;">
+              <div class="harness-pane active" data-harness-pane="sandbox">
+                <div>
+                  <span class="tag tag-green">internal/sandbox</span>
+                  <h3 class="cell-title" style="margin-top:12px;" data-i18n="hp.p1Title">由操作系统内核强制执行的隔离边界</h3>
+                  <p class="cell-desc" style="margin-top:8px;" data-i18n-html="hp.p1Desc">
+                    针对 <code>run_command</code> 与 <code>code_exec</code> 提供 <code>off</code> / <code>workspace_write</code> / <code>read_only</code> 三档策略与独立 <code>allowNetwork</code> 开关。macOS 生成动态 Seatbelt 策略并阻断入站网络；Linux 自动探测 <code>bwrap</code> 与零依赖内核 <code>Landlock</code> ABI；配合工作区符号链接越界拦截与代理安全 SSRF 校验，全面闭合执行风险。
+                  </p>
+                </div>
+                <pre class="harness-code-block"><span class="hl-muted"># GET /api/system/sandbox-capabilities</span>
+{
+  <span class="hl-accent">"platform"</span>: "darwin/arm64",
+  <span class="hl-accent">"driver"</span>:   <span class="hl-green">"seatbelt-dynamic"</span>,
+  <span class="hl-accent">"policies"</span>: ["off", <span class="hl-green">"workspace_write"</span>, "read_only"],
+  <span class="hl-accent">"guards"</span>:   ["symlink-boundary", "ssrf-metadata-block", "inbound-deny"]
+}</pre>
+              </div>
+
+              <div class="harness-pane" data-harness-pane="concurrency">
+                <div>
+                  <span class="tag tag-blue">workersWG · effectLock</span>
+                  <h3 class="cell-title" style="margin-top:12px;" data-i18n="hp.p2Title">作用域读写锁、异步后台托管与检查点闭环</h3>
+                  <p class="cell-desc" style="margin-top:8px;" data-i18n-html="hp.p2Desc">
+                    执行引擎原生支持多会话并发与单轮只读工具并行批处理，写操作通过 <code>effectLock</code> 严格串行隔离，并对流式工具调用参数畸形提供有界自动纠偏（<code>ErrMalformedToolCall</code>）。长耗时命令可随时 <code>Ctrl+B</code> 无损转后台持久化，结束时自动补抓 Git 检查点；子智能体支持 <code>subagent_status</code> / <code>subagent_send</code> / <code>subagent_cancel</code> 异步续接。
+                  </p>
+                </div>
+                <pre class="harness-code-block"><span class="hl-muted">// Background command + automatic checkpoint</span>
+<span class="hl-accent">run_command</span>("go test -race ./...") <span class="hl-amber">→ Ctrl+B → background_persist</span>
+  ├── SSE live tail stream (non-blocking)
+  ├── Interrupted state recovery across restart
+  └── On exit → <span class="hl-green">auto Git Checkpoint (/rollback ready)</span></pre>
+              </div>
+
+              <div class="harness-pane" data-harness-pane="context">
+                <div>
+                  <span class="tag tag-green">KV Cache · Tool Compression</span>
+                  <h3 class="cell-title" style="margin-top:12px;" data-i18n="hp.p3Title">冷启动工具减负、前缀缓存稳定与智能压缩</h3>
+                  <p class="cell-desc" style="margin-top:8px;" data-i18n-html="hp.p3Desc">
+                    精简核心工具集冷启动体积以稳定模型 KV Cache 前缀，非高频工具通过 <code>activate_toolset(query)</code> 按关键词延迟激活。工具输出自动按类型多策略压缩（≤16KB 的 <code>read_file</code> 原样透传保障 <code>edit_file</code> 精确匹配，长结果保留完整原文供 <code>read_tool_result</code> 按需查阅）。
+                  </p>
+                </div>
+                <pre class="harness-code-block"><span class="hl-muted">// On-demand toolsets + typed output compression</span>
+<span class="hl-accent">activate_toolset</span>({ query: "kubernetes pod logs" })  <span class="hl-green">// stable KV prefix</span>
+<span class="hl-accent">read_file</span>(≤16KB)     → <span class="hl-green">verbatim passthrough (exact patch match)</span>
+<span class="hl-accent">run_command</span>(verbose) → <span class="hl-amber">structured summary</span> (full raw in read_tool_result)</pre>
+              </div>
+
+              <div class="harness-pane" data-harness-pane="codeintel">
+                <div>
+                  <span class="tag tag-blue">Native LSP · AST-Grep</span>
+                  <h3 class="cell-title" style="margin-top:12px;" data-i18n="hp.p4Title">语义级代码定位、重构与跨语言结构搜索</h3>
+                  <p class="cell-desc" style="margin-top:8px;" data-i18n-html="hp.p4Desc">
+                    内置生产级 LSP 客户端，完整处理 UTF-8 / UTF-16 双向列偏移、<code>didClose</code> 32 文档 LRU 淘汰、<code>workspace/configuration</code> 协商与 <code>documentChanges</code> 跨文件重命名/创建/删除（已实测联调 <code>gopls</code> / <code>tsserver</code> / <code>clangd</code>）。内置 <code>ast_grep</code> 支持 <code>$VAR</code> 与 <code>$$$ARGS</code> 跨语言结构化回退引擎。
+                  </p>
+                </div>
+                <pre class="harness-code-block"><span class="hl-muted">// Production LSP + AST-Grep tools</span>
+<span class="hl-accent">lsp_definition</span> / <span class="hl-accent">lsp_references</span> / <span class="hl-accent">lsp_diagnostics</span>
+<span class="hl-accent">lsp_rename</span>     → UTF-16 offset guard + sanitized env
+<span class="hl-accent">ast_grep</span>       → <span class="hl-green">pattern: "func $NAME($$$ARGS) error"</span> (step-budgeted)</pre>
+              </div>
+
+              <div class="harness-pane" data-harness-pane="governance">
+                <div>
+                  <span class="tag tag-amber">11 Hooks · 18-Tool MCP Server</span>
+                  <h3 class="cell-title" style="margin-top:12px;" data-i18n="hp.p5Title">可编程生命周期拦截与双向 MCP 协同</h3>
+                  <p class="cell-desc" style="margin-top:8px;" data-i18n-html="hp.p5Desc">
+                    生命周期 Hooks 覆盖 11 个核心事件（含 <code>PreToolUse</code> 支持 <code>updatedInput</code> 深度合并改写、<code>PostToolUse</code> 支持 <code>updatedOutput</code> 清洗、<code>PreCompact</code> 与 <code>Notification</code>）。同时 Reeve 既是 MCP Client 也是对外 <strong>18 工具 MCP Server</strong>。
+                  </p>
+                </div>
+                <pre class="harness-code-block"><span class="hl-muted">// 11 Lifecycle Hooks + Bidirectional MCP</span>
+Hooks: <span class="hl-accent">PreToolUse</span>(updatedInput) · <span class="hl-accent">PostToolUse</span>(updatedOutput)
+       <span class="hl-accent">PreCompact</span> · <span class="hl-accent">Notification</span> · SessionStart / Stop ...
+MCP Server (18 Tools): <span class="hl-green">workspace_search · apply_patch · lsp_* · tasks · board</span></pre>
+              </div>
+
+              <div class="harness-pane" data-harness-pane="eval">
+                <div>
+                  <span class="tag tag-green">W3C Tracing · reeve eval</span>
+                  <h3 class="cell-title" style="margin-top:12px;" data-i18n="hp.p6Title">全链路 Span 追踪与确定性基准回归评测</h3>
+                  <p class="cell-desc" style="margin-top:8px;" data-i18n-html="hp.p6Desc">
+                    内嵌零侵入进程内 W3C Span 追踪器，支持通过 <code>GET /api/ops/traces</code> 检索与标准 OTLP/HTTP 导出；配套内置 <strong><code>reeve eval</code></strong> 基准评测 CLI，预置 7 组确定性 Harness 闭环用例与基线回归对比。
+                  </p>
+                </div>
+                <pre class="harness-code-block"><span class="hl-muted">$ reeve eval --baseline ./evals/harness-baseline.json</span>
+[PASS] 01_worktree_conflict_free_merge   <span class="hl-green">142ms</span>
+[PASS] 02_seatbelt_symlink_escape_deny   <span class="hl-green"> 38ms</span>
+[PASS] 03_lsp_rename_utf16_boundary      <span class="hl-green"> 94ms</span>
+[PASS] 04_bg_command_checkpoint_rollback <span class="hl-green">211ms</span>
+<span class="hl-green">✓ 7/7 deterministic harness cases passed (0 regressions)</span></pre>
+              </div>
+
+              <div style="display:flex; align-items:center; justify-content:space-between; padding-top:14px; border-top:1px solid var(--hairline); font-size:12.5px; color:var(--text-muted); flex-wrap:wrap; gap:10px;">
+                <span data-i18n="hp.footPlanes">接入平面 → 控制平面 → 执行平面 → 能力平面</span>
+                <a href="./harness.html" style="color:var(--accent); font-weight:550;" data-i18n="hp.footLink">阅读完整四层架构与评测说明 →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="compare-wrap reveal">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th data-i18n="cmp.h1">工程维度</th>
+                <th class="col-reeve" data-i18n="cmp.h2">Reeve (Native Multi-Agent Harness)</th>
+                <th data-i18n="cmp.h3">传统聊天套壳 / 单线程 IDE 插件</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="cmp.r1k">桌面渲染引擎</td>
+                <td class="col-reeve" data-i18n-html="cmp.r1v"><span class="cmp-check">✓</span>Go / MyGo 原生 UI，稳态帧构建 &lt; 1ms</td>
+                <td class="col-other" data-i18n="cmp.r1o">Electron / WebView，长会话易卡顿高内存</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r2k">并发隔离与协作</td>
+                <td class="col-reeve" data-i18n-html="cmp.r2v"><span class="cmp-check">✓</span>自动 Git Worktree 沙箱 + 实时共享黑板 <code>/board</code> + 拓扑回放</td>
+                <td class="col-other" data-i18n="cmp.r2o">单工作区串行修改，多任务极易互相覆盖</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r3k">OS 级执行沙箱</td>
+                <td class="col-reeve" data-i18n-html="cmp.r3v"><span class="cmp-check">✓</span>macOS Seatbelt / Linux bwrap + Landlock 三档内核隔离</td>
+                <td class="col-other" data-i18n="cmp.r3o">缺少 OS 级隔离，仅靠提示词或简单黑名单</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r4k">模型与 CLI 协同</td>
+                <td class="col-reeve" data-i18n-html="cmp.r4v"><span class="cmp-check">✓</span>云端 API + ACP 纳管 6 大本机 CLI，支持 <code>plan → execute → test</code></td>
+                <td class="col-other" data-i18n="cmp.r4o">绑定单一供应商或割裂在多个终端窗口</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r5k">安全回滚与治理</td>
+                <td class="col-reeve" data-i18n-html="cmp.r5v"><span class="cmp-check">✓</span>每轮自动文件检查点 + 11 事件 Hooks + <code>reeve eval</code> 回归评测</td>
+                <td class="col-other" data-i18n-html="cmp.r5o">依赖手动 <code>git reset</code>，缺少可编程钩子</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r6k">插件界面扩展</td>
+                <td class="col-reeve" data-i18n-html="cmp.r6v"><span class="cmp-check">✓</span>7 大声明式原生插槽（零 WebView），85 款官方扩展 + <code>/create</code></td>
+                <td class="col-other" data-i18n="cmp.r6o">仅文本工具调用，或需维护独立前端工程</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05: FAQ Accordion -->
+    <section class="section section-bordered">
+      <div class="container">
+        <div class="section-head reveal" style="margin-bottom:32px;">
+          <div class="section-kicker-row">
+            <span class="section-index-pill">05</span>
+            <span>FAQ · ANSWERED</span>
+          </div>
+          <h2 class="section-title" data-i18n="faq.title">常见问题</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item open">
+            <button type="button" class="faq-q" aria-expanded="true">
+              <span data-i18n="faq.q1">需要购买额外订阅吗？可以用我现有的 Claude / OpenAI / Codex 账号吗？</span>
+              <span class="faq-marker">[-]</span>
+            </button>
+            <div class="faq-a" data-i18n="faq.a1">
+              Reeve 本身零厂商锁定，支持自带任意模型 API Key（Anthropic、OpenAI、Gemini、DeepSeek 及自定义网关），也支持通过 ACP 协议直接纳管你本机已登录的 Claude Code、Codex、Gemini CLI、Aider、OpenCode、Goose 订阅。
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="faq.q2">我的代码、对话记录和 API 密钥存在哪里？会上传到第三方服务器吗？</span>
+              <span class="faq-marker">[+]</span>
+            </button>
+            <div class="faq-a" data-i18n="faq.a2">
+              Reeve 采用严格的 Local-First 架构：所有项目数据、对话历史、知识图谱、检查点与加密凭据全部保存在你本机的本地 SQLite 数据库中，请求直接发往你自己配置的模型端点，不经过任何中间云服务。
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="faq.q3">如何防止多智能体并行写代码时改坏文件或越权执行命令？</span>
+              <span class="faq-marker">[+]</span>
+            </button>
+            <div class="faq-a" data-i18n-html="faq.a3">
+              Reeve 通过三道防线兜底：① <code>/swarm</code> 自动为每个编码 Worker 分配独立 Git Worktree 沙箱分支；② 内核级 OS 沙箱（macOS Seatbelt / Linux bwrap + Landlock）强制限制读写与网络边界；③ 每轮修改自动创建文件检查点，支持随时 <code>/rollback</code> 冲突感知回滚。
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="faq.q4">安装包如何验证来源安全？怎么更新？</span>
+              <span class="faq-marker">[+]</span>
+            </button>
+            <div class="faq-a" data-i18n-html="faq.a4">
+              所有平台的安装包、差分包（<code>.delta</code>）与 <code>SHA256SUMS</code> 均由离线 Ed25519 私钥签名，公钥公开在 <code>MokitaStark/reeve-releases/update.pub</code>。桌面端内置免限流自动更新器，每次更新前自动备份本地数据库。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cross-Page Portals -->
+    <section class="section section-bordered">
+      <div class="container">
+        <div class="portal-grid reveal">
+          <a href="./plugins.html" class="portal-card">
+            <span class="eyebrow" style="margin-bottom:4px;">PLUGINS &amp; SLOTS</span>
+            <h3 class="cell-title" data-i18n="p1.title">原生插件生态与 7 大界面插槽</h3>
+            <p class="cell-desc" data-i18n="p1.desc">
+              零 WebView、零 node_modules、进程隔离。浏览全部 85 款官方内置工具插件与主题（点击查看全部工具、插槽与权限详情），或用 /create 与官方 AI Skills 几分钟定制专属扩展。
+            </p>
+            <span class="portal-link" data-i18n="p1.link">进入插件生态专页 →</span>
+          </a>
+
+          <a href="./docs.html" class="portal-card">
+            <span class="eyebrow" style="margin-bottom:4px;">DOCUMENTATION &amp; INSTALL</span>
+            <h3 class="cell-title" data-i18n="p2.title">使用文档与一键验签安装</h3>
+            <p class="cell-desc" data-i18n="p2.desc">
+              从 3 步快速上手、全量斜杠指令速查、OS 沙箱与 Hooks 配置，到 Ed25519 离线签名校验与全平台安装包直链，查阅最完整的 Reeve 工程手册。
+            </p>
+            <span class="portal-link" data-i18n="p2.link">查看使用文档 →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <a href="./index.html" class="brand">
+          <img class="brand-icon brand-mark-dark" src="./assets/reeve-mark-dark.png" alt="Reeve" width="20" height="20" />
+          <img class="brand-icon brand-mark-light" src="./assets/reeve-mark-light.png" alt="Reeve" width="20" height="20" />
+          <span>Reeve</span>
+        </a>
+        <span>·</span>
+        <a href="https://usereeve.si" class="mono">usereeve.si</a>
+        <span>·</span>
+        <span>© 2026 Reeve</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="./harness.html" data-i18n="nav.harness">Harness</a>
+        <a href="./plugins.html" data-i18n="nav.plugins">插件生态</a>
+        <a href="./docs.html" data-i18n="nav.docs">使用文档</a>
+        <a href="./download.html" data-i18n="nav.download">下载</a>
+        <a href="https://github.com/MokitaStark/reeve-releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">GitHub Releases</a>
+        <a href="https://github.com/MokitaStark/reeve-plugins" target="_blank" rel="noopener noreferrer" data-i18n="footer.pluginsRepo">官方插件仓库</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./i18n-data.js?v=20261201-5"></script>
+  <script src="./app.js?v=20261201-5"></script>
+</body>
+</html>

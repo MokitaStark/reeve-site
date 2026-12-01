@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-theme="dark" data-locale="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>使用文档 — Reeve</title>
+  <meta name="description" content="Reeve 官方使用文档：一键验签安装、3 步快速上手、模型与 ACP CLI 配置、斜杠指令速查、OS 沙箱与 Hooks、Design Board 及插件 CLI / 安全契约开发指南。" />
+  <link rel="canonical" href="https://usereeve.si/zh/docs" />
+  <link rel="alternate" hreflang="en" href="https://usereeve.si/docs" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://usereeve.si/zh/docs" />
+  <link rel="alternate" hreflang="x-default" href="https://usereeve.si/docs" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Reeve" />
+  <meta property="og:url" content="https://usereeve.si/zh/docs" />
+  <meta property="og:title" content="使用文档 — Reeve" />
+  <meta property="og:description" content="Reeve 官方使用文档：一键验签安装、3 步快速上手、模型与 ACP CLI 配置、斜杠指令速查、OS 沙箱与 Hooks、Design Board 及插件 CLI / 安全契约开发指南。" />
+  <meta property="og:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="使用文档 — Reeve" />
+  <meta name="twitter:description" content="Reeve 官方使用文档：一键验签安装、3 步快速上手、模型与 ACP CLI 配置、斜杠指令速查、OS 沙箱与 Hooks、Design Board 及插件 CLI / 安全契约开发指南。" />
+  <meta name="twitter:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="stylesheet" href="/styles.css?v=20261201-7" />
+</head>
+<body data-page="docs">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="page-grid-bg" aria-hidden="true"></div>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <!-- Floating Island Navigation -->
+  <div class="navbar-wrap">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="/zh/" class="brand" aria-label="Reeve Home">
+          <img class="brand-icon brand-mark-dark" src="/assets/reeve-mark-dark.png" alt="Reeve" width="24" height="24" />
+          <img class="brand-icon brand-mark-light" src="/assets/reeve-mark-light.png" alt="Reeve" width="24" height="24" />
+          <span>Reeve</span>
+          <span class="version-chip">v0.1.030</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+          <a href="/zh/" data-i18n="nav.home">首页</a>
+          <a href="/zh/harness" data-i18n="nav.harness">Harness</a>
+          <a href="/zh/plugins" data-i18n="nav.plugins">插件生态</a>
+          <a href="/zh/docs" class="active" data-i18n="nav.docs">使用文档</a>
+          <a href="/zh/download" data-i18n="nav.download">下载</a>
+          <a href="https://github.com/MokitaStark/reeve-releases/issues" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.feedback">反馈</span><span class="nav-ext-arrow" aria-hidden="true">↗</span></a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="icon-btn" href="https://github.com/MokitaStark/reeve-releases" target="_blank" rel="noopener noreferrer" aria-label="GitHub Releases">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+          </a>
+          <button class="icon-btn" id="langToggle" type="button" aria-label="Switch to English">EN</button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <a class="btn btn-primary btn-sm" href="/zh/download" data-i18n="nav.cta">下载 v0.1.030</a>
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <!-- Subpage Hero -->
+    <section class="subpage-hero">
+      <div class="container">
+        <div class="subpage-hero-inner">
+          <span class="eyebrow">DOCUMENTATION · <span data-reeve-version>v0.1.030</span></span>
+          <h1 class="subpage-title">
+            <span class="hero-title-main" data-i18n="doc.title">Reeve 使用文档</span>
+          </h1>
+          <p class="subpage-desc" data-i18n="doc.desc">面向个人开发者与工程团队的完整操作指南：涵盖一键验签安装、模型与 ACP CLI 配置、多智能体斜杠指令、OS 级安全沙箱与 Hooks、Design Board 与原生插件开发规范。</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="docs-layout">
+        <!-- Sticky Docs Sidebar -->
+        <aside class="docs-sidebar" aria-label="Documentation Sections">
+          <div class="docs-nav-group">
+            <div class="docs-nav-heading" data-i18n="doc.g1">入门</div>
+            <a href="#quickstart" class="docs-nav-link active" data-i18n="doc.n1">1. 安装与 3 步上手</a>
+            <a href="#models-acp" class="docs-nav-link" data-i18n="doc.n2">2. 模型提供商与 ACP CLI</a>
+            <a href="#commands" class="docs-nav-link" data-i18n="doc.n3">3. 核心斜杠指令速查</a>
+          </div>
+          <div class="docs-nav-group">
+            <div class="docs-nav-heading" data-i18n="doc.g2">Harness 与协同</div>
+            <a href="#sandbox" class="docs-nav-link" data-i18n="doc.n4">4. OS 沙箱、审批与 Hooks</a>
+            <a href="#aide-mobile" class="docs-nav-link" data-i18n="doc.n5">5. Design Board、Aide 与远程</a>
+          </div>
+          <div class="docs-nav-group">
+            <div class="docs-nav-heading" data-i18n="doc.g3">扩展与发布</div>
+            <a href="#plugin-dev" class="docs-nav-link" data-i18n="doc.n6">6. 插件开发与黄金守则</a>
+            <a href="#security-update" class="docs-nav-link" data-i18n="doc.n7">7. Ed25519 验签与更新</a>
+          </div>
+        </aside>
+
+        <!-- Documentation Content -->
+        <div class="docs-content">
+          <!-- 1. Quickstart -->
+          <section class="doc-section" id="quickstart">
+            <div data-active-lang-block="zh">
+              <h2>1. 安装与 3 步快速上手</h2>
+              <p>
+                Reeve 安装包已完整内置原生 Go 后台守护引擎与本地 SQLite 数据库，<strong>零外部运行时依赖</strong>。推荐使用官方一键环境检测与 Ed25519 验签脚本安装：
+              </p>
+
+              <div class="doc-code-card">
+                <div class="doc-code-head">
+                  <span>macOS (Apple Silicon) / Linux (x86_64)</span>
+                  <button type="button" class="copy-mini-btn" data-copy-target="docUnixInstall" data-i18n="common.copy">复制</button>
+                </div>
+                <pre id="docUnixInstall">curl -fsSL https://github.com/MokitaStark/reeve-releases/releases/latest/download/install.sh | sh</pre>
+              </div>
+
+              <div class="doc-code-card">
+                <div class="doc-code-head">
+                  <span>Windows (x64 / ARM64 PowerShell)</span>
+                  <button type="button" class="copy-mini-btn" data-copy-target="docWinInstall" data-i18n="common.copy">复制</button>
+                </div>
+                <pre id="docWinInstall">irm https://github.com/MokitaStark/reeve-releases/releases/latest/download/install.ps1 | iex</pre>
+              </div>
+
+              <h3>3 步开启多智能体工程协作</h3>
+              <ul class="spec-list">
+                <li><span class="spec-check">01</span><span><strong>连接模型或纳管本机 CLI</strong>：打开 Reeve，按 <code>⌘,</code>（Windows/Linux <code>Ctrl+,</code>）进入「设置 → 提供商」配置 API Key（支持在线获取模型并「一键启用」）；或进入「设置 → Agent CLI」一键扫描并安装 Claude Code、Codex、Gemini CLI 等本机 CLI。</span></li>
+                <li><span class="spec-check">02</span><span><strong>在个人空间或工程项目发起协作</strong>：无需先建仓库即可在左侧「Aide 个人空间」开聊与沉淀图谱，或打开本地 Git 代码库；在输入框选择 <code>/orchestrator</code>、<code>/swarm</code> 或 <code>/teamwork</code> 启动多智能体执行。</span></li>
+                <li><span class="spec-check">03</span><span><strong>审阅、验证与安全合入</strong>：使用右侧胶囊面板零切屏打开代码编辑器、Git 变更、PTY 终端与浏览器；通过 <code>/worktrees</code> 一键预检冲突并合入无冲突沙箱，或使用 <code>/mobile</code> 进行局域网远程审批。</span></li>
+              </ul>
+            </div>
+
+            
+          </section>
+
+          <!-- 2. Models & ACP -->
+          <section class="doc-section" id="models-acp">
+            <div data-active-lang-block="zh">
+              <h2>2. 模型提供商、ACP 会话池与多阶段模型编排器</h2>
+              <p>
+                Reeve 支持云端模型协议与本机 ACP（Agent Client Protocol）命令行智能体在同一项目内同权混编，不绑定任何单一供应商。
+              </p>
+              <ul class="spec-list">
+                <li><span class="spec-check">✓</span><span><strong>云端协议</strong>：原生兼容 Anthropic Claude、OpenAI、Google Gemini、DeepSeek 及任意 OpenAI-Compatible 自定义网关；支持全局对话参数配置（Temperature、Top P、最大输出 Token、默认推理强度、历史条数与自定义系统指令）。</span></li>
+                <li><span class="spec-check">✓</span><span><strong>ACP 本机 CLI 纳管</strong>：统一纳管本机已安装的 <strong>Claude Code、Codex、Gemini CLI、Aider、OpenCode、Goose</strong>，应用内支持实时扫描 ACP 日志并监控今日用量与速率配额窗口（<code>/api/metrics/acp-usage</code> 与 <code>/api/metrics/acp-limits</code>）。</span></li>
+                <li><span class="spec-check">✓</span><span><strong>多阶段模型编排器（Model Orchestrator）</strong>：在设置中可为 <code>plan</code>（规划）、<code>execute</code>（实现）与 <code>test</code>（测试验收）三个阶段分别指派最合适的模型，简单问答直答、复杂任务自动跨阶段切换。</span></li>
+                <li><span class="spec-check">✓</span><span><strong>全局自由智能体预设</strong>：在「设置 → 智能体」自由创建、编辑与随时删除全局角色（存储于 <code>@reeve</code>），任意项目或个人对话中直接 <code>@角色名</code> 呼出。</span></li>
+              </ul>
+            </div>
+
+            
+          </section>
+
+          <!-- 3. Slash Commands -->
+          <section class="doc-section" id="commands">
+            <div data-active-lang-block="zh">
+              <h2>3. 核心斜杠指令与快捷键速查</h2>
+              <p>
+                在 Reeve 对话输入台直接键入 <code>/</code> 会弹出不占布局空间的悬浮指令面板，支持全键盘选择。高频指令如下：
+              </p>
+              <div class="doc-table-wrap">
+                <table class="doc-table">
+                  <thead>
+                    <tr><th>指令 / 快捷键</th><th>分类</th><th>说明</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>/orchestrator</code></td><td>编排</td><td>自动编排器：简单问答直答，复杂工程按需创建角色并多阶段委派</td></tr>
+                    <tr><td><code>/swarm</code></td><td>并发</td><td>蜂群并行：拆解互不重叠分片，自动为每个 Worker 分配独立 Git Worktree 沙箱</td></tr>
+                    <tr><td><code>/teamwork</code></td><td>协同</td><td>团队接力：按「方案设计 → 核心实现 → 交叉审查与测试验收」协作推进</td></tr>
+                    <tr><td><code>/board</code></td><td>黑板</td><td>查看实时共享协作黑板（<code>contract</code> / <code>finding</code> / <code>handoff</code> / <code>risk</code>）</td></tr>
+                    <tr><td><code>/worktrees</code></td><td>沙箱</td><td>查看单沙箱与聚合 Diff、执行冲突预检、一键「仅合入无冲突沙箱」或丢弃</td></tr>
+                    <tr><td><code>/grill-me</code></td><td>访谈</td><td>只读深度访谈模式：写代码前通过结构化追问对齐需求与架构决策</td></tr>
+                    <tr><td><code>/checkpoints</code> · <code>/rollback</code></td><td>回滚</td><td>查阅每轮自动保存的文件变更快照，执行冲突感知差异预览与安全回滚</td></tr>
+                    <tr><td><code>/compact</code></td><td>上下文</td><td>手动或在高水位提示下压缩长对话上下文，生成历史分界摘要卡</td></tr>
+                    <tr><td><code>/create</code></td><td>扩展</td><td>创造模式：用自然语言生成原生插件或主题，经 <code>slotVerification</code> 自检后热挂载</td></tr>
+                    <tr><td><code>/plugins</code> · <code>/usage</code></td><td>管理</td><td>直达独立全屏「扩展」工作区（插件 / Skills / MCP）或独立「用量统计」弹窗</td></tr>
+                    <tr><td><code>/screenshot</code> · <code>⌘⇧S</code></td><td>捕获</td><td>发起原生区域截屏、自动避让主窗全屏快照或指定应用窗口离屏快照</td></tr>
+                    <tr><td><code>/perm-approve</code> · <code>/perm-full</code></td><td>权限</td><td>在「请求批准」与「完全访问」两级工具权限模式间快速切换</td></tr>
+                    <tr><td><code>Ctrl+B</code></td><td>终端</td><td>将运行中的 <code>run_command</code> 无损转为后台持久化托管命令，结束后自动抓检查点</td></tr>
+                    <tr><td><code>⌘F</code> · <code>⌘7</code></td><td>界面</td><td>对话内搜索高亮跳转 / 快捷开关右侧团队协同与多话题直聊面板</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            
+          </section>
+
+          <!-- 4. Sandbox, Approvals & Hooks -->
+          <section class="doc-section" id="sandbox">
+            <div data-active-lang-block="zh">
+              <h2>4. OS 级安全沙箱、两级审批与生命周期 Hooks</h2>
+              <p>
+                Reeve 的 Harness 层默认按最小权限与纵深防御设计，确保 Agent 在本机执行命令、修改文件或访问网络时全程可控。
+              </p>
+              <h3>OS 级执行沙箱（设置 → 通用）</h3>
+              <ul class="spec-list">
+                <li><span class="spec-check">•</span><span><code>workspace_write</code>（推荐）：仅允许在当前项目工作区与安全临时目录内写入，工作区外路径与越界符号链接一律拦截。</span></li>
+                <li><span class="spec-check">•</span><span><code>read_only</code>：纯只读隔离模式，适用于代码审查、安全排查与只读测试验证。</span></li>
+                <li><span class="spec-check">•</span><span><code>off</code>：关闭 OS 级进程沙箱（仍保留工作区路径校验、危险命令分类审批与 SSRF 防护）。</span></li>
+                <li><span class="spec-check">•</span><span><code>allowNetwork</code> 独立开关：控制沙箱内子进程是否允许外联网络（macOS Seatbelt 默认阻断入站监听）。</span></li>
+              </ul>
+
+              <h3>11 事件生命周期 Hooks</h3>
+              <p>
+                可在「设置 → Hooks」中注册本机脚本，监听并介入 11 个关键生命周期事件，包括 <code>PreToolUse</code>（支持返回 <code>updatedInput</code> 深度合并改写工具入参）、<code>PostToolUse</code>（支持返回 <code>updatedOutput</code> 脱敏或改写输出）、<code>PreCompact</code>（上下文压缩前钩子）与 <code>Notification</code>。
+              </p>
+            </div>
+
+            
+          </section>
+
+          <!-- 5. Design Board, Aide, LoopForge & Mobile -->
+          <section class="doc-section" id="aide-mobile">
+            <div data-active-lang-block="zh">
+              <h2>5. Design Board、Aide、LoopForge 与远程协同</h2>
+              <ul class="spec-list">
+                <li><span class="spec-check">✓</span><span><strong>AI Design Engineer 闭环（Design Board &amp; Design DNA）</strong>：通过 <code>.reeve/DESIGN.md</code> 与 <code>.reeve/design-tokens.json</code> 固化项目设计语言；使用 Design Board 在独立分支并发生成多套 UI 方案、自动打分体检，并支持内置浏览器元素点选反查 DOM/源码线索、多视口双主题批量抓图、四模式像素级 Design Diff 与 <code>render_code_image</code> 代码直出高清设计图。</span></li>
+                <li><span class="spec-check">✓</span><span><strong>Aide 个人空间</strong>：包含每日简报（Briefing）、灵感火花（Sparks）、多模态知识库、力导向交互式知识图谱与媒体图库（含视频支持）。讨论成熟后点击「以此新建工作项目…」即可携带上下文直接落地代码仓。</span></li>
+                <li><span class="spec-check">✓</span><span><strong>LoopForge 2D 自动化流程画布</strong>：支持四端口贝塞尔连线（含失败自动返工回边）、自然语言 AI 自动生成流程图、节点单步试跑、人工审批门与标准 5 段 Cron 表达式定时巡检。</span></li>
+                <li><span class="spec-check">✓</span><span><strong>移动端远程协同（<code>/mobile</code> 已可用 · 原生 App 敬请期待）</strong>：在「设置 → 移动端与远程」开启局域网或 Tailscale 安全监听，即可通过 5 分钟单次 6 位配对码或二维码接入内置 <code>/mobile</code> 浏览器远程控制台进行状态同步、工具审批与紧急暂停；iOS 与 Android 原生伴侣客户端正在深度打磨中，敬请期待。</span></li>
+              </ul>
+            </div>
+
+            
+          </section>
+
+          <!-- 6. Plugin Dev -->
+          <section class="doc-section" id="plugin-dev">
+            <div data-active-lang-block="zh">
+              <h2>6. 插件开发、官方 CLI 与安全契约规范</h2>
+              <p>
+                除了在 Reeve 中输入 <code>/create</code> 对话生成插件，也可以一键安装官方 AI 插件开发技能包，或直接使用内置 <code>reeve plugin</code> CLI 脚手架与 DevLink 源码热重载在本地开发并测试插件：
+              </p>
+
+              <div class="doc-code-card">
+                <div class="doc-code-head">
+                  <span>安装官方插件与主题编写 AI Skills</span>
+                  <button type="button" class="copy-mini-btn" data-copy-target="docSkillsCmd" data-i18n="common.copy">复制</button>
+                </div>
+                <pre id="docSkillsCmd">npx skills add MokitaStark/reeve-releases</pre>
+              </div>
+
+              <div class="doc-code-card">
+                <div class="doc-code-head">
+                  <span>官方 reeve plugin CLI：创建脚手架 → 源码热重载 → 静态审计 → 实时日志</span>
+                  <button type="button" class="copy-mini-btn" data-copy-target="docPluginCliCmd" data-i18n="common.copy">复制</button>
+                </div>
+                <pre id="docPluginCliCmd">reeve plugin create my-plugin --template quick   # 支持 quick / slot / config / theme / genui-style
+reeve plugin dev ./my-plugin                    # DevLink 挂载 + 源码监听自动热重载
+reeve plugin verify ./my-plugin --json          # 校验清单、双语/预览图/依赖、安全规范与 UTF-8 SHA-256
+reeve plugin logs my-plugin --follow            # 实时拉取 Worker 脱敏日志环（最近 200 条）
+reeve plugin install npm:reeve-plugin-demo      # 兼容 npm: 包（含构建脚本显式审批门禁）</pre>
+              </div>
+
+              <h3><code>reeve plugin</code> CLI 核心子命令速查</h3>
+              <div class="table-wrap">
+                <table class="doc-table">
+                  <thead>
+                    <tr><th>子命令</th><th>能力说明</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>reeve plugin create &lt;name&gt;</code></td><td>生成零依赖脚手架（<code>--template quick|slot|config|theme|genui-style</code>），开箱附带单测与 <code>locale/{zh,en}.json</code></td></tr>
+                    <tr><td><code>reeve plugin dev &lt;dir&gt;</code></td><td>建立 DevLink 软挂接，实时监听源码、<code>locale/</code>、<code>docs/DETAIL.md</code> 与 <code>previews/</code> 变更自动热重载</td></tr>
+                    <tr><td><code>reeve plugin verify [dir]</code></td><td>离线静态审计（清单、<code>contractVersion: 1</code>、双语 <code>locale/*.json</code>、<code>docs/DETAIL.md</code>、<code>previews</code>、<code>dependencies</code> 与 UTF-8 确定性 <code>SHA-256</code>），输出 <code>locales</code> / <code>previewsCount</code> / <code>dependenciesCount</code></td></tr>
+                    <tr><td><code>reeve plugin logs &lt;id&gt;</code></td><td>查询 Worker 200 条内存脱敏日志环，支持 <code>--follow</code> 增量追踪（单调 <code>Seq</code> 游标防丢行）</td></tr>
+                    <tr><td><code>reeve plugin pack &lt;dir&gt;</code> / <code>install</code></td><td>打包合规发行物并计算 <code>SHA-256</code>；支持从官方市场、本地目录或 <code>npm:&lt;pkg&gt;</code> 安装与一键原子回滚</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>插件开发四条黄金守则与运行时契约</h3>
+              <ul class="spec-list">
+                <li><span class="spec-check">01</span><span><strong>严禁污染 <code>stdout</code>，善用 <code>ctx.effect</code> 自动回收</strong>：Worker 通过 <code>stdin/stdout</code> 单行 JSON-Line 通信，禁止调用 <code>console.log</code>（诊断请用 <code>console.error</code> 进入脱敏日志环）；在 <code>activate(ctx)</code> 中注册定时器、连接或监听器时使用 <code>ctx.effect</code> / <code>ctx.onDispose</code>，停用、重载或激活失败时宿主按 LIFO 逆序自动清理。</span></li>
+                <li><span class="spec-check">02</span><span><strong>官方插件零 <code>node_modules</code>，第三方支持 <code>npm:</code> 审批安装</strong>：85 款官方内置插件坚持纯标准库零依赖极速离线（20 MB 上限）；第三方/社区扩展支持 <code>npm:&lt;pkg&gt;</code> 安装，宿主先弹窗审批权限，再对顶层 <code>preinstall/install/postinstall</code> 要求显式构建审批，且传递依赖强制 <code>--ignore-scripts</code> 隔离供应链风险。</span></li>
+                <li><span class="spec-check">03</span><span><strong>完整声明式契约（权限 / 授权 / 配置 / 依赖）</strong>：纯查询工具如实标记 <code>"readOnly": true</code>；接入云服务或 SaaS 优先声明 <code>manifest.auth</code>（复用平台 OAuth 2.0 PKCE、CLI 会话或加密凭据保险箱）；可调参数通过 <code>configSchema</code> 声明自动生成设置表单；跨插件依赖通过 <code>manifest.dependencies</code> 声明，由宿主执行 SemVer 校验、环路拦截（<code>409</code>）与反向 <code>DependedBy</code> 保护。</span></li>
+                <li><span class="spec-check">04</span><span><strong>路径防穿越、凭据脱敏与静态媒体安全</strong>：文件操作严格限定在 <code>context.project.rootPath</code> 且防符号链接逃逸；外部鉴权请求设置 <code>redirect: 'error'</code>；双语 <code>locale/*.json</code>（最多 8 种 BCP-47 语言）、<code>docs/DETAIL.md</code>（≤128 KiB）与 <code>previews</code>（≤4 项，SVG 白名单净化且禁空壳、位图限 4096×4096 防解压炸弹）均为零代码静态加载。</span></li>
+              </ul>
+
+              <div class="callout-box">
+                全部 5 套官方示例模板（<code>quick-starter</code>、<code>slot-starter</code>、<code>config-starter</code>、<code>theme-starter</code>、<code>genui-style-starter</code>）、<code>@reeve/plugin-test</code> 单测框架与私有市场 <code>registry.json</code> 规范，可直达
+                <a href="https://github.com/MokitaStark/reeve-releases/blob/main/docs/plugin-development.md" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:600;">GitHub 完整插件开发手册 ↗</a>
+                或访问 <a href="/zh/plugins" style="text-decoration:underline; font-weight:600;">插件生态专页</a>。
+              </div>
+            </div>
+
+            
+          </section>
+
+          <!-- 7. Security & Auto Update -->
+          <section class="doc-section" id="security-update">
+            <div data-active-lang-block="zh">
+              <h2>7. Ed25519 数字签名校验与免限流自动更新</h2>
+              <p>
+                每次发布的平台更新清单（<code>update-&lt;target&gt;.json</code>）、全量安装包、增量差分包（<code>.delta</code>）及校验文件（<code>SHA256SUMS</code> / <code>SHA256SUMS.sig</code>）均经离线 Ed25519 私钥签名，验证公钥固定公开在
+                <a href="https://github.com/MokitaStark/reeve-releases/blob/main/update.pub" target="_blank" rel="noopener noreferrer" style="color:var(--accent); text-decoration:underline;">MokitaStark/reeve-releases/update.pub</a>。
+              </p>
+              <p>
+                桌面端内置自研更新管理器（「设置 → 应用更新」及侧栏底栏悬浮更新卡片），直连静态签名资产规避 GitHub API 速率限制，支持稳定版与 Beta 通道增量升级，并在每次升级替换前自动执行本地 SQLite 数据库热备份。
+              </p>
+            </div>
+
+            
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <a href="/zh/" class="brand">
+          <img class="brand-icon brand-mark-dark" src="/assets/reeve-mark-dark.png" alt="Reeve" width="20" height="20" />
+          <img class="brand-icon brand-mark-light" src="/assets/reeve-mark-light.png" alt="Reeve" width="20" height="20" />
+          <span>Reeve</span>
+        </a>
+        <span>·</span>
+        <a href="https://usereeve.si" class="mono">usereeve.si</a>
+        <span>·</span>
+        <span>© 2026 Reeve</span>
+      </div>
+      <div class="footer-links">
+        <a href="/zh/" data-i18n="nav.home">首页</a>
+        <a href="/zh/harness" data-i18n="nav.harness">Harness</a>
+        <a href="/zh/plugins" data-i18n="nav.plugins">插件生态</a>
+        <a href="/zh/download" data-i18n="nav.download">下载</a>
+        <a href="https://github.com/MokitaStark/reeve-releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">GitHub Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/i18n-data.js?v=20261201-7"></script>
+  <script src="/app.js?v=20261201-7"></script>
+</body>
+</html>

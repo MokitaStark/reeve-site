@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-locale="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download &amp; Releases — Reeve</title>
+  <meta name="description" content="Download Ed25519-signed Reeve Desktop v0.1.030 for macOS (Apple Silicon), Windows (x64 / ARM64), and Linux (x86_64), plus the one-line verified installer and release notes." />
+  <link rel="canonical" href="https://usereeve.si/download" />
+  <link rel="alternate" hreflang="en" href="https://usereeve.si/download" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://usereeve.si/zh/download" />
+  <link rel="alternate" hreflang="x-default" href="https://usereeve.si/download" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Reeve" />
+  <meta property="og:url" content="https://usereeve.si/download" />
+  <meta property="og:title" content="Download &amp; Releases — Reeve" />
+  <meta property="og:description" content="Download Ed25519-signed Reeve Desktop v0.1.030 for macOS (Apple Silicon), Windows (x64 / ARM64), and Linux (x86_64), plus the one-line verified installer and release notes." />
+  <meta property="og:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Download &amp; Releases — Reeve" />
+  <meta name="twitter:description" content="Download Ed25519-signed Reeve Desktop v0.1.030 for macOS (Apple Silicon), Windows (x64 / ARM64), and Linux (x86_64), plus the one-line verified installer and release notes." />
+  <meta name="twitter:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="stylesheet" href="/styles.css?v=20261201-7" />
+</head>
+<body data-page="download">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="page-grid-bg" aria-hidden="true"></div>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <!-- Floating Island Navigation -->
+  <div class="navbar-wrap">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="/" class="brand" aria-label="Reeve Home">
+          <img class="brand-icon brand-mark-dark" src="/assets/reeve-mark-dark.png" alt="Reeve" width="24" height="24" />
+          <img class="brand-icon brand-mark-light" src="/assets/reeve-mark-light.png" alt="Reeve" width="24" height="24" />
+          <span>Reeve</span>
+          <span class="version-chip">v0.1.030</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+          <a href="/" data-i18n="nav.home">Home</a>
+          <a href="/harness" data-i18n="nav.harness">Harness</a>
+          <a href="/plugins" data-i18n="nav.plugins">Plugins</a>
+          <a href="/docs" data-i18n="nav.docs">Docs</a>
+          <a href="/download" class="active" data-i18n="nav.download">Download</a>
+          <a href="https://github.com/MokitaStark/reeve-releases/issues" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.feedback">Feedback</span><span class="nav-ext-arrow" aria-hidden="true">↗</span></a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="icon-btn" href="https://github.com/MokitaStark/reeve-releases/releases/latest" target="_blank" rel="noopener noreferrer" aria-label="GitHub Releases">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+          </a>
+          <button class="icon-btn" id="langToggle" type="button" aria-label="切换到简体中文">中文</button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <a class="btn btn-primary btn-sm" href="#installers" data-reeve-version>v0.1.030</a>
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <section class="subpage-hero">
+      <div class="container">
+        <div class="subpage-hero-inner">
+          <span class="eyebrow">DOWNLOAD · DESKTOP <span data-reeve-version>v0.1.030</span></span>
+          <h1 class="subpage-title">
+            <span class="hero-title-main" data-i18n="dl.title1">Download Reeve Desktop,</span><br />
+            <span class="hero-title-muted" data-i18n="dl.title2">zero dependencies, Ed25519 verified.</span>
+          </h1>
+          <p class="subpage-desc" data-i18n="dl.desc">Every installer bundles the native Go daemon, Production Agent Harness, and local SQLite database. Available for macOS (Apple Silicon), Windows (x64 / ARM64), and Linux (x86_64).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified CLI & Installers -->
+    <section class="section" id="installers">
+      <div class="container">
+        <div class="bezel-shell">
+          <div class="download-shell">
+            <div style="text-align:center; max-width:660px; margin:0 auto;">
+              <h2 class="section-title" style="font-size:26px;" data-i18n="dl.m1Title">Option 1: One-Line Verified Installer (Recommended)</h2>
+              <p class="section-desc" style="font-size:14.5px;" data-i18n="dl.m1Desc">Auto-detects architecture, checks optional host toolchains (Git / Ripgrep / Node / Bun / Chrome / Agent CLIs), verifies Ed25519 release signatures, and installs Reeve.</p>
+            </div>
+
+            <div class="install-cli-panel">
+              <div class="install-cli-tabs">
+                <div class="cli-tab-group" role="tablist" aria-label="CLI Options">
+                  <button class="cli-tab active" type="button" data-cli-os="unix">macOS / Linux</button>
+                  <button class="cli-tab" type="button" data-cli-os="unix-deps" data-i18n="dl.tDeps">+ Auto-Install Deps</button>
+                  <button class="cli-tab" type="button" data-cli-os="unix-check" data-i18n="dl.tCheck">Check Env Only</button>
+                  <button class="cli-tab" type="button" data-cli-os="unix-uninstall" data-i18n="dl.tUninst">Uninstall (Keep Data)</button>
+                  <button class="cli-tab" type="button" data-cli-os="windows">Windows PowerShell</button>
+                </div>
+                <button class="copy-mini-btn" type="button" data-copy-target="cliInstallCode" data-i18n="common.copy">Copy</button>
+              </div>
+              <div class="cli-body">
+                <code id="cliInstallCode">curl -fsSL https://github.com/MokitaStark/reeve-releases/releases/latest/download/install.sh | sh</code>
+              </div>
+            </div>
+
+            <div style="text-align:center; margin:36px 0 18px;">
+              <h2 class="section-title" style="font-size:24px;" data-i18n="dl.m2Title">Option 2: Direct Signed Installers (v0.1.030)</h2>
+            </div>
+
+            <div class="platform-grid">
+              <div class="platform-card" data-platform-card="mac">
+                <div>
+                  <div class="platform-top">
+                    <div class="platform-name">macOS</div>
+                    <span class="tag tag-blue">Apple Silicon</span>
+                  </div>
+                  <div class="platform-arch">arm64 (M1–M4) · macOS 12+</div>
+                  <div class="platform-file" style="margin-top:8px;" data-download-file="mac">reeve-0.1.030-arm64.dmg</div>
+                </div>
+                <a class="btn btn-primary btn-sm" data-download-link="mac" href="https://github.com/MokitaStark/reeve-releases/releases/download/desktop-v0.1.030/reeve-0.1.030-arm64.dmg" data-i18n="dl.btnDmg">Download .dmg</a>
+              </div>
+
+              <div class="platform-card" data-platform-card="win-x64">
+                <div>
+                  <div class="platform-top">
+                    <div class="platform-name">Windows x64</div>
+                    <span class="tag">amd64</span>
+                  </div>
+                  <div class="platform-arch">Windows 10 / 11 Installer</div>
+                  <div class="platform-file" style="margin-top:8px;" data-download-file="win-x64">reeve-setup-0.1.030-amd64.exe</div>
+                </div>
+                <a class="btn btn-secondary btn-sm" data-download-link="win-x64" href="https://github.com/MokitaStark/reeve-releases/releases/download/desktop-v0.1.030/reeve-setup-0.1.030-amd64.exe" data-i18n="dl.btnWinX64">Download x64 .exe</a>
+              </div>
+
+              <div class="platform-card" data-platform-card="win-arm64">
+                <div>
+                  <div class="platform-top">
+                    <div class="platform-name">Windows ARM64</div>
+                    <span class="tag">arm64</span>
+                  </div>
+                  <div class="platform-arch" data-i18n="dl.winArmSub">Snapdragon / Surface Native</div>
+                  <div class="platform-file" style="margin-top:8px;" data-download-file="win-arm64">reeve-setup-0.1.030-arm64.exe</div>
+                </div>
+                <a class="btn btn-secondary btn-sm" data-download-link="win-arm64" href="https://github.com/MokitaStark/reeve-releases/releases/download/desktop-v0.1.030/reeve-setup-0.1.030-arm64.exe" data-i18n="dl.btnWinArm">Download ARM64 .exe</a>
+              </div>
+
+              <div class="platform-card" data-platform-card="linux">
+                <div>
+                  <div class="platform-top">
+                    <div class="platform-name">Linux</div>
+                    <span class="tag">x86_64</span>
+                  </div>
+                  <div class="platform-arch">tar.gz · ~/.local/reeve.app</div>
+                  <div class="platform-file" style="margin-top:8px;" data-download-file="linux">reeve-0.1.030-linux-amd64.tar.gz</div>
+                </div>
+                <a class="btn btn-secondary btn-sm" data-download-link="linux" href="https://github.com/MokitaStark/reeve-releases/releases/download/desktop-v0.1.030/reeve-0.1.030-linux-amd64.tar.gz" data-i18n="dl.btnLinux">Download .tar.gz</a>
+              </div>
+            </div>
+
+            <div class="trust-row">
+              <span data-i18n="dl.trust">All platform binaries, delta patches (.delta), and SHA256SUMS are signed offline with Ed25519; local SQLite is backed up automatically before every in-app update.</span>
+              <div class="trust-links">
+                <a href="https://github.com/MokitaStark/reeve-releases/blob/main/update.pub" target="_blank" rel="noopener noreferrer" data-i18n="dl.pubKey">Ed25519 Public Key</a>
+                <a href="https://github.com/MokitaStark/reeve-releases/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">GitHub Releases</a>
+                <a href="https://github.com/MokitaStark/reeve-releases/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" data-i18n="footer.changelog">Full Changelog</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Release Milestones -->
+    <section class="section section-bordered">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">RELEASE HIGHLIGHTS</span>
+          <h2 class="section-title" data-i18n="dl.relTitle">Recent Release Milestones</h2>
+          <p class="section-desc" data-i18n="dl.relDesc">Highlights from the official repository changelog. Click below for full release notes.</p>
+        </div>
+
+        
+
+        <div class="release-list reveal" data-active-lang-block="en">
+          <article class="release-entry">
+            <div>
+              <div class="release-ver">v0.1.027</div>
+            </div>
+            <div>
+              <h3>Full-Screen Extensions Workspace, Live Wallpaper Library &amp; Turn-Aligned Paging</h3>
+              <ul>
+                <li>Added a dedicated full-screen Extensions workspace (Plugins / Skills / MCP segmented management with split details) decoupled from the standalone Usage modal.</li>
+                <li>Enhanced live canvas wallpaper skins, theme-transition ripple toggle, and <code>wallpaper-engine</code> v1.1.0; decoupled macOS menubar quick capture from global window shortcuts.</li>
+                <li>Added <code>after / around / align=turn</code> bidirectional turn-aligned message paging and live Queue / Steer follow-up strategies during active runs.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="release-entry">
+            <div><div class="release-ver">v0.1.025</div></div>
+            <div>
+              <h3>In-Place Plugin Upgrades &amp; Dual-Layer Streaming Chat Cache</h3>
+              <ul>
+                <li>Added concurrent Check Updates and in-place upgrade flows for plugins, plus structured detail cards for tools, read-only badges, managed MCPs, and permissions.</li>
+                <li>Split the chat timeline into a frozen history layer and a live tail-patch layer, eliminating full history rebuilds while streaming.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="release-entry">
+            <div><div class="release-ver">v0.1.020</div></div>
+            <div>
+              <h3>Native Render Optimization, Global Custom Agents &amp; Concurrent Scheduler</h3>
+              <ul>
+                <li>Bypassed offscreen backdrop blur when no wallpaper is active and added lock-free atomic theme slots and steady layout caching for <code>&lt; 1ms</code> frame builds.</li>
+                <li>Upgraded backend runtime to multi-session concurrency (<code>workersWG</code>, <code>effectLock</code> R/W locking, parallel read-only tool batches, and malformed tool-call recovery).</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="release-entry">
+            <div><div class="release-ver">v0.1.015</div></div>
+            <div>
+              <h3>10 Production Agent Harness Upgrades, Model Orchestrator, Grill Me &amp; A2UI</h3>
+              <ul>
+                <li>Shipped full-stack OS sandboxes (macOS Seatbelt / Linux <code>bwrap</code> + Landlock), persistent background commands, on-demand toolsets, production LSP, and cross-language AST-Grep.</li>
+                <li>Added async subagent resume, 11 Lifecycle Hooks, 18-tool MCP Server, W3C Span tracing, <code>reeve eval</code> benchmarks, <code>plan → execute → test</code> orchestration, and <code>/grill-me</code>.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <a href="/" class="brand">
+          <img class="brand-icon brand-mark-dark" src="/assets/reeve-mark-dark.png" alt="Reeve" width="20" height="20" />
+          <img class="brand-icon brand-mark-light" src="/assets/reeve-mark-light.png" alt="Reeve" width="20" height="20" />
+          <span>Reeve</span>
+        </a>
+        <span>·</span>
+        <a href="https://usereeve.si" class="mono">usereeve.si</a>
+        <span>·</span>
+        <span>© 2026 Reeve</span>
+      </div>
+      <div class="footer-links">
+        <a href="/" data-i18n="nav.home">Home</a>
+        <a href="/harness" data-i18n="nav.harness">Harness</a>
+        <a href="/plugins" data-i18n="nav.plugins">Plugins</a>
+        <a href="/docs" data-i18n="nav.docs">Docs</a>
+        <a href="https://github.com/MokitaStark/reeve-releases/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" data-i18n="footer.changelog">Full Changelog</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/i18n-data.js?v=20261201-7"></script>
+  <script src="/app.js?v=20261201-7"></script>
+</body>
+</html>

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Harness 架构 — Reeve</title>
+  <meta name="description" content="深入拆解 Reeve 生产级 Agent Harness 四层架构：OS 级执行沙箱（Seatbelt / bwrap + Landlock）、多会话并发与异步后台托管、冷启动减负与 LSP/AST-Grep、11 事件 Hooks、双向 MCP 与 reeve eval 评测闭环。" />
+  <link rel="canonical" href="https://usereeve.si/harness.html" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="stylesheet" href="./styles.css?v=20261201-5" />
+</head>
+<body data-page="harness">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="page-grid-bg" aria-hidden="true"></div>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <!-- Floating Island Navigation -->
+  <div class="navbar-wrap">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="./index.html" class="brand" aria-label="Reeve Home">
+          <img class="brand-icon brand-mark-dark" src="./assets/reeve-mark-dark.png" alt="Reeve" width="24" height="24" />
+          <img class="brand-icon brand-mark-light" src="./assets/reeve-mark-light.png" alt="Reeve" width="24" height="24" />
+          <span>Reeve</span>
+          <span class="version-chip">v0.1.030</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+          <a href="./index.html" data-i18n="nav.home">首页</a>
+          <a href="./harness.html" class="active" data-i18n="nav.harness">Harness</a>
+          <a href="./plugins.html" data-i18n="nav.plugins">插件生态</a>
+          <a href="./docs.html" data-i18n="nav.docs">使用文档</a>
+          <a href="./download.html" data-i18n="nav.download">下载</a>
+          <a href="https://github.com/MokitaStark/reeve-releases/issues" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.feedback">反馈</span><span class="nav-ext-arrow" aria-hidden="true">↗</span></a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="icon-btn" href="https://github.com/MokitaStark/reeve-releases" target="_blank" rel="noopener noreferrer" aria-label="GitHub Releases">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+          </a>
+          <button class="icon-btn" id="langToggle" type="button" aria-label="Switch Language">EN</button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <a class="btn btn-primary btn-sm" href="./download.html" data-i18n="nav.cta">下载 v0.1.030</a>
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <!-- Subpage Hero -->
+    <section class="subpage-hero">
+      <div class="container">
+        <div class="subpage-hero-inner">
+          <span class="eyebrow">AGENT HARNESS ARCHITECTURE</span>
+          <h1 class="subpage-title">
+            <span class="hero-title-main" data-i18n="har.title1">以项目为边界的</span>
+            <span class="hero-title-muted" data-i18n="har.title2">生产级 Multi-Agent Harness。</span>
+          </h1>
+          <p class="subpage-desc" data-i18n="har.desc">
+            Reeve 自身就是内置执行平面：模型调用、工具循环、OS 级沙箱、Git Worktree 隔离、上下文压缩、权限审批、检查点回滚、双向 MCP、W3C 追踪与回归评测全部运行在本地 Go 守护引擎中——让每一个 Agent 的行为可边界化、可审计、可回滚。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Four-Layer Architecture -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">FOUR-PLANE ARCHITECTURE</span>
+          <h2 class="section-title" data-i18n="har.lTitle">四层清晰解耦：控制平面不感知模型，执行平面不感知流程</h2>
+          <p class="section-desc" data-i18n="har.lDesc">
+            无论是内置 Go Runner 还是通过 ACP / MCP 接入的外部 Agent（Claude Code、Codex、Gemini CLI），都以完全同权的身份在统一项目边界内认领任务、发布黑板契约并提交检查点。
+          </p>
+        </div>
+
+        <div class="bezel-shell reveal">
+          <div style="padding:18px; border-radius:calc(var(--r-xl) - 7px); background:var(--bg); border:1px solid var(--hairline);">
+            <div class="layer-stack" data-lang-block="zh">
+              <div class="arch-layer">
+                <div class="layer-meta">
+                  <span class="layer-tag">LAYER 01 · ACCESS</span>
+                  <span class="layer-name">接入平面</span>
+                </div>
+                <div class="layer-pills">
+                  <span class="layer-pill"><strong>Go/MyGo 原生桌面</strong> (Liquid Glass)</span>
+                  <span class="layer-pill"><strong>REST + SSE 流式批处理</strong></span>
+                  <span class="layer-pill"><strong>对外 MCP Server</strong> (18 Tools)</span>
+                  <span class="layer-pill"><strong>/mobile 远程访问</strong> (LAN / Tailscale)</span>
+                </div>
+              </div>
+
+              <div class="arch-layer">
+                <div class="layer-meta">
+                  <span class="layer-tag">LAYER 02 · CONTROL</span>
+                  <span class="layer-name">控制平面</span>
+                </div>
+                <div class="layer-pills">
+                  <span class="layer-pill"><strong>项目边界 &amp; 角色模型</strong></span>
+                  <span class="layer-pill"><strong>四列任务 DAG 状态机</strong></span>
+                  <span class="layer-pill"><strong>两级权限审批门禁</strong></span>
+                  <span class="layer-pill"><strong>共享黑板 (/board) &amp; 多话题直聊</strong></span>
+                  <span class="layer-pill"><strong>每轮自动文件检查点 (/checkpoints)</strong></span>
+                </div>
+              </div>
+
+              <div class="arch-layer is-core">
+                <div class="layer-meta">
+                  <span class="layer-tag">LAYER 03 · EXECUTION</span>
+                  <span class="layer-name">执行平面（Core Harness）</span>
+                </div>
+                <div class="layer-pills">
+                  <span class="layer-pill"><strong>多会话并发调度</strong> (workersWG)</span>
+                  <span class="layer-pill"><strong>作用域读写锁</strong> (effectLock)</span>
+                  <span class="layer-pill"><strong>OS 级沙箱</strong> (Seatbelt / bwrap+Landlock)</span>
+                  <span class="layer-pill"><strong>Git Worktree 并发分支隔离</strong></span>
+                  <span class="layer-pill"><strong>异步后台命令托管</strong> (Ctrl+B)</span>
+                  <span class="layer-pill"><strong>畸形工具调用自动纠偏</strong></span>
+                  <span class="layer-pill"><strong>W3C Span 遥测 &amp; reeve eval</strong></span>
+                </div>
+              </div>
+
+              <div class="arch-layer">
+                <div class="layer-meta">
+                  <span class="layer-tag">LAYER 04 · CAPABILITY</span>
+                  <span class="layer-name">能力平面</span>
+                </div>
+                <div class="layer-pills">
+                  <span class="layer-pill"><strong>云端模型协议</strong> (Claude / OpenAI / Gemini / DeepSeek)</span>
+                  <span class="layer-pill"><strong>ACP 会话池</strong> (6 大本机 Agent CLI)</span>
+                  <span class="layer-pill"><strong>生产级 LSP + AST-Grep</strong></span>
+                  <span class="layer-pill"><strong>Browser Use (CDP) &amp; Computer Use</strong></span>
+                  <span class="layer-pill"><strong>11 事件 Hooks &amp; <span data-plugin-count="total">85</span> 官方扩展</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="layer-stack" data-lang-block="en" hidden>
+              <div class="arch-layer">
+                <div class="layer-meta">
+                  <span class="layer-tag">LAYER 01 · ACCESS</span>
+                  <span class="layer-name">Access Plane</span>
+                </div>
+                <div class="layer-pills">
+                  <span class="layer-pill"><strong>Go/MyGo Native Desktop</strong> (Liquid Glass)</span>
+                  <span class="layer-pill"><strong>REST + SSE Stream Batching</strong></span>
+                  <span class="layer-pill"><strong>Exposed MCP Server</strong> (18 Tools)</span>
+                  <span class="layer-pill"><strong>/mobile Remote Console</strong> (LAN / Tailscale)</span>
+                </div>
+              </div>
+
+              <div class="arch-layer">
+                <div class="layer-meta">
+                  <span class="layer-tag">LAYER 02 · CONTROL</span>
+                  <span class="layer-name">Control Plane</span>
+                </div>
+                <div class="layer-pills">
+                  <span class="layer-pill"><strong>Project Boundary &amp; Role Model</strong></span>
+                  <span class="layer-pill"><strong>4-Column Task DAG State Machine</strong></span>
+                  <span class="layer-pill"><strong>Two-Tier Approval Gates</strong></span>
+                  <span class="layer-pill"><strong>Shared Blackboard (/board) &amp; Threads</strong></span>
+                  <span class="layer-pill"><strong>Auto Per-Turn Checkpoints (/checkpoints)</strong></span>
+                </div>
+              </div>
+
+              <div class="arch-layer is-core">
+                <div class="layer-meta">
+                  <span class="layer-tag">LAYER 03 · EXECUTION</span>
+                  <span class="layer-name">Execution Plane (Core Harness)</span>
+                </div>
+                <div class="layer-pills">
+                  <span class="layer-pill"><strong>Multi-Session Scheduler</strong> (workersWG)</span>
+                  <span class="layer-pill"><strong>Scoped R/W Lock</strong> (effectLock)</span>
+                  <span class="layer-pill"><strong>OS Sandbox</strong> (Seatbelt / bwrap+Landlock)</span>
+                  <span class="layer-pill"><strong>Git Worktree Parallel Isolation</strong></span>
+                  <span class="layer-pill"><strong>Async Background Ops</strong> (Ctrl+B)</span>
+                  <span class="layer-pill"><strong>Malformed Tool-Call Auto-Recovery</strong></span>
+                  <span class="layer-pill"><strong>W3C Span Tracing &amp; reeve eval</strong></span>
+                </div>
+              </div>
+
+              <div class="arch-layer">
+                <div class="layer-meta">
+                  <span class="layer-tag">LAYER 04 · CAPABILITY</span>
+                  <span class="layer-name">Capability Plane</span>
+                </div>
+                <div class="layer-pills">
+                  <span class="layer-pill"><strong>Cloud Model APIs</strong> (Claude / OpenAI / Gemini / DeepSeek)</span>
+                  <span class="layer-pill"><strong>ACP Session Pool</strong> (6 Local Agent CLIs)</span>
+                  <span class="layer-pill"><strong>Production LSP + AST-Grep</strong></span>
+                  <span class="layer-pill"><strong>Browser Use (CDP) &amp; Computer Use</strong></span>
+                  <span class="layer-pill"><strong>11 Lifecycle Hooks &amp; <span data-plugin-count="total">85</span> Official Plugins</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real Harness Screenshots Pair -->
+        <div class="portal-grid reveal" style="margin-top:24px;">
+          <div class="shot-frame">
+            <span class="corner-tick tick-tl" aria-hidden="true">+</span>
+            <span class="corner-tick tick-tr" aria-hidden="true">+</span>
+            <span class="corner-tick tick-bl" aria-hidden="true">+</span>
+            <span class="corner-tick tick-br" aria-hidden="true">+</span>
+            <div class="shot-frame-bar">
+              <span class="shot-fig-code">[ fig.01 · internal/sandbox &amp; approvals ]</span>
+              <span data-i18n="common.clickZoom">点击放大 ↗</span>
+            </div>
+            <div class="shot-stage" data-lightbox-group data-lightbox-caption="[ fig.01 ] OS 级命令执行沙箱与两级工具权限配置界面" data-lightbox-caption-en="[ fig.01 ] OS Execution Sandbox & Two-Tier Tool Approval Settings">
+              <img class="shot-dark" src="./assets/shots/sandbox-settings-dark.webp" alt="Reeve OS 沙箱与工具权限实机界面（深色）" loading="lazy" />
+              <img class="shot-light" src="./assets/shots/sandbox-settings-light.webp" alt="Reeve OS 沙箱与工具权限实机界面（浅色）" loading="lazy" />
+            </div>
+          </div>
+
+          <div class="shot-frame">
+            <span class="corner-tick tick-tl" aria-hidden="true">+</span>
+            <span class="corner-tick tick-tr" aria-hidden="true">+</span>
+            <span class="corner-tick tick-bl" aria-hidden="true">+</span>
+            <span class="corner-tick tick-br" aria-hidden="true">+</span>
+            <div class="shot-frame-bar">
+              <span class="shot-fig-code">[ fig.02 · swarm-topology-replay ]</span>
+              <span data-i18n="common.clickZoom">点击放大 ↗</span>
+            </div>
+            <div class="shot-stage" data-lightbox-group data-lightbox-caption="[ fig.02 ] 多智能体并发协同拓扑与步骤回放界面" data-lightbox-caption-en="[ fig.02 ] Multi-Agent Parallel Topology & Step Replay Inspector">
+              <img class="shot-dark" src="./assets/shots/swarm-graph-dark.webp" alt="Reeve 多智能体协同拓扑回放实机界面（深色）" loading="lazy" />
+              <img class="shot-light" src="./assets/shots/swarm-graph-light.webp" alt="Reeve 多智能体协同拓扑回放实机界面（浅色）" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deep-Dive Bento Matrix -->
+    <section class="section section-bordered">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">SIX PRODUCTION PILLARS</span>
+          <h2 class="section-title" data-i18n="har.pTitle">面向真实研发的六大 Harness 核心支柱</h2>
+          <p class="section-desc" data-i18n-html="har.pDesc">
+            每一项能力均从后端执行引擎、本地数据库持久化到桌面/移动端 UI 全栈贯通，并经过 <code>-race</code> 并发测试与确定性回归门禁验证。
+          </p>
+        </div>
+
+        <div class="arch-bento reveal" data-lang-block="zh">
+          <article class="bento-cell span-6">
+            <div class="cell-kicker">01 · INTERNAL/SANDBOX</div>
+            <h3 class="cell-title">跨平台 OS 级执行沙箱与纵深边界防御</h3>
+            <p class="cell-desc">
+              贯通 <code>run_command</code>、<code>code_exec</code> 与 <code>/api/system/sandbox-capabilities</code> 探针，提供 <code>off</code> / <code>workspace_write</code> / <code>read_only</code> 三档策略与 <code>allowNetwork</code> 独立开关。
+            </p>
+            <div class="doc-table-wrap" style="margin:6px 0 0;">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>平台</th><th>内核隔离机制</th><th>边界防护</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>macOS</strong></td><td>动态生成 Seatbelt 策略</td><td>阻断工作区外写与入站网络</td></tr>
+                  <tr><td><strong>Linux</strong></td><td><code>bwrap</code> + 零依赖 <code>Landlock</code></td><td>ABI 探测与运行时探针</td></tr>
+                  <tr><td><strong>Windows</strong></td><td>受控策略降级 + 进程树清理</td><td>符号链接逃逸与 SSRF 拦截</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="bento-cell span-6">
+            <div class="cell-kicker">02 · CONCURRENCY &amp; ASYNC LIFECYCLE</div>
+            <h3 class="cell-title">多会话并发、后台命令持久化与子智能体续接</h3>
+            <p class="cell-desc">
+              拒绝单线程阻塞和脆弱的临时子进程。Reeve 把长任务、子智能体和定时唤醒全部纳入有界持久化状态机。
+            </p>
+            <ul class="spec-list">
+              <li><span class="spec-check">✓</span><span><strong><code>effectLock</code> 作用域读写锁</strong>：单轮只读工具并行批处理（<code>maxToolConcurrency</code>），写操作严格串行隔离。</span></li>
+              <li><span class="spec-check">✓</span><span><strong><code>Ctrl+B</code> 无损转后台</strong>：实时 SSE 尾部流不中断，重启自动恢复 <code>interrupted</code> 状态，命令退出后自动补抓 Git 检查点。</span></li>
+              <li><span class="spec-check">✓</span><span><strong>子智能体异步续接</strong>：通过 <code>subagent_status</code> / <code>subagent_send</code> / <code>subagent_cancel</code> 保留完整历史续接追问。</span></li>
+              <li><span class="spec-check">✓</span><span><strong>对话定时自唤醒</strong>：<code>schedule_wakeup</code> / <code>list_wakeups</code> / <code>cancel_wakeup</code> 支持长周期轮询与状态跟踪。</span></li>
+            </ul>
+          </article>
+
+          <article class="bento-cell span-6">
+            <div class="cell-kicker">03 · CONTEXT &amp; COST ENGINEERING</div>
+            <h3 class="cell-title">冷启动减负、KV 前缀稳定与多策略工具压缩</h3>
+            <p class="cell-desc">
+              长会话不爆上下文、不烧无效 Token，同时绝对不破坏代码编辑的精确匹配要求。
+            </p>
+            <ul class="spec-list">
+              <li><span class="spec-check">✓</span><span><strong>按词延迟激活工具组</strong>：冷启动仅挂载精简核心工具集以稳定 KV Cache 前缀，按需调用 <code>activate_toolset(query)</code> 展开长尾工具。</span></li>
+              <li><span class="spec-check">✓</span><span><strong>多策略工具输出压缩</strong>：对冗长命令与大文件返回智能精简，≤16KB 的 <code>read_file</code> 原样透传保障 <code>edit_file</code> 精确匹配，完整原文随时由 <code>read_tool_result</code> 查阅。</span></li>
+              <li><span class="spec-check">✓</span><span><strong>双向轮次对齐分页与内联 <code>/compact</code></strong>：高水位自动建议上下文压缩并生成历史分界摘要卡。</span></li>
+              <li><span class="spec-check">✓</span><span><strong>流式畸形调用纠偏</strong>：<code>ErrMalformedToolCall</code> 有界自动重试，提升复杂 JSON 工具参数稳定性。</span></li>
+            </ul>
+          </article>
+
+          <article class="bento-cell span-6">
+            <div class="cell-kicker">04 · PRODUCTION CODE INTELLIGENCE</div>
+            <h3 class="cell-title">生产级 LSP 引擎与跨语言 AST-Grep 回退</h3>
+            <p class="cell-desc">
+              让 Agent 像 IDE 一样基于真实符号表理解代码，而不是仅靠正则瞎猜行号。
+            </p>
+            <ul class="spec-list">
+              <li><span class="spec-check">✓</span><span><strong>完整 LSP 协议细节</strong>：处理 UTF-8 / UTF-16 双向列映射、<code>didClose</code> 32 文档 LRU 淘汰与 <code>workspace/configuration</code> 协商。</span></li>
+              <li><span class="spec-check">✓</span><span><strong>安全多文件重构</strong>：支持 <code>documentChanges</code> 文件重命名/创建/删除，以及 <code>lsp_rename</code> 重叠/收缩边界偏移保护与环境变量净化（已实测 <code>gopls</code> / <code>tsserver</code> / <code>clangd</code>）。</span></li>
+              <li><span class="spec-check">✓</span><span><strong>内置跨语言 <code>ast_grep</code></strong>：支持 <code>$VAR</code> / <code>$$$ARGS</code> 结构化模式匹配与步数预算防回溯。</span></li>
+              <li><span class="spec-check">✓</span><span><strong>两阶段多文件 <code>apply_patch</code></strong>：失败原子回退，绝不留下半改坏的工作区。</span></li>
+            </ul>
+          </article>
+
+          <article class="bento-cell span-6">
+            <div class="cell-kicker">05 · HOOKS &amp; BIDIRECTIONAL MCP</div>
+            <h3 class="cell-title">11 事件生命周期 Hooks 与 18 工具对外 MCP Server</h3>
+            <p class="cell-desc">
+              既能用脚本深度介入每一次工具调用与上下文压缩，也能把 Reeve 本身作为高质量工程能力底座暴露给外部 Agent。
+            </p>
+            <ul class="spec-list">
+              <li><span class="spec-check">✓</span><span><strong>11 事件生命周期 Hooks</strong>：覆盖 <code>PreToolUse</code>（支持 <code>updatedInput</code> 深度合并改写）、<code>PostToolUse</code>（支持 <code>updatedOutput</code> 清洗）、<code>PreCompact</code>、<code>Notification</code> 等。</span></li>
+              <li><span class="spec-check">✓</span><span><strong>双向 MCP（Client + 18 工具 Server）</strong>：对外暴露工作区检索、两阶段补丁、原生 LSP、任务看板与共享黑板等 18 个标准化工具。</span></li>
+              <li><span class="spec-check">✓</span><span><strong>零信任凭据脱敏</strong>：对环境变量、MCP 注入、插件日志与工具返回全链路自动脱敏敏感 Token 与密钥。</span></li>
+            </ul>
+          </article>
+
+          <article class="bento-cell span-6">
+            <div class="cell-kicker">06 · W3C TRACING &amp; REEVE EVAL</div>
+            <h3 class="cell-title">W3C 轻量遥测追踪与内置 <code>reeve eval</code> 评测闭环</h3>
+            <p class="cell-desc">
+              用真实可复现的工程指标守护 Harness 演进，而不是靠主观体感判断好坏。
+            </p>
+            <ul class="spec-list">
+              <li><span class="spec-check">✓</span><span><strong>进程内 W3C Span 追踪</strong>：支持通过 <code>GET /api/ops/traces</code> 查询全链路耗时轨迹，并支持标准 OTLP/HTTP 导出。</span></li>
+              <li><span class="spec-check">✓</span><span><strong>内置 <code>reeve eval</code> 基准评测 CLI</strong>：内置 7 组确定性 Harness 闭环用例，支持与历史基线 JSON 回归比对。</span></li>
+              <li><span class="spec-check">✓</span><span><strong>单一计费真源与用量可观测</strong>：精确核算云端模型、Prompt Cache、工具压缩节省与本地 ACP CLI 用量配额。</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="arch-bento reveal" data-lang-block="en" hidden>
+          <article class="bento-cell span-6">
+            <div class="cell-kicker">01 · INTERNAL/SANDBOX</div>
+            <h3 class="cell-title">Cross-Platform OS Sandboxes &amp; Defense in Depth</h3>
+            <p class="cell-desc">
+              Wired across <code>run_command</code>, <code>code_exec</code>, and <code>/api/system/sandbox-capabilities</code> with <code>off</code>, <code>workspace_write</code>, and <code>read_only</code> tiers plus an independent <code>allowNetwork</code> toggle.
+            </p>
+            <div class="doc-table-wrap" style="margin:6px 0 0;">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>Platform</th><th>Kernel Isolation</th><th>Boundary Guards</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>macOS</strong></td><td>Dynamic Seatbelt profile</td><td>Blocks out-of-workspace writes &amp; inbound sockets</td></tr>
+                  <tr><td><strong>Linux</strong></td><td><code>bwrap</code> + zero-dep <code>Landlock</code></td><td>Kernel ABI detection &amp; live runtime probes</td></tr>
+                  <tr><td><strong>Windows</strong></td><td>Managed policy + process-tree cleanup</td><td>Symlink-escape &amp; SSRF metadata guards</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="bento-cell span-6">
+            <div class="cell-kicker">02 · CONCURRENCY &amp; ASYNC LIFECYCLE</div>
+            <h3 class="cell-title">Multi-Session Concurrency, Background Ops &amp; Subagent Resume</h3>
+            <p class="cell-desc">
+              No single-threaded stalls or fragile orphan processes—long commands, subagents, and scheduled wakeups live in a bounded persistent state machine.
+            </p>
+            <ul class="spec-list">
+              <li><span class="spec-check">✓</span><span><strong><code>effectLock</code> scoped R/W lock</strong>: Parallelizes read-only tool batches (<code>maxToolConcurrency</code>) while serializing mutating operations cleanly.</span></li>
+              <li><span class="spec-check">✓</span><span><strong><code>Ctrl+B</code> lossless detach</strong>: Live SSE tail stays streamed, survives restarts with <code>interrupted</code> audit state, and auto-captures a Git checkpoint on exit.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Async subagent resume</strong>: <code>subagent_status</code>, <code>subagent_send</code>, and <code>subagent_cancel</code> keep full conversation history across follow-ups.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Scheduled self-wakeups</strong>: <code>schedule_wakeup</code> / <code>list_wakeups</code> / <code>cancel_wakeup</code> for long-running CI or deployment polling.</span></li>
+            </ul>
+          </article>
+
+          <article class="bento-cell span-6">
+            <div class="cell-kicker">03 · CONTEXT &amp; COST ENGINEERING</div>
+            <h3 class="cell-title">Cold-Start Slimming, Stable KV Prefix &amp; Smart Compression</h3>
+            <p class="cell-desc">
+              Prevents context blowouts and wasted tokens on long sessions without ever breaking exact-match code edits.
+            </p>
+            <ul class="spec-list">
+              <li><span class="spec-check">✓</span><span><strong>On-demand toolsets</strong>: Keeps the cold-start core toolset compact for high KV Cache hit rates; expands specialized tools via <code>activate_toolset(query)</code>.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Typed output compression</strong>: Summarizes verbose command logs while passing ≤16KB <code>read_file</code> verbatim for exact <code>edit_file</code> patches; full raw output remains accessible via <code>read_tool_result</code>.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Turn-aligned paging &amp; inline <code>/compact</code></strong>: Suggests compaction at high watermarks and inserts a clean boundary summary card.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Malformed tool-call recovery</strong>: Bounded automatic retries on <code>ErrMalformedToolCall</code> stabilize complex JSON streaming arguments.</span></li>
+            </ul>
+          </article>
+
+          <article class="bento-cell span-6">
+            <div class="cell-kicker">04 · PRODUCTION CODE INTELLIGENCE</div>
+            <h3 class="cell-title">Production LSP Client &amp; Cross-Language AST-Grep</h3>
+            <p class="cell-desc">
+              Gives agents real compiler symbol tables instead of fragile regex guesswork.
+            </p>
+            <ul class="spec-list">
+              <li><span class="spec-check">✓</span><span><strong>Complete LSP fidelity</strong>: Handles UTF-8/UTF-16 column mapping, 32-document <code>didClose</code> LRU eviction, and <code>workspace/configuration</code> negotiation.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Safe multi-file refactoring</strong>: Supports <code>documentChanges</code> (rename/create/delete) with overlap guards and sanitized environments (verified on <code>gopls</code>, <code>tsserver</code>, <code>clangd</code>).</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Built-in <code>ast_grep</code></strong>: Cross-language <code>$VAR</code> and <code>$$$ARGS</code> structural search with step-budgeted anti-backtracking.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Two-phase multi-file <code>apply_patch</code></strong>: Atomic rollback on any validation failure—never leaves a half-patched tree.</span></li>
+            </ul>
+          </article>
+
+          <article class="bento-cell span-6">
+            <div class="cell-kicker">05 · HOOKS &amp; BIDIRECTIONAL MCP</div>
+            <h3 class="cell-title">11 Lifecycle Hooks &amp; 18-Tool Exposed MCP Server</h3>
+            <p class="cell-desc">
+              Intercept every tool invocation or compaction with local scripts—and expose Reeve's own engineering tools to peer external agents.
+            </p>
+            <ul class="spec-list">
+              <li><span class="spec-check">✓</span><span><strong>11 Lifecycle Hooks</strong>: Covers <code>PreToolUse</code> (deep-merge <code>updatedInput</code>), <code>PostToolUse</code> (<code>updatedOutput</code> sanitization), <code>PreCompact</code>, <code>Notification</code>, and more.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Bidirectional MCP (Client + 18-Tool Server)</strong>: Exposes workspace search, atomic patching, native LSP, task Kanban, and shared blackboard tools.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Zero-trust secret redaction</strong>: Automatically scrubs tokens and credentials across env vars, MCP calls, plugin logs, and tool outputs.</span></li>
+            </ul>
+          </article>
+
+          <article class="bento-cell span-6">
+            <div class="cell-kicker">06 · W3C TRACING &amp; REEVE EVAL</div>
+            <h3 class="cell-title">W3C Telemetry Tracing &amp; Built-In <code>reeve eval</code></h3>
+            <p class="cell-desc">
+              Guard harness quality with reproducible benchmarks instead of guesswork.
+            </p>
+            <ul class="spec-list">
+              <li><span class="spec-check">✓</span><span><strong>In-process W3C Span tracing</strong>: Inspect end-to-end latencies via <code>GET /api/ops/traces</code> or export via standard OTLP/HTTP.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Built-in <code>reeve eval</code> CLI</strong>: Ships 7 deterministic harness regression cases with baseline JSON diffing.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Single-source usage telemetry</strong>: Accurately tracks cloud tokens, prompt cache savings, tool compression ratios, and local ACP CLI quotas.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section section-bordered">
+      <div class="container">
+        <div class="portal-grid reveal">
+          <a href="./plugins.html" class="portal-card">
+            <span class="eyebrow" style="margin-bottom:4px;">NEXT · EXTENSIONS</span>
+            <h3 class="cell-title" data-i18n="har.n1Title">浏览 85 款官方扩展与 7 大原生插槽</h3>
+            <p class="cell-desc" data-i18n="har.n1Desc">了解 Reeve 如何用零 WebView、进程隔离的声明式协议将外部基础设施接入同一个 Harness。</p>
+            <span class="portal-link" data-i18n="har.n1Link">进入插件生态 →</span>
+          </a>
+          <a href="./docs.html#sandbox" class="portal-card">
+            <span class="eyebrow" style="margin-bottom:4px;">NEXT · CONFIGURATION</span>
+            <h3 class="cell-title" data-i18n="har.n2Title">配置 OS 沙箱、审批门禁与 Hooks</h3>
+            <p class="cell-desc" data-i18n="har.n2Desc">查阅使用文档中的沙箱三档策略、斜杠指令速查表与一键验签安装指南。</p>
+            <span class="portal-link" data-i18n="har.n2Link">打开使用文档 →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <a href="./index.html" class="brand">
+          <img class="brand-icon brand-mark-dark" src="./assets/reeve-mark-dark.png" alt="Reeve" width="20" height="20" />
+          <img class="brand-icon brand-mark-light" src="./assets/reeve-mark-light.png" alt="Reeve" width="20" height="20" />
+          <span>Reeve</span>
+        </a>
+        <span>·</span>
+        <a href="https://usereeve.si" class="mono">usereeve.si</a>
+        <span>·</span>
+        <span>© 2026 Reeve</span>
+      </div>
+      <div class="footer-links">
+        <a href="./index.html" data-i18n="nav.home">首页</a>
+        <a href="./plugins.html" data-i18n="nav.plugins">插件生态</a>
+        <a href="./docs.html" data-i18n="nav.docs">使用文档</a>
+        <a href="./download.html" data-i18n="nav.download">下载</a>
+        <a href="https://github.com/MokitaStark/reeve-releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">GitHub Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./i18n-data.js?v=20261201-5"></script>
+  <script src="./app.js?v=20261201-5"></script>
+</body>
+</html>

@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-locale="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reeve — Native Multi-Agent Workbench &amp; Agent Harness</title>
+  <meta name="description" content="Reeve is a production-grade Multi-Agent Harness built into a native Go desktop workbench. Orchestrate cloud models and local Agent CLIs in isolated Git Worktrees and OS-level sandboxes with a shared blackboard, Design Board, and 85 official native plugins." />
+  <link rel="canonical" href="https://usereeve.si/" />
+  <link rel="alternate" hreflang="en" href="https://usereeve.si/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://usereeve.si/zh/" />
+  <link rel="alternate" hreflang="x-default" href="https://usereeve.si/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Reeve" />
+  <meta property="og:url" content="https://usereeve.si/" />
+  <meta property="og:title" content="Reeve — Native Multi-Agent Workbench &amp; Agent Harness" />
+  <meta property="og:description" content="Reeve is a production-grade Multi-Agent Harness built into a native Go desktop workbench. Orchestrate cloud models and local Agent CLIs in isolated Git Worktrees and OS-level sandboxes with a shared blackboard, Design Board, and 85 official native plugins." />
+  <meta property="og:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Reeve — Native Multi-Agent Workbench &amp; Agent Harness" />
+  <meta name="twitter:description" content="Reeve is a production-grade Multi-Agent Harness built into a native Go desktop workbench. Orchestrate cloud models and local Agent CLIs in isolated Git Worktrees and OS-level sandboxes with a shared blackboard, Design Board, and 85 official native plugins." />
+  <meta name="twitter:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="stylesheet" href="/styles.css?v=20261201-7" />
+</head>
+<body data-page="home">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="page-grid-bg" aria-hidden="true"></div>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <!-- Floating Island Navigation -->
+  <div class="navbar-wrap">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="/" class="brand" aria-label="Reeve Home">
+          <img class="brand-icon brand-mark-dark" src="/assets/reeve-mark-dark.png" alt="Reeve" width="24" height="24" />
+          <img class="brand-icon brand-mark-light" src="/assets/reeve-mark-light.png" alt="Reeve" width="24" height="24" />
+          <span>Reeve</span>
+          <span class="version-chip">v0.1.030</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+          <a href="/" class="active" data-i18n="nav.home">Home</a>
+          <a href="/harness" data-i18n="nav.harness">Harness</a>
+          <a href="/plugins" data-i18n="nav.plugins">Plugins</a>
+          <a href="/docs" data-i18n="nav.docs">Docs</a>
+          <a href="/download" data-i18n="nav.download">Download</a>
+          <a href="https://github.com/MokitaStark/reeve-releases/issues" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.feedback">Feedback</span><span class="nav-ext-arrow" aria-hidden="true">↗</span></a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="icon-btn" href="https://github.com/MokitaStark/reeve-releases" target="_blank" rel="noopener noreferrer" aria-label="GitHub Releases" title="GitHub Releases">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+          </a>
+          <button class="icon-btn" id="langToggle" type="button" aria-label="切换到简体中文">中文</button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <a class="btn btn-primary btn-sm" href="/download" data-i18n="nav.cta">Download v0.1.030</a>
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-header">
+          <a href="/download" class="release-pill">
+            <span class="release-pill-tag">NEW</span>
+            <span data-i18n="hero.badge">v0.1.030 · AI Design Board · 85 Official Extensions · Production Agent Harness</span>
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <h1 class="hero-title">
+            <span class="hero-title-main" data-i18n="hero.title1">The native multi-agent</span><br />
+            <span class="hero-title-muted" data-i18n="hero.title2">engineering harness.</span>
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero.subtitle">Not another multi-model chat wrapper—a production-grade Agent Harness built into a native Go desktop workbench. Orchestrate cloud models and local Agent CLIs in isolated Git Worktrees and OS-level sandboxes with a shared blackboard and verifiable delivery.</p>
+
+          <div class="hero-cta-row">
+            <a id="heroPrimaryDownload" href="https://github.com/MokitaStark/reeve-releases/releases/download/desktop-v0.1.030/reeve-0.1.030-arm64.dmg" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span id="heroDownloadLabel" data-i18n="hero.downloadMac">Download for macOS (Apple Silicon)</span>
+            </a>
+            <a href="/harness" class="btn btn-secondary" data-i18n="hero.exploreHarness">Explore Agent Harness</a>
+            <a href="/docs" class="btn btn-secondary" data-i18n="hero.readDocs">Read Documentation</a>
+          </div>
+
+          <div class="hero-quick-install">
+            <span class="prompt-sign">$</span>
+            <code id="heroInstallCmd">curl -fsSL https://github.com/MokitaStark/reeve-releases/releases/latest/download/install.sh | sh</code>
+            <button class="copy-mini-btn" type="button" data-copy-target="heroInstallCmd" data-i18n="common.copy">Copy</button>
+          </div>
+
+          <div class="hero-metrics">
+            <span><span class="dot"></span><span data-i18n="hero.m1">Go / MyGo Native UI (Zero Electron)</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m2">&lt; 1ms Frame Build · Native Fluidity</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m3">OS Sandbox + Auto Per-Turn Checkpoints</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m4">Embedded SQLite · Zero Dependencies</span></span>
+          </div>
+        </div>
+
+        <!-- Real 2x Retina Desktop App Showcase (Orca 6-Tab Switcher × Alma Crosshair Frame) -->
+        <div class="workbench-stage">
+          <div class="wb-mode-bar" role="tablist" aria-label="Reeve Real Desktop Views">
+            <button class="wb-mode-btn active" role="tab" aria-selected="true" data-shot-tab="swarm">
+              <span class="cmd">/swarm</span>
+              <span data-i18n="htab.swarm">Swarm &amp; Worktree</span>
+            </button>
+            <button class="wb-mode-btn" role="tab" aria-selected="false" data-shot-tab="design">
+              <span class="cmd">/design</span>
+              <span data-i18n="htab.design">Design Board</span>
+            </button>
+            <button class="wb-mode-btn" role="tab" aria-selected="false" data-shot-tab="board">
+              <span class="cmd">/board</span>
+              <span data-i18n="htab.board">Shared Blackboard</span>
+            </button>
+            <button class="wb-mode-btn" role="tab" aria-selected="false" data-shot-tab="loopforge">
+              <span class="cmd">LoopForge</span>
+              <span data-i18n="htab.loop">LoopForge 2D</span>
+            </button>
+            <button class="wb-mode-btn" role="tab" aria-selected="false" data-shot-tab="sandbox">
+              <span class="cmd">Sandbox</span>
+              <span data-i18n="htab.sandbox">OS Sandbox &amp; Gate</span>
+            </button>
+            <button class="wb-mode-btn" role="tab" aria-selected="false" data-shot-tab="genui">
+              <span class="cmd">render_ui</span>
+              <span data-i18n="htab.genui">Native GenUI</span>
+            </button>
+          </div>
+
+          <div class="shot-frame">
+            <span class="corner-tick tick-tl" aria-hidden="true">+</span>
+            <span class="corner-tick tick-tr" aria-hidden="true">+</span>
+            <span class="corner-tick tick-bl" aria-hidden="true">+</span>
+            <span class="corner-tick tick-br" aria-hidden="true">+</span>
+
+            <div class="shot-frame-bar">
+              <div class="shot-fig-label">
+                <span class="shot-fig-code" id="heroFigCode">[ fig.01 · /swarm &amp; git-worktree ]</span>
+                <span data-i18n="hero.figMeta">Reeve Desktop v0.1.030 · Go/MyGo Native 2x Retina (auto-swaps dark/light app skin with theme)</span>
+              </div>
+              <button type="button" id="heroShotZoom" class="shot-zoom-btn" data-i18n="common.zoom">Expand ↗</button>
+            </div>
+
+            <div class="shot-stage" data-lightbox-group>
+              <!-- Slide 1: Swarm Panel -->
+              <div class="shot-slide active" data-shot-slide="swarm" data-lightbox-caption="[ fig.01 ] /swarm Parallel Roster & Git Worktree Sandbox Panel" data-lightbox-caption-en="[ fig.01 ] /swarm Parallel Roster & Git Worktree Sandbox Panel">
+                <img class="shot-dark" src="/assets/shots/swarm-panel-dark.webp" alt="Reeve Swarm concurrent Git Worktree sandbox screenshot (Dark)" loading="eager" />
+                <img class="shot-light" src="/assets/shots/swarm-panel-light.webp" alt="Reeve Swarm concurrent Git Worktree sandbox screenshot (Light)" loading="eager" />
+              </div>
+
+              <!-- Slide 2: AI Design Board -->
+              <div class="shot-slide" data-shot-slide="design" data-lightbox-caption="[ fig.02 ] /design AI Design Engineer Multi-Variant Sandbox Board" data-lightbox-caption-en="[ fig.02 ] /design AI Design Engineer Multi-Variant Sandbox Board">
+                <img class="shot-dark" src="/assets/shots/design-board-dark.webp" alt="Reeve AI Design Board multi-variant canvas screenshot (Dark)" loading="lazy" />
+                <img class="shot-light" src="/assets/shots/design-board-light.webp" alt="Reeve AI Design Board multi-variant canvas screenshot (Light)" loading="lazy" />
+              </div>
+
+              <!-- Slide 3: Shared Blackboard -->
+              <div class="shot-slide" data-shot-slide="board" data-lightbox-caption="[ fig.03 ] /board Cross-Agent Live Shared Blackboard" data-lightbox-caption-en="[ fig.03 ] /board Cross-Agent Live Shared Blackboard">
+                <img class="shot-dark" src="/assets/shots/swarm-board-dark.webp" alt="Reeve live cross-agent shared blackboard screenshot (Dark)" loading="lazy" />
+                <img class="shot-light" src="/assets/shots/swarm-board-light.webp" alt="Reeve live cross-agent shared blackboard screenshot (Light)" loading="lazy" />
+              </div>
+
+              <!-- Slide 4: LoopForge 2D Canvas -->
+              <div class="shot-slide" data-shot-slide="loopforge" data-lightbox-caption="[ fig.04 ] LoopForge 2D Automation Canvas & Auto-Rework Loops" data-lightbox-caption-en="[ fig.04 ] LoopForge 2D Automation Canvas & Auto-Rework Loops">
+                <img class="shot-dark" src="/assets/shots/loopforge-dark.webp" alt="Reeve LoopForge 2D visual automation canvas screenshot (Dark)" loading="lazy" />
+                <img class="shot-light" src="/assets/shots/loopforge-light.webp" alt="Reeve LoopForge 2D visual automation canvas screenshot (Light)" loading="lazy" />
+              </div>
+
+              <!-- Slide 5: OS Sandbox & Approvals Settings -->
+              <div class="shot-slide" data-shot-slide="sandbox" data-lightbox-caption="[ fig.05 ] OS Execution Sandbox, Two-Tier Approvals & Companion Settings" data-lightbox-caption-en="[ fig.05 ] OS Execution Sandbox, Two-Tier Approvals & Companion Settings">
+                <img class="shot-dark" src="/assets/shots/sandbox-settings-dark.webp" alt="Reeve OS execution sandbox and approval settings screenshot (Dark)" loading="lazy" />
+                <img class="shot-light" src="/assets/shots/sandbox-settings-light.webp" alt="Reeve OS execution sandbox and approval settings screenshot (Light)" loading="lazy" />
+              </div>
+
+              <!-- Slide 6: Native GenUI -->
+              <div class="shot-slide" data-shot-slide="genui" data-lightbox-caption="[ fig.06 ] render_ui Zero-WebView Native Generative UI" data-lightbox-caption-en="[ fig.06 ] render_ui Zero-WebView Native Generative UI">
+                <img class="shot-dark" src="/assets/shots/genui-dark.webp" alt="Reeve native in-chat Generative UI charts screenshot (Dark)" loading="lazy" />
+                <img class="shot-light" src="/assets/shots/genui-light.webp" alt="Reeve native in-chat Generative UI dashboard screenshot (Light)" loading="lazy" />
+              </div>
+            </div>
+
+            <div class="shot-caption-row">
+              <span id="heroFigDesc">Coordinator chat paired live with the Swarm roster (@coordinator, @verifier, @worker-1..3) and a bottom banner highlighting 2 worktrees ready for review.</span>
+              <span class="mono" style="font-size:11.5px; color:var(--text-muted);" data-i18n="hero.lightboxHint">Click any live capture to inspect at full resolution</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Measured Engineering Specs Strip -->
+    <section class="specs-strip" aria-label="Measured Engineering Specifications">
+      <div class="container">
+        <div class="specs-grid tabular">
+          <div class="spec-stat">
+            <div class="spec-stat-val">&lt; 1ms</div>
+            <div class="spec-stat-label" data-i18n="stat.s1Label">Steady Frame Build</div>
+            <div class="spec-stat-sub" data-i18n="stat.s1Sub">Go/MyGo Native UI · Dual-Layer Stream Cache</div>
+          </div>
+          <div class="spec-stat">
+            <div class="spec-stat-val">3 Tiers</div>
+            <div class="spec-stat-label" data-i18n="stat.s2Label">OS Sandbox Policies</div>
+            <div class="spec-stat-sub" data-i18n="stat.s2Sub">macOS Seatbelt · Linux bwrap + Landlock</div>
+          </div>
+          <div class="spec-stat">
+            <div class="spec-stat-val">18 Tools</div>
+            <div class="spec-stat-label" data-i18n="stat.s3Label">Exposed MCP Tools</div>
+            <div class="spec-stat-sub" data-i18n="stat.s3Sub">Bidirectional MCP · Workspace &amp; Native LSP</div>
+          </div>
+          <div class="spec-stat">
+            <div class="spec-stat-val" data-i18n="stat.s4Val">85 Built-in</div>
+            <div class="spec-stat-label" data-i18n="stat.s4Label">Official Plugins &amp; Themes</div>
+            <div class="spec-stat-sub" data-i18n="stat.s4Sub">79 Official Tool &amp; Kit Plugins + 6 Themes</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bring Your Own Agent / Model Strip -->
+    <section class="compat-strip" aria-label="Supported Models and Agent CLIs">
+      <div class="container">
+        <p class="compat-heading" data-i18n="compat.heading">Bring your own API keys and CLI subscriptions — zero vendor lock-in across cloud APIs and local ACP agents</p>
+        <div class="compat-groups">
+          <span class="compat-item"><strong>Anthropic</strong> Claude</span>
+          <span class="compat-item"><strong>OpenAI</strong> &amp; Codex</span>
+          <span class="compat-item"><strong>Google</strong> Gemini</span>
+          <span class="compat-item"><strong>DeepSeek</strong></span>
+          <span class="compat-item"><strong>Claude Code</strong> (ACP)</span>
+          <span class="compat-item"><strong>Gemini CLI</strong> (ACP)</span>
+          <span class="compat-item"><strong>Aider · OpenCode · Goose</strong></span>
+          <span class="compat-item"><strong>Bidirectional MCP</strong></span>
+          <span class="compat-item"><strong>Custom Gateway</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01: Real Screenshot Bento Gallery -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker-row">
+            <span class="section-index-pill">01</span>
+            <span>AGENT CAPABILITIES · REAL NATIVE SCREENS</span>
+          </div>
+          <h2 class="section-title" data-i18n="cap.title">Agent capabilities engineered for real shipping</h2>
+          <p class="section-desc" data-i18n="cap.desc">Every screen below is captured directly from the native Reeve desktop app—from multi-role stage pipelines and live blackboards to 2D automation canvases and OS sandbox gates.</p>
+        </div>
+
+        <div class="shot-bento-grid reveal">
+          <!-- Wide 1 -->
+          <article class="shot-bento-card is-wide">
+            <div class="shot-thumb" data-lightbox-group data-lightbox-caption="Multi-role stage pipeline + parallel local CLI terminals" data-lightbox-caption-en="Multi-role stage pipeline + parallel local CLI terminals">
+              <span class="shot-thumb-badge">01 · WORKSPACE &amp; ACP</span>
+              <img class="shot-dark" src="/assets/shots/workspace-dark.webp" alt="Reeve multi-role stage pipeline and parallel CLI screenshot (Dark)" loading="lazy" />
+              <img class="shot-light" src="/assets/shots/workspace-light.webp" alt="Reeve multi-role stage pipeline and parallel CLI screenshot (Light)" loading="lazy" />
+            </div>
+            <div class="shot-card-body">
+              <h3 data-i18n="bento.c1Title">Multi-role stage pipeline + hybrid Cloud &amp; CLI orchestration</h3>
+              <p data-i18n-html="bento.c1Desc">Track <code>Spec → Plan → Build → Test → Ship</code> right in the topbar while cloud models and local Codex / Claude Code / Gemini CLIs collaborate side by side—jump into any live terminal in one click.</p>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="shot-bento-card">
+            <div class="shot-thumb" data-lightbox-group data-lightbox-caption="OS execution sandbox, two-tier approvals & Dynamic Island / Pet Orb" data-lightbox-caption-en="OS execution sandbox, two-tier approvals & Dynamic Island / Pet Orb">
+              <span class="shot-thumb-badge">02 · OS SANDBOX</span>
+              <img class="shot-dark" src="/assets/shots/sandbox-settings-dark.webp" alt="Reeve OS sandbox and tool permissions settings screenshot (Dark)" loading="lazy" />
+              <img class="shot-light" src="/assets/shots/sandbox-settings-light.webp" alt="Reeve OS sandbox and tool permissions settings screenshot (Light)" loading="lazy" />
+            </div>
+            <div class="shot-card-body">
+              <h3 data-i18n="bento.c2Title">OS-level execution sandboxes &amp; desktop companion modes</h3>
+              <p data-i18n-html="bento.c2Desc">Native macOS-style frosted Settings modal to configure <code>Off / Workspace Write / Read-Only</code> OS sandboxes, two-tier tool approvals, and Menu Bar / Dynamic Island / Pet Orb.</p>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="shot-bento-card">
+            <div class="shot-thumb" data-lightbox-group data-lightbox-caption="Four-column task DAG Kanban board with live agent states" data-lightbox-caption-en="Four-column task DAG Kanban board with live agent states">
+              <span class="shot-thumb-badge">03 · KANBAN DAG</span>
+              <img class="shot-dark" src="/assets/shots/kanban-dark.webp" alt="Reeve four-column task DAG Kanban board screenshot (Dark)" loading="lazy" />
+              <img class="shot-light" src="/assets/shots/kanban-light.webp" alt="Reeve four-column task DAG Kanban board screenshot (Light)" loading="lazy" />
+            </div>
+            <div class="shot-card-body">
+              <h3 data-i18n="bento.c3Title">Four-column task DAG Kanban with objective verification</h3>
+              <p data-i18n-html="bento.c3Desc">Visual <code>Todo / Doing / Review / Done</code> board wired directly to active agent sessions, sub-task dependencies, and real test verification runs.</p>
+            </div>
+          </article>
+
+          <!-- Wide 4 -->
+          <article class="shot-bento-card is-wide">
+            <div class="shot-thumb" data-lightbox-group data-lightbox-caption="LoopForge 2D automation canvas with auto-rework return loops" data-lightbox-caption-en="LoopForge 2D automation canvas with auto-rework return loops">
+              <span class="shot-thumb-badge">04 · LOOPFORGE 2D</span>
+              <img class="shot-dark" src="/assets/shots/loopforge-dark.webp" alt="Reeve LoopForge 2D automation canvas screenshot (Dark)" loading="lazy" />
+              <img class="shot-light" src="/assets/shots/loopforge-light.webp" alt="Reeve LoopForge 2D automation canvas screenshot (Light)" loading="lazy" />
+            </div>
+            <div class="shot-card-body">
+              <h3 data-i18n="bento.c4Title">LoopForge 2D automation canvas with auto-rework loops</h3>
+              <p data-i18n="bento.c4Desc">Generate flows from natural language, dry-run single nodes, route failed tests automatically back along dashed rework edges, and trigger human approval gates or 5-field Cron schedules.</p>
+            </div>
+          </article>
+
+          <!-- Wide 5 -->
+          <article class="shot-bento-card is-wide">
+            <div class="shot-thumb" data-lightbox-group data-lightbox-caption="Live shared blackboard: contracts, handoffs, findings & risks" data-lightbox-caption-en="Live shared blackboard: contracts, handoffs, findings & risks">
+              <span class="shot-thumb-badge">05 · SHARED BLACKBOARD</span>
+              <img class="shot-dark" src="/assets/shots/swarm-board-dark.webp" alt="Reeve live cross-agent shared blackboard screenshot (Dark)" loading="lazy" />
+              <img class="shot-light" src="/assets/shots/swarm-board-light.webp" alt="Reeve live cross-agent shared blackboard screenshot (Light)" loading="lazy" />
+            </div>
+            <div class="shot-card-body">
+              <h3 data-i18n-html="bento.c5Title">Live shared blackboard (<code>/board</code>) & race-condition handoffs</h3>
+              <p data-i18n-html="bento.c5Desc">Concurrent workers broadcast <code>contracts</code>, <code>handoffs</code>, <code>findings</code>, and <code>risks</code> across isolated Git worktrees—so when <code>@verifier</code> catches a race, <code>@worker-1</code> fixes it immediately.</p>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="shot-bento-card">
+            <div class="shot-thumb" data-lightbox-group data-lightbox-caption="Aide knowledge base, deliverables & pinned lessons learned" data-lightbox-caption-en="Aide knowledge base, deliverables & pinned lessons learned">
+              <span class="shot-thumb-badge">06 · AIDE KNOWLEDGE</span>
+              <img class="shot-dark" src="/assets/shots/knowledge-dark.webp" alt="Reeve Aide knowledge base and long-term memory screenshot (Dark)" loading="lazy" />
+              <img class="shot-light" src="/assets/shots/knowledge-light.webp" alt="Reeve Aide knowledge base and long-term memory screenshot (Light)" loading="lazy" />
+            </div>
+            <div class="shot-card-body">
+              <h3 data-i18n="bento.c6Title">Aide knowledge base, graph &amp; compounding memory</h3>
+              <p data-i18n="bento.c6Desc">Capture architecture specs, deliverables, and pinned lessons learned—reference any node into active sessions in one click so context compounds over time.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: AI Design Engineer Closed-Loop Showcase -->
+    <section class="section section-bordered" id="design-engineer">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker-row">
+            <span class="section-index-pill">02</span>
+            <span>NEW · AI DESIGN ENGINEER WORKFLOW</span>
+          </div>
+          <h2 class="section-title" data-i18n="de.title">Design Board multi-variant canvas &amp; closed-loop UI engineering</h2>
+          <p class="section-desc" data-i18n="de.desc">Stop shipping generic, drifting AI UIs. Reeve unifies project-level Design DNA, parallel multi-variant exploration, browser point-and-inspect source mapping, pixel-level Design Diff, and automated UI/UX audits.</p>
+        </div>
+
+        <div class="design-eng-grid reveal">
+          <div class="shot-frame" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <span class="corner-tick tick-tl" aria-hidden="true">+</span>
+            <span class="corner-tick tick-tr" aria-hidden="true">+</span>
+            <span class="corner-tick tick-bl" aria-hidden="true">+</span>
+            <span class="corner-tick tick-br" aria-hidden="true">+</span>
+            <div class="shot-frame-bar">
+              <span class="shot-fig-code">[ fig.07 · .reeve/design-board &amp; audit-score ]</span>
+              <span data-i18n="common.clickZoom">Expand ↗</span>
+            </div>
+            <div class="shot-stage" data-lightbox-group data-lightbox-caption="[ fig.07 ] Design Board Parallel Sandbox Variants & Automated UI Audit Scores" data-lightbox-caption-en="[ fig.07 ] Design Board Parallel Sandbox Variants & Automated UI Audit Scores">
+              <img class="shot-dark" src="/assets/shots/design-board-dark.webp" alt="Reeve Design Board multi-variant workspace screenshot (Dark)" loading="lazy" />
+              <img class="shot-light" src="/assets/shots/design-board-light.webp" alt="Reeve Design Board multi-variant workspace screenshot (Light)" loading="lazy" />
+            </div>
+            <div class="shot-caption-row" style="margin-top:10px; font-size:12.5px;">
+              <span data-i18n-html="de.cap">Each variant runs in its own isolated Git branch with live <code>Build → Capture → Audit → Tune</code> motion tracking.</span>
+            </div>
+          </div>
+
+          <div class="design-eng-specs">
+            <div class="design-spec-card">
+              <div class="design-spec-card-head">
+                <span data-i18n="de.s1Title">Project-level Design DNA &amp; Token governance</span>
+                <span class="tag tag-blue">.reeve/DESIGN.md</span>
+              </div>
+              <p data-i18n-html="de.s1Desc">Lock palette, typography, radii, and principles in <code>.reeve/DESIGN.md</code> and <code>design-tokens.json</code>, paired with the <code>design-tokens</code> plugin to detect drift and export CSS / Tailwind v4 / SwiftUI.</p>
+            </div>
+
+            <div class="design-spec-card">
+              <div class="design-spec-card-head">
+                <span data-i18n="de.s2Title">Browser point-and-inspect to DOM &amp; source hints</span>
+                <span class="tag">BrowserInspect</span>
+              </div>
+              <p data-i18n="de.s2Desc">Click or drag-select any region inside the built-in browser to capture selectors, Computed Styles, component source hints, and cropped references for surgical edits.</p>
+            </div>
+
+            <div class="design-spec-card">
+              <div class="design-spec-card-head">
+                <span data-i18n="de.s3Title">Multi-viewport dual-theme capture matrix &amp; 4-mode Design Diff</span>
+                <span class="tag tag-green">Pixel Diff</span>
+              </div>
+              <p data-i18n="de.s3Desc">Batch-capture breakpoints across light and dark modes and inspect changes with Side-by-Side, Curtain, Overlay, and Pixel-Diff views.</p>
+            </div>
+
+            <div class="design-spec-card">
+              <div class="design-spec-card-head">
+                <span data-i18n="de.s4Title">Automated UI/UX audit, style entropy &amp; code-to-image rendering</span>
+                <span class="tag tag-amber">render_code_image</span>
+              </div>
+              <p data-i18n-html="de.s4Desc">Automatically flag WCAG contrast, overflow, touch-target issues, and style entropy—plus headless <code>render_code_image</code> for crisp PNG deliverables from HTML/SVG/CSS.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: Reeve Mobile Coming Soon (Restrained Teaser Banner) -->
+    <section class="section section-bordered" id="mobile-companion">
+      <div class="container">
+        <div class="bezel-shell reveal">
+          <div style="padding:36px 34px; border-radius:calc(var(--r-xl) - 7px); background:var(--bg-surface); border:1px solid var(--hairline); display:flex; align-items:center; justify-content:space-between; gap:28px; flex-wrap:wrap;">
+            <div style="max-width:640px;">
+              <div class="section-kicker-row" style="margin-bottom:10px;">
+                <span class="section-index-pill">03</span>
+                <span>REEVE MOBILE · iOS &amp; ANDROID</span>
+                <span class="tag tag-amber" data-i18n="mob.badge">COMING SOON</span>
+              </div>
+              <h2 class="section-title" style="font-size:clamp(1.45rem, 2.5vw, 1.95rem); margin-bottom:10px;" data-i18n="mob.title">Native mobile companion is being crafted — stay tuned</h2>
+              <p class="section-desc" style="font-size:14.5px;" data-i18n-html="mob.desc">We are refining our native iOS and Android companion apps (mDNS LAN auto-discovery, remote approvals & emergency stop, desktop focus sync, and biometric lock) to match our desktop Liquid Glass quality bar. Meanwhile, the built-in <code>/mobile</code> web console is ready today over LAN and Tailscale.</p>
+            </div>
+
+            <div style="display:flex; flex-direction:column; align-items:flex-start; gap:10px; min-width:220px;">
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <span class="tag">iOS / Android Native</span>
+                <span class="tag">LAN Auto-Discovery</span>
+                <span class="tag">Remote Approval</span>
+              </div>
+              <a href="/docs#aide-mobile" class="btn btn-secondary btn-sm" data-i18n="mob.cta">See existing /mobile remote guide →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: Flagship Spotlight: Production Agent Harness + Comparison Table -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal" style="display:flex; align-items:flex-end; justify-content:space-between; max-width:none; gap:24px; flex-wrap:wrap;">
+          <div style="max-width:720px;">
+            <div class="section-kicker-row">
+              <span class="section-index-pill">04</span>
+              <span>PRODUCTION AGENT HARNESS</span>
+            </div>
+            <h2 class="section-title" data-i18n="hsec.title">Production Agent Harness: controllable, verifiable, reversible</h2>
+            <p class="section-desc" data-i18n="hsec.desc">What makes agents production-ready isn't prompt tricks—it's the underlying Harness: OS sandboxes, concurrent scheduling, context engineering, code intelligence, lifecycle hooks, and deterministic evals.</p>
+          </div>
+          <a href="/harness" class="btn btn-primary" data-i18n="hsec.cta">Deep-dive into Harness Architecture →</a>
+        </div>
+
+        <div class="harness-split reveal">
+          <div class="harness-nav" role="tablist" aria-label="Harness Pillars">
+            <button type="button" class="harness-tab active" data-harness-tab="sandbox">
+              <span class="harness-tab-idx">01 · OS SANDBOX</span>
+              <span class="harness-tab-name" data-i18n="hp.t1Name">OS-Level Execution Sandboxes &amp; Guards</span>
+              <span class="harness-tab-brief" data-i18n="hp.t1Brief">Seatbelt · bwrap + Landlock · Symlink &amp; SSRF</span>
+            </button>
+            <button type="button" class="harness-tab" data-harness-tab="concurrency">
+              <span class="harness-tab-idx">02 · CONCURRENCY &amp; BG</span>
+              <span class="harness-tab-name" data-i18n="hp.t2Name">Multi-Session Concurrency &amp; Background Ops</span>
+              <span class="harness-tab-brief" data-i18n="hp.t2Brief">effectLock · Ctrl+B Persist · Subagent Resume</span>
+            </button>
+            <button type="button" class="harness-tab" data-harness-tab="context">
+              <span class="harness-tab-idx">03 · CONTEXT ENGINEERING</span>
+              <span class="harness-tab-name" data-i18n="hp.t3Name">Cold-Start Slimming, KV Cache &amp; Compression</span>
+              <span class="harness-tab-brief" data-i18n="hp.t3Brief">activate_toolset · ≤16KB Exact Pass · Paging</span>
+            </button>
+            <button type="button" class="harness-tab" data-harness-tab="codeintel">
+              <span class="harness-tab-idx">04 · CODE INTELLIGENCE</span>
+              <span class="harness-tab-name" data-i18n="hp.t4Name">Production LSP &amp; Cross-Language AST-Grep</span>
+              <span class="harness-tab-brief" data-i18n="hp.t4Brief">UTF-8/16 Mapping · 32-Doc LRU · AST Fallback</span>
+            </button>
+            <button type="button" class="harness-tab" data-harness-tab="governance">
+              <span class="harness-tab-idx">05 · HOOKS &amp; BIDIRECTIONAL MCP</span>
+              <span class="harness-tab-name" data-i18n="hp.t5Name">11 Lifecycle Hooks &amp; 18-Tool MCP Server</span>
+              <span class="harness-tab-brief" data-i18n="hp.t5Brief">PreToolUse Rewrite · Peer External Agents</span>
+            </button>
+            <button type="button" class="harness-tab" data-harness-tab="eval">
+              <span class="harness-tab-idx">06 · TELEMETRY &amp; EVALS</span>
+              <span class="harness-tab-name" data-i18n="hp.t6Name">W3C Telemetry &amp; reeve eval Benchmarks</span>
+              <span class="harness-tab-brief" data-i18n="hp.t6Brief">OTLP/HTTP Spans · 7 Deterministic Gates</span>
+            </button>
+          </div>
+
+          <div class="bezel-shell">
+            <div class="harness-detail-box" style="height:100%;">
+              <div class="harness-pane active" data-harness-pane="sandbox">
+                <div>
+                  <span class="tag tag-green">internal/sandbox</span>
+                  <h3 class="cell-title" style="margin-top:12px;" data-i18n="hp.p1Title">Kernel-enforced isolation boundaries</h3>
+                  <p class="cell-desc" style="margin-top:8px;" data-i18n-html="hp.p1Desc">Provides <code>off</code>, <code>workspace_write</code>, and <code>read_only</code> policies plus independent <code>allowNetwork</code> toggles for <code>run_command</code> and <code>code_exec</code>. Uses dynamic Seatbelt profiles on macOS and <code>bwrap</code> + zero-dep kernel <code>Landlock</code> on Linux, backed by symlink-escape and SSRF guards.</p>
+                </div>
+                <pre class="harness-code-block"><span class="hl-muted"># GET /api/system/sandbox-capabilities</span>
+{
+  <span class="hl-accent">"platform"</span>: "darwin/arm64",
+  <span class="hl-accent">"driver"</span>:   <span class="hl-green">"seatbelt-dynamic"</span>,
+  <span class="hl-accent">"policies"</span>: ["off", <span class="hl-green">"workspace_write"</span>, "read_only"],
+  <span class="hl-accent">"guards"</span>:   ["symlink-boundary", "ssrf-metadata-block", "inbound-deny"]
+}</pre>
+              </div>
+
+              <div class="harness-pane" data-harness-pane="concurrency">
+                <div>
+                  <span class="tag tag-blue">workersWG · effectLock</span>
+                  <h3 class="cell-title" style="margin-top:12px;" data-i18n="hp.p2Title">Scoped read/write locks, persistent background ops &amp; checkpoints</h3>
+                  <p class="cell-desc" style="margin-top:8px;" data-i18n-html="hp.p2Desc">Supports multi-session concurrency and parallel read-only tool batches while serializing writes via <code>effectLock</code>, with bounded retries for malformed streaming tool calls. Press <code>Ctrl+B</code> to detach any command losslessly and auto-capture a Git checkpoint on exit; resume subagents asynchronously via <code>subagent_send</code>.</p>
+                </div>
+                <pre class="harness-code-block"><span class="hl-muted">// Background command + automatic checkpoint</span>
+<span class="hl-accent">run_command</span>("go test -race ./...") <span class="hl-amber">→ Ctrl+B → background_persist</span>
+  ├── SSE live tail stream (non-blocking)
+  ├── Interrupted state recovery across restart
+  └── On exit → <span class="hl-green">auto Git Checkpoint (/rollback ready)</span></pre>
+              </div>
+
+              <div class="harness-pane" data-harness-pane="context">
+                <div>
+                  <span class="tag tag-green">KV Cache · Tool Compression</span>
+                  <h3 class="cell-title" style="margin-top:12px;" data-i18n="hp.p3Title">Slim cold-start toolset, stable KV prefix &amp; smart compression</h3>
+                  <p class="cell-desc" style="margin-top:8px;" data-i18n-html="hp.p3Desc">Keeps the cold-start core toolset compact for high KV Cache hit rates and activates specialized tools on demand via <code>activate_toolset(query)</code>. Compresses verbose tool output by type while passing ≤16KB <code>read_file</code> payloads verbatim to guarantee exact patching.</p>
+                </div>
+                <pre class="harness-code-block"><span class="hl-muted">// On-demand toolsets + typed output compression</span>
+<span class="hl-accent">activate_toolset</span>({ query: "kubernetes pod logs" })  <span class="hl-green">// stable KV prefix</span>
+<span class="hl-accent">read_file</span>(≤16KB)     → <span class="hl-green">verbatim passthrough (exact patch match)</span>
+<span class="hl-accent">run_command</span>(verbose) → <span class="hl-amber">structured summary</span> (full raw in read_tool_result)</pre>
+              </div>
+
+              <div class="harness-pane" data-harness-pane="codeintel">
+                <div>
+                  <span class="tag tag-blue">Native LSP · AST-Grep</span>
+                  <h3 class="cell-title" style="margin-top:12px;" data-i18n="hp.p4Title">Semantic code navigation, refactoring &amp; structural search</h3>
+                  <p class="cell-desc" style="margin-top:8px;" data-i18n-html="hp.p4Desc">Built-in production LSP client handling UTF-8/UTF-16 column mapping, 32-document LRU eviction, <code>workspace/configuration</code>, and multi-file <code>documentChanges</code> (tested with <code>gopls</code>, <code>tsserver</code>, <code>clangd</code>), paired with cross-language <code>ast_grep</code>.</p>
+                </div>
+                <pre class="harness-code-block"><span class="hl-muted">// Production LSP + AST-Grep tools</span>
+<span class="hl-accent">lsp_definition</span> / <span class="hl-accent">lsp_references</span> / <span class="hl-accent">lsp_diagnostics</span>
+<span class="hl-accent">lsp_rename</span>     → UTF-16 offset guard + sanitized env
+<span class="hl-accent">ast_grep</span>       → <span class="hl-green">pattern: "func $NAME($$$ARGS) error"</span> (step-budgeted)</pre>
+              </div>
+
+              <div class="harness-pane" data-harness-pane="governance">
+                <div>
+                  <span class="tag tag-amber">11 Hooks · 18-Tool MCP Server</span>
+                  <h3 class="cell-title" style="margin-top:12px;" data-i18n="hp.p5Title">Programmable lifecycle hooks &amp; bidirectional MCP</h3>
+                  <p class="cell-desc" style="margin-top:8px;" data-i18n-html="hp.p5Desc">11 lifecycle Hooks including <code>PreToolUse</code> (<code>updatedInput</code> deep merge), <code>PostToolUse</code> (<code>updatedOutput</code> sanitization), <code>PreCompact</code>, and <code>Notification</code>—plus an <strong>18-tool MCP Server</strong> exposing workspace search, patching, and native LSP to external agents.</p>
+                </div>
+                <pre class="harness-code-block"><span class="hl-muted">// 11 Lifecycle Hooks + Bidirectional MCP</span>
+Hooks: <span class="hl-accent">PreToolUse</span>(updatedInput) · <span class="hl-accent">PostToolUse</span>(updatedOutput)
+       <span class="hl-accent">PreCompact</span> · <span class="hl-accent">Notification</span> · SessionStart / Stop ...
+MCP Server (18 Tools): <span class="hl-green">workspace_search · apply_patch · lsp_* · tasks · board</span></pre>
+              </div>
+
+              <div class="harness-pane" data-harness-pane="eval">
+                <div>
+                  <span class="tag tag-green">W3C Tracing · reeve eval</span>
+                  <h3 class="cell-title" style="margin-top:12px;" data-i18n="hp.p6Title">End-to-end W3C Span tracing &amp; deterministic evals</h3>
+                  <p class="cell-desc" style="margin-top:8px;" data-i18n-html="hp.p6Desc">Zero-overhead in-process W3C Span tracing queryable at <code>GET /api/ops/traces</code> with OTLP/HTTP export, alongside the built-in <strong><code>reeve eval</code></strong> CLI shipping 7 deterministic harness regression benchmarks.</p>
+                </div>
+                <pre class="harness-code-block"><span class="hl-muted">$ reeve eval --baseline ./evals/harness-baseline.json</span>
+[PASS] 01_worktree_conflict_free_merge   <span class="hl-green">142ms</span>
+[PASS] 02_seatbelt_symlink_escape_deny   <span class="hl-green"> 38ms</span>
+[PASS] 03_lsp_rename_utf16_boundary      <span class="hl-green"> 94ms</span>
+[PASS] 04_bg_command_checkpoint_rollback <span class="hl-green">211ms</span>
+<span class="hl-green">✓ 7/7 deterministic harness cases passed (0 regressions)</span></pre>
+              </div>
+
+              <div style="display:flex; align-items:center; justify-content:space-between; padding-top:14px; border-top:1px solid var(--hairline); font-size:12.5px; color:var(--text-muted); flex-wrap:wrap; gap:10px;">
+                <span data-i18n="hp.footPlanes">Access Plane → Control Plane → Execution Plane → Capability Plane</span>
+                <a href="/harness" style="color:var(--accent); font-weight:550;" data-i18n="hp.footLink">Read full 4-plane architecture &amp; evals →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="compare-wrap reveal">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th data-i18n="cmp.h1">Capability</th>
+                <th class="col-reeve" data-i18n="cmp.h2">Reeve (Native Multi-Agent Harness)</th>
+                <th data-i18n="cmp.h3">Chat Wrappers / Single-Thread IDE Plugins</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="cmp.r1k">Desktop Engine</td>
+                <td class="col-reeve" data-i18n-html="cmp.r1v"><span class="cmp-check">✓</span>Go / MyGo native UI, steady frame build &lt; 1ms</td>
+                <td class="col-other" data-i18n="cmp.r1o">Electron / WebView, sluggish on long threads</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r2k">Parallel Isolation</td>
+                <td class="col-reeve" data-i18n-html="cmp.r2v"><span class="cmp-check">✓</span>Auto Git Worktrees + live <code>/board</code> blackboard + topology replay</td>
+                <td class="col-other" data-i18n="cmp.r2o">Single working tree, high collision risk</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r3k">OS Sandbox</td>
+                <td class="col-reeve" data-i18n-html="cmp.r3v"><span class="cmp-check">✓</span>macOS Seatbelt / Linux bwrap + Landlock 3-tier isolation</td>
+                <td class="col-other" data-i18n="cmp.r3o">Prompt-only guardrails or basic denylists</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r4k">Model &amp; CLI Pool</td>
+                <td class="col-reeve" data-i18n-html="cmp.r4v"><span class="cmp-check">✓</span>Cloud APIs + 6 local ACP CLIs + <code>plan → execute → test</code></td>
+                <td class="col-other" data-i18n="cmp.r4o">Single-vendor lock-in or fragmented terminals</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r5k">Safety &amp; Governance</td>
+                <td class="col-reeve" data-i18n-html="cmp.r5v"><span class="cmp-check">✓</span>Auto per-turn checkpoints + 11 Hooks + <code>reeve eval</code></td>
+                <td class="col-other" data-i18n-html="cmp.r5o">Manual <code>git reset</code>, no programmable hooks</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r6k">UI Extensibility</td>
+                <td class="col-reeve" data-i18n-html="cmp.r6v"><span class="cmp-check">✓</span>7 native UI slots (zero WebView), 85 official plugins + <code>npm:</code> support + Unified Auth + <code>reeve plugin</code> CLI</td>
+                <td class="col-other" data-i18n="cmp.r6o">Text-only tools or separate frontend builds</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05: FAQ Accordion -->
+    <section class="section section-bordered">
+      <div class="container">
+        <div class="section-head reveal" style="margin-bottom:32px;">
+          <div class="section-kicker-row">
+            <span class="section-index-pill">05</span>
+            <span>FAQ · ANSWERED</span>
+          </div>
+          <h2 class="section-title" data-i18n="faq.title">Frequently asked questions</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item open">
+            <button type="button" class="faq-q" aria-expanded="true">
+              <span data-i18n="faq.q1">Do I need a separate subscription, or can I use my existing Claude / OpenAI / Codex accounts?</span>
+              <span class="faq-marker">[-]</span>
+            </button>
+            <div class="faq-a" data-i18n="faq.a1">Reeve has zero vendor lock-in. Bring your own API keys (Anthropic, OpenAI, Gemini, DeepSeek, or any custom gateway) and manage your existing local Claude Code, Codex, Gemini CLI, Aider, OpenCode, or Goose subscriptions via ACP.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="faq.q2">Where are my code, chats, and API keys stored? Is anything uploaded to third-party clouds?</span>
+              <span class="faq-marker">[+]</span>
+            </button>
+            <div class="faq-a" data-i18n="faq.a2">Reeve is strictly Local-First. Projects, conversations, knowledge graphs, checkpoints, and encrypted credentials live inside your local SQLite database, and model calls go directly to your configured endpoints.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="faq.q3">How does Reeve stop parallel agents from clobbering files or running unsafe commands?</span>
+              <span class="faq-marker">[+]</span>
+            </button>
+            <div class="faq-a" data-i18n-html="faq.a3">Three layers of defense: ① <code>/swarm</code> isolates every coding worker in its own Git Worktree branch; ② kernel-enforced OS sandboxes (Seatbelt / bwrap + Landlock) bound disk and network access; ③ automatic per-turn snapshots enable conflict-aware <code>/rollback</code>.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="faq.q4">How are releases verified and updated?</span>
+              <span class="faq-marker">[+]</span>
+            </button>
+            <div class="faq-a" data-i18n-html="faq.a4">Every installer, delta patch (<code>.delta</code>), and <code>SHA256SUMS</code> file is signed offline with Ed25519 against our pinned public key at <code>MokitaStark/reeve-releases/update.pub</code>. In-app updates automatically back up your SQLite database before upgrading.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cross-Page Portals -->
+    <section class="section section-bordered">
+      <div class="container">
+        <div class="portal-grid reveal">
+          <a href="/plugins" class="portal-card">
+            <span class="eyebrow" style="margin-bottom:4px;">PLUGINS &amp; SLOTS</span>
+            <h3 class="cell-title" data-i18n="p1.title">Native Plugin Ecosystem &amp; 7 UI Slots</h3>
+            <p class="cell-desc" data-i18n="p1.desc">Zero-WebView isolated workers—85 zero-dep official built-ins plus npm: package support with build-script approval, unified OAuth/CLI auth vault, SHA-256 verification, atomic rollback, bilingual previews, and reeve plugin CLI.</p>
+            <span class="portal-link" data-i18n="p1.link">Explore Plugins Page →</span>
+          </a>
+
+          <a href="/docs" class="portal-card">
+            <span class="eyebrow" style="margin-bottom:4px;">DOCUMENTATION &amp; INSTALL</span>
+            <h3 class="cell-title" data-i18n="p2.title">Documentation &amp; Verified Installer</h3>
+            <p class="cell-desc" data-i18n="p2.desc">From 3-step quickstart, full slash command reference, OS sandbox &amp; Hooks setup to Ed25519 signature verification and signed downloads.</p>
+            <span class="portal-link" data-i18n="p2.link">Read Documentation →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <a href="/" class="brand">
+          <img class="brand-icon brand-mark-dark" src="/assets/reeve-mark-dark.png" alt="Reeve" width="20" height="20" />
+          <img class="brand-icon brand-mark-light" src="/assets/reeve-mark-light.png" alt="Reeve" width="20" height="20" />
+          <span>Reeve</span>
+        </a>
+        <span>·</span>
+        <a href="https://usereeve.si" class="mono">usereeve.si</a>
+        <span>·</span>
+        <span>© 2026 Reeve</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="/harness" data-i18n="nav.harness">Harness</a>
+        <a href="/plugins" data-i18n="nav.plugins">Plugins</a>
+        <a href="/docs" data-i18n="nav.docs">Docs</a>
+        <a href="/download" data-i18n="nav.download">Download</a>
+        <a href="https://github.com/MokitaStark/reeve-releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">GitHub Releases</a>
+        <a href="https://github.com/MokitaStark/reeve-plugins" target="_blank" rel="noopener noreferrer" data-i18n="footer.pluginsRepo">Official Plugins Repo</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/i18n-data.js?v=20261201-7"></script>
+  <script src="/app.js?v=20261201-7"></script>
+</body>
+</html>
