@@ -4,25 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>使用文档 — Reeve</title>
-  <meta name="description" content="Reeve 官方使用文档：一键验签安装、3 步快速上手、模型与 ACP CLI 配置、斜杠指令速查、OS 沙箱与 Hooks、Design Board 及插件 CLI / 安全契约开发指南。" />
+  <meta name="description" content="Reeve 官方使用文档：一键验签安装、3 步快速上手、模型与 ACP CLI 配置、斜杠指令速查、OS 沙箱与 Hooks、Design Studio 及插件 CLI / 安全契约开发指南。" />
   <link rel="canonical" href="https://usereeve.si/zh/docs" />
   <link rel="alternate" hreflang="en" href="https://usereeve.si/docs" />
   <link rel="alternate" hreflang="zh-Hans" href="https://usereeve.si/zh/docs" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://usereeve.si/zh-tw/docs" />
+  <link rel="alternate" hreflang="ja" href="https://usereeve.si/ja/docs" />
+  <link rel="alternate" hreflang="ko" href="https://usereeve.si/ko/docs" />
+  <link rel="alternate" hreflang="de" href="https://usereeve.si/de/docs" />
+  <link rel="alternate" hreflang="fr" href="https://usereeve.si/fr/docs" />
+  <link rel="alternate" hreflang="es" href="https://usereeve.si/es/docs" />
+  <link rel="alternate" hreflang="pt" href="https://usereeve.si/pt/docs" />
+  <link rel="alternate" hreflang="it" href="https://usereeve.si/it/docs" />
+  <link rel="alternate" hreflang="ru" href="https://usereeve.si/ru/docs" />
   <link rel="alternate" hreflang="x-default" href="https://usereeve.si/docs" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Reeve" />
   <meta property="og:url" content="https://usereeve.si/zh/docs" />
   <meta property="og:title" content="使用文档 — Reeve" />
-  <meta property="og:description" content="Reeve 官方使用文档：一键验签安装、3 步快速上手、模型与 ACP CLI 配置、斜杠指令速查、OS 沙箱与 Hooks、Design Board 及插件 CLI / 安全契约开发指南。" />
+  <meta property="og:description" content="Reeve 官方使用文档：一键验签安装、3 步快速上手、模型与 ACP CLI 配置、斜杠指令速查、OS 沙箱与 Hooks、Design Studio 及插件 CLI / 安全契约开发指南。" />
   <meta property="og:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
   <meta property="og:locale" content="zh_CN" />
-  <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="使用文档 — Reeve" />
-  <meta name="twitter:description" content="Reeve 官方使用文档：一键验签安装、3 步快速上手、模型与 ACP CLI 配置、斜杠指令速查、OS 沙箱与 Hooks、Design Board 及插件 CLI / 安全契约开发指南。" />
+  <meta name="twitter:description" content="Reeve 官方使用文档：一键验签安装、3 步快速上手、模型与 ACP CLI 配置、斜杠指令速查、OS 沙箱与 Hooks、Design Studio 及插件 CLI / 安全契约开发指南。" />
   <meta name="twitter:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261201-7" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-3" />
 </head>
 <body data-page="docs">
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -53,12 +61,30 @@
           <a class="icon-btn" href="https://github.com/MokitaStark/reeve-releases" target="_blank" rel="noopener noreferrer" aria-label="GitHub Releases">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
           </a>
-          <button class="icon-btn" id="langToggle" type="button" aria-label="Switch to English">EN</button>
+          <div class="lang-menu-wrap" id="langMenuWrap">
+            <button class="icon-btn lang-trigger-btn" id="langToggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Language: 简体中文" title="简体中文">
+              <span>简体</span>
+              <svg class="lang-trigger-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+            </button>
+            <div class="lang-popover" id="langPopover" role="menu" hidden>
+              <a href="/docs" class="lang-option" data-switch-locale="en" hreflang="en" lang="en" role="menuitem"><span>English</span><span class="lang-option-code">EN</span></a>
+              <a href="/zh/docs" class="lang-option is-active" data-switch-locale="zh" hreflang="zh-Hans" lang="zh-Hans" role="menuitem"><span>简体中文</span><span class="lang-option-code">简体<span>✓</span></span></a>
+              <a href="/zh-tw/docs" class="lang-option" data-switch-locale="zh-tw" hreflang="zh-Hant" lang="zh-Hant" role="menuitem"><span>繁體中文</span><span class="lang-option-code">繁體</span></a>
+              <a href="/ja/docs" class="lang-option" data-switch-locale="ja" hreflang="ja" lang="ja" role="menuitem"><span>日本語</span><span class="lang-option-code">日本語</span></a>
+              <a href="/ko/docs" class="lang-option" data-switch-locale="ko" hreflang="ko" lang="ko" role="menuitem"><span>한국어</span><span class="lang-option-code">한국어</span></a>
+              <a href="/de/docs" class="lang-option" data-switch-locale="de" hreflang="de" lang="de" role="menuitem"><span>Deutsch</span><span class="lang-option-code">DE</span></a>
+              <a href="/fr/docs" class="lang-option" data-switch-locale="fr" hreflang="fr" lang="fr" role="menuitem"><span>Français</span><span class="lang-option-code">FR</span></a>
+              <a href="/es/docs" class="lang-option" data-switch-locale="es" hreflang="es" lang="es" role="menuitem"><span>Español</span><span class="lang-option-code">ES</span></a>
+              <a href="/pt/docs" class="lang-option" data-switch-locale="pt" hreflang="pt" lang="pt" role="menuitem"><span>Português</span><span class="lang-option-code">PT</span></a>
+              <a href="/it/docs" class="lang-option" data-switch-locale="it" hreflang="it" lang="it" role="menuitem"><span>Italiano</span><span class="lang-option-code">IT</span></a>
+              <a href="/ru/docs" class="lang-option" data-switch-locale="ru" hreflang="ru" lang="ru" role="menuitem"><span>Русский</span><span class="lang-option-code">RU</span></a>
+            </div>
+          </div>
           <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Theme">
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <a class="btn btn-primary btn-sm" href="/zh/download" data-i18n="nav.cta">下载 v0.1.030</a>
+          <a class="btn btn-primary btn-sm" href="/zh/download" data-i18n="nav.cta">下载 v0.1.031</a>
           <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
@@ -76,7 +102,7 @@
           <h1 class="subpage-title">
             <span class="hero-title-main" data-i18n="doc.title">Reeve 使用文档</span>
           </h1>
-          <p class="subpage-desc" data-i18n="doc.desc">面向个人开发者与工程团队的完整操作指南：涵盖一键验签安装、模型与 ACP CLI 配置、多智能体斜杠指令、OS 级安全沙箱与 Hooks、Design Board 与原生插件开发规范。</p>
+          <p class="subpage-desc" data-i18n="doc.desc">面向个人开发者与工程团队的完整操作指南：涵盖一键验签安装、模型与 ACP CLI 配置、多智能体斜杠指令、OS 级安全沙箱与 Hooks、Design Studio 与原生插件开发规范。</p>
         </div>
       </div>
     </section>
@@ -89,17 +115,18 @@
             <div class="docs-nav-heading" data-i18n="doc.g1">入门</div>
             <a href="#quickstart" class="docs-nav-link active" data-i18n="doc.n1">1. 安装与 3 步上手</a>
             <a href="#models-acp" class="docs-nav-link" data-i18n="doc.n2">2. 模型提供商与 ACP CLI</a>
-            <a href="#commands" class="docs-nav-link" data-i18n="doc.n3">3. 核心斜杠指令速查</a>
+            <a href="#magpie" class="docs-nav-link" data-i18n="doc.nMagpie">3. 在 Magpie 中快速接入</a>
+            <a href="#commands" class="docs-nav-link" data-i18n="doc.n3">4. 核心斜杠指令速查</a>
           </div>
           <div class="docs-nav-group">
             <div class="docs-nav-heading" data-i18n="doc.g2">Harness 与协同</div>
-            <a href="#sandbox" class="docs-nav-link" data-i18n="doc.n4">4. OS 沙箱、审批与 Hooks</a>
-            <a href="#aide-mobile" class="docs-nav-link" data-i18n="doc.n5">5. Design Board、Aide 与远程</a>
+            <a href="#sandbox" class="docs-nav-link" data-i18n="doc.n4">5. OS 沙箱、审批与 Hooks</a>
+            <a href="#aide-mobile" class="docs-nav-link" data-i18n="doc.n5">6. Design Studio、Aide 与远程</a>
           </div>
           <div class="docs-nav-group">
             <div class="docs-nav-heading" data-i18n="doc.g3">扩展与发布</div>
-            <a href="#plugin-dev" class="docs-nav-link" data-i18n="doc.n6">6. 插件开发与黄金守则</a>
-            <a href="#security-update" class="docs-nav-link" data-i18n="doc.n7">7. Ed25519 验签与更新</a>
+            <a href="#plugin-dev" class="docs-nav-link" data-i18n="doc.n6">7. 插件开发与黄金守则</a>
+            <a href="#security-update" class="docs-nav-link" data-i18n="doc.n7">8. Ed25519 验签与更新</a>
           </div>
         </aside>
 
@@ -147,21 +174,110 @@
               <p>
                 Reeve 支持云端模型协议与本机 ACP（Agent Client Protocol）命令行智能体在同一项目内同权混编，不绑定任何单一供应商。
               </p>
+              <ul class="doc-provider-strip" aria-label="Supported Model Providers">
+                <li class="compat-brand"><img class="compat-icon" src="/assets/models/anthropic.svg?v=20261202-3" alt="Claude" width="20" height="20" loading="lazy" /><span>Claude</span></li>
+                <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/openai.svg?v=20261202-3" alt="OpenAI" width="20" height="20" loading="lazy" /><span>OpenAI</span></li>
+                <li class="compat-brand"><img class="compat-icon" src="/assets/models/gemini.svg?v=20261202-3" alt="Gemini" width="20" height="20" loading="lazy" /><span>Gemini</span></li>
+                <li class="compat-brand"><img class="compat-icon" src="/assets/models/deepseek.svg?v=20261202-3" alt="DeepSeek" width="20" height="20" loading="lazy" /><span>DeepSeek</span></li>
+                <li class="compat-brand"><img class="compat-icon" src="/assets/models/qwen.svg?v=20261202-3" alt="Qwen" width="20" height="20" loading="lazy" /><span>Qwen</span></li>
+                <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/kimi.svg?v=20261202-3" alt="Kimi" width="20" height="20" loading="lazy" /><span>Kimi</span></li>
+                <li class="compat-brand"><img class="compat-icon" src="/assets/models/zhipu.svg?v=20261202-3" alt="GLM / Z.AI" width="20" height="20" loading="lazy" /><span>GLM / Z.AI</span></li>
+                <li class="compat-brand"><img class="compat-icon" src="/assets/models/minimax.svg?v=20261202-3" alt="MiniMax" width="20" height="20" loading="lazy" /><span>MiniMax</span></li>
+                <li class="compat-brand"><img class="compat-icon" src="/assets/models/siliconflow.svg?v=20261202-3" alt="SiliconFlow" width="20" height="20" loading="lazy" /><span>SiliconFlow</span></li>
+                <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/openrouter.svg?v=20261202-3" alt="OpenRouter" width="20" height="20" loading="lazy" /><span>OpenRouter</span></li>
+                <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/ollama.svg?v=20261202-3" alt="Ollama" width="20" height="20" loading="lazy" /><span>Ollama</span></li>
+              </ul>
               <ul class="spec-list">
                 <li><span class="spec-check">✓</span><span><strong>云端协议</strong>：原生兼容 Anthropic Claude、OpenAI、Google Gemini、DeepSeek 及任意 OpenAI-Compatible 自定义网关；支持全局对话参数配置（Temperature、Top P、最大输出 Token、默认推理强度、历史条数与自定义系统指令）。</span></li>
                 <li><span class="spec-check">✓</span><span><strong>ACP 本机 CLI 纳管</strong>：统一纳管本机已安装的 <strong>Claude Code、Codex、Gemini CLI、Aider、OpenCode、Goose</strong>，应用内支持实时扫描 ACP 日志并监控今日用量与速率配额窗口（<code>/api/metrics/acp-usage</code> 与 <code>/api/metrics/acp-limits</code>）。</span></li>
                 <li><span class="spec-check">✓</span><span><strong>多阶段模型编排器（Model Orchestrator）</strong>：在设置中可为 <code>plan</code>（规划）、<code>execute</code>（实现）与 <code>test</code>（测试验收）三个阶段分别指派最合适的模型，简单问答直答、复杂任务自动跨阶段切换。</span></li>
                 <li><span class="spec-check">✓</span><span><strong>全局自由智能体预设</strong>：在「设置 → 智能体」自由创建、编辑与随时删除全局角色（存储于 <code>@reeve</code>），任意项目或个人对话中直接 <code>@角色名</code> 呼出。</span></li>
               </ul>
+              <div class="callout-box">
+                正在使用 <strong>Magpie</strong> 本地 AI 网关？安装官方插件 <code>magpie-agent-reeve</code> 即可在 Magpie 中一键管理 Reeve 模型路由与用量，无需重复配置中转地址和密钥 → <a href="#magpie" style="text-decoration:underline; font-weight:600;">查看 Magpie 快速接入指南</a>
+              </div>
             </div>
 
             
           </section>
 
-          <!-- 3. Slash Commands -->
+          <!-- 3. Magpie Quickstart -->
+          <section class="doc-section" id="magpie">
+            <div data-active-lang-block="zh">
+              <h2>3. 在 Magpie 中快速接入 Reeve（<code>magpie-agent-reeve</code>）</h2>
+              <p>
+                通过官方 Magpie 外部 Agent 插件 <a href="https://github.com/MokitaStark/magpie-agent-reeve" target="_blank" rel="noopener noreferrer" style="color:var(--accent); text-decoration:underline;"><code>magpie-agent-reeve</code></a>，你可以在 <a href="https://usemagpie.ai" target="_blank" rel="noopener noreferrer" style="color:var(--accent); text-decoration:underline;">Magpie</a> 本地 AI 网关的 <strong>Agent</strong> 页面中直接管理 Reeve 的默认模型、路由策略与用量统计，无需在 Reeve 内重复配置多套中转地址和 API Key；关闭开关或切回本地模型后，Reeve 自动恢复原有默认模型。
+              </p>
+
+              <h3>第 1 步：在 Magpie 中安装插件</h3>
+              <div class="doc-code-card">
+                <div class="doc-code-head">
+                  <span>方式一（推荐）· 通过 Magpie CLI 从 GitHub 一键安装</span>
+                  <button type="button" class="copy-mini-btn" data-copy-target="docMagpieInstall" data-i18n="common.copy">复制</button>
+                </div>
+                <pre id="docMagpieInstall">magpie plugin add github:MokitaStark/magpie-agent-reeve</pre>
+              </div>
+              <p>
+                也可在 <strong>Magpie 桌面应用 → 设置 → 插件</strong> 中直接填入 <code>github:MokitaStark/magpie-agent-reeve</code> 安装；本地开发调试可使用 <code>git clone https://github.com/MokitaStark/magpie-agent-reeve.git &amp;&amp; magpie plugin add ./magpie-agent-reeve</code>。
+              </p>
+
+              <h3>第 2 步：初始化 Reeve 配置并开启路由</h3>
+              <ul class="spec-list">
+                <li><span class="spec-check">01</span><span><strong>启动一次 Reeve 自动生成协同配置</strong>：Reeve 启动初始化模型服务时会自动创建 <code>~/.config/reeve/models.json</code>（与 Reeve 应用数据目录解耦，卸载或重装不丢配置；可通过环境变量 <code>REEVE_MODELS_CONFIG</code> 自定义路径）。</span></li>
+                <li><span class="spec-check">02</span><span><strong>在 Magpie 中检测 Reeve</strong>：运行 <code>magpie agents</code> 或刷新 Magpie 的 <strong>Agent</strong> 页面即可识别 <code>Reeve</code>。若显示 <code>not detected</code>，请先启动一次 Reeve 确保 <code>~/.config/reeve/models.json</code> 已生成，再重新检测。</span></li>
+                <li><span class="spec-check">03</span><span><strong>打开连接并选择模型</strong>：在 Magpie 的 Agent 页面启用 Reeve 并选择目标模型，插件会自动将网关地址、专属密钥与模型列表写入配置；<strong>无需重启 Reeve</strong>，下一次对话即刻生效。</span></li>
+              </ul>
+
+              <h3>解析优先级、安全隔离与回退机制</h3>
+              <ul class="spec-list">
+                <li><span class="spec-check">✓</span><span><strong>三级模型优先级与一键回退</strong>：① 对话、任务、阶段、角色或项目上显式指定的模型始终优先，不受外部网关覆盖；② 未显式指定时自动走 Magpie 路由（解析为 <code>gateway:&lt;defaultModel&gt;</code>）；③ 在 Magpie 关闭开关或切回 Reeve 自身模型（<code>source: "reeve"</code>）后，插件自动清理 <code>gateway</code> 字段并还原本地默认模型。</span></li>
+                <li><span class="spec-check">✓</span><span><strong>本地凭据零明文外泄</strong>：Reeve 自身模型的 API Key 始终加密保存在本地密钥库（<code>credentials.key</code> + SQLite <code>secrets</code>），绝不以明文写入 <code>models.json</code>；Magpie 通过 <code>merge: ["models"]</code> 增量合并模型，不会覆盖 Reeve 自有条目。</span></li>
+                <li><span class="spec-check">✓</span><span><strong>限额规范化、计费换算与请求归因</strong>：插件自动将模型上下文/输出上限规范化至 Reeve 合法区间（<code>contextWindow ∈ [2048, 4000000]</code>），并将每 token 单价自动换算为每百万 token 美元计费；同步模型在 Reeve 内带 <code>gateway:</code> 前缀与只读保护，请求附带 <code>User-Agent: reeve/0.2.0</code> 供 Magpie 精确追踪用量。</span></li>
+              </ul>
+
+              <div class="doc-code-card">
+                <div class="doc-code-head">
+                  <span>接入后 ~/.config/reeve/models.json 结构示例</span>
+                  <button type="button" class="copy-mini-btn" data-copy-target="docMagpieJson" data-i18n="common.copy">复制</button>
+                </div>
+                <pre id="docMagpieJson">{
+  "version": 1,
+  "defaultModel": "anthropic/claude-sonnet-4-6",
+  "gateway": {
+    "baseUrl": "http://127.0.0.1:3425/v1",
+    "apiKey": "magpie-agent-reeve-key"
+  },
+  "models": {
+    "local-model-uuid": {
+      "id": "local-model-uuid",
+      "name": "Local OpenAI",
+      "provider": "openai-compatible",
+      "source": "reeve",
+      "model": "gpt-4.1-mini"
+    },
+    "anthropic/claude-sonnet-4-6": {
+      "id": "anthropic/claude-sonnet-4-6",
+      "name": "Claude Sonnet 4.6",
+      "provider": "openai-compatible",
+      "contextWindow": 200000,
+      "maxOutputTokens": 16384
+    }
+  }
+}</pre>
+              </div>
+
+              <div class="callout-box">
+                查看完整源码、单元测试与协议说明：<a href="https://github.com/MokitaStark/magpie-agent-reeve" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:600;">GitHub · MokitaStark/magpie-agent-reeve ↗</a> · 了解 Magpie 规范：<a href="https://usemagpie.ai/docs/zh/plugins#agent-插件" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:600;">Magpie Agent 插件文档 ↗</a>
+              </div>
+            </div>
+
+            
+          </section>
+
+          <!-- 4. Slash Commands -->
           <section class="doc-section" id="commands">
             <div data-active-lang-block="zh">
-              <h2>3. 核心斜杠指令与快捷键速查</h2>
+              <h2>4. 核心斜杠指令与快捷键速查</h2>
               <p>
                 在 Reeve 对话输入台直接键入 <code>/</code> 会弹出不占布局空间的悬浮指令面板，支持全键盘选择。高频指令如下：
               </p>
@@ -193,10 +309,10 @@
             
           </section>
 
-          <!-- 4. Sandbox, Approvals & Hooks -->
+          <!-- 5. Sandbox, Approvals & Hooks -->
           <section class="doc-section" id="sandbox">
             <div data-active-lang-block="zh">
-              <h2>4. OS 级安全沙箱、两级审批与生命周期 Hooks</h2>
+              <h2>5. OS 级安全沙箱、两级审批与生命周期 Hooks</h2>
               <p>
                 Reeve 的 Harness 层默认按最小权限与纵深防御设计，确保 Agent 在本机执行命令、修改文件或访问网络时全程可控。
               </p>
@@ -217,14 +333,15 @@
             
           </section>
 
-          <!-- 5. Design Board, Aide, LoopForge & Mobile -->
+          <!-- 6. Design Studio, Aide, LoopForge & Mobile -->
           <section class="doc-section" id="aide-mobile">
             <div data-active-lang-block="zh">
-              <h2>5. Design Board、Aide、LoopForge 与远程协同</h2>
+              <h2>6. 全屏 Design Studio、Aide、LoopForge、多语言与远程协同</h2>
               <ul class="spec-list">
-                <li><span class="spec-check">✓</span><span><strong>AI Design Engineer 闭环（Design Board &amp; Design DNA）</strong>：通过 <code>.reeve/DESIGN.md</code> 与 <code>.reeve/design-tokens.json</code> 固化项目设计语言；使用 Design Board 在独立分支并发生成多套 UI 方案、自动打分体检，并支持内置浏览器元素点选反查 DOM/源码线索、多视口双主题批量抓图、四模式像素级 Design Diff 与 <code>render_code_image</code> 代码直出高清设计图。</span></li>
+                <li><span class="spec-check">✓</span><span><strong>独立全屏 Design Studio（<code>Work / Aide / Design</code> 三空间切换）</strong>：基于 <code>.reeve/DESIGN.md</code> 与 <code>.reeve/design-tokens.json</code> 固化项目 Design DNA；在 100% 铺满的无限点阵画布中并发探索桌面端与移动端多套方案，支持 React / Vue / SVG / HTML 代码流实时预览、AI 实时操控轨迹（diff 增量提示）、多选画板一键卷帘对比 / 融合 / 横向对齐，以及携带选中画板上下文直接转交 Work 空间继续工程实现。</span></li>
                 <li><span class="spec-check">✓</span><span><strong>Aide 个人空间</strong>：包含每日简报（Briefing）、灵感火花（Sparks）、多模态知识库、力导向交互式知识图谱与媒体图库（含视频支持）。讨论成熟后点击「以此新建工作项目…」即可携带上下文直接落地代码仓。</span></li>
                 <li><span class="spec-check">✓</span><span><strong>LoopForge 2D 自动化流程画布</strong>：支持四端口贝塞尔连线（含失败自动返工回边）、自然语言 AI 自动生成流程图、节点单步试跑、人工审批门与标准 5 段 Cron 表达式定时巡检。</span></li>
+                <li><span class="spec-check">✓</span><span><strong>11 国语言即时热切换</strong>：在「设置 → 通用 → 语言与地区」支持「自动（系统默认）」及简体中文、繁體中文、English、日本語、한국어、Deutsch、Français、Español、Português、Italiano、Русский 共 11 种界面语言无重启即时切换（不影响 AI 对话语言）。</span></li>
                 <li><span class="spec-check">✓</span><span><strong>移动端远程协同（<code>/mobile</code> 已可用 · 原生 App 敬请期待）</strong>：在「设置 → 移动端与远程」开启局域网或 Tailscale 安全监听，即可通过 5 分钟单次 6 位配对码或二维码接入内置 <code>/mobile</code> 浏览器远程控制台进行状态同步、工具审批与紧急暂停；iOS 与 Android 原生伴侣客户端正在深度打磨中，敬请期待。</span></li>
               </ul>
             </div>
@@ -232,12 +349,12 @@
             
           </section>
 
-          <!-- 6. Plugin Dev -->
+          <!-- 7. Plugin Dev -->
           <section class="doc-section" id="plugin-dev">
             <div data-active-lang-block="zh">
-              <h2>6. 插件开发、官方 CLI 与安全契约规范</h2>
+              <h2>7. 插件开发、官方 CLI、外部仓库投稿与安全契约</h2>
               <p>
-                除了在 Reeve 中输入 <code>/create</code> 对话生成插件，也可以一键安装官方 AI 插件开发技能包，或直接使用内置 <code>reeve plugin</code> CLI 脚手架与 DevLink 源码热重载在本地开发并测试插件：
+                除了在 Reeve 中输入 <code>/create</code> 对话生成插件，也可以一键安装官方 AI 插件开发技能包，或直接使用内置 <code>reeve plugin</code> CLI 脚手架、<code>link</code> 源码热重载与 <code>@reeve/plugin-test</code> 单测库在本地开发并验证插件：
               </p>
 
               <div class="doc-code-card">
@@ -250,14 +367,15 @@
 
               <div class="doc-code-card">
                 <div class="doc-code-head">
-                  <span>官方 reeve plugin CLI：创建脚手架 → 源码热重载 → 静态审计 → 实时日志</span>
+                  <span>官方 reeve plugin CLI：创建脚手架 → 离线审计 → link 热重载 → 实时日志</span>
                   <button type="button" class="copy-mini-btn" data-copy-target="docPluginCliCmd" data-i18n="common.copy">复制</button>
                 </div>
-                <pre id="docPluginCliCmd">reeve plugin create my-plugin --template quick   # 支持 quick / slot / config / theme / genui-style
-reeve plugin dev ./my-plugin                    # DevLink 挂载 + 源码监听自动热重载
-reeve plugin verify ./my-plugin --json          # 校验清单、双语/预览图/依赖、安全规范与 UTF-8 SHA-256
-reeve plugin logs my-plugin --follow            # 实时拉取 Worker 脱敏日志环（最近 200 条）
-reeve plugin install npm:reeve-plugin-demo      # 兼容 npm: 包（含构建脚本显式审批门禁）</pre>
+                <pre id="docPluginCliCmd">reeve plugin create my-plugin --template worker   # 支持 worker / slot / config / theme
+reeve plugin verify ./my-plugin --json            # 校验清单、双语/预览图/依赖、安全规范与 UTF-8 SHA-256
+reeve plugin link ./my-plugin --scope @reeve      # 开发态链接至本机 Reeve 并开启源码自动热重载
+reeve plugin inspect my-plugin --json             # 查看已安装插件状态、权限、SHA-256 与来源
+reeve plugin logs my-plugin --follow              # 实时拉取 Worker 脱敏日志环（最近 200 条）
+reeve plugin reload my-plugin                     # 立即重同步开发态源码并无中断热重载 Worker</pre>
               </div>
 
               <h3><code>reeve plugin</code> CLI 核心子命令速查</h3>
@@ -267,19 +385,55 @@ reeve plugin install npm:reeve-plugin-demo      # 兼容 npm: 包（含构建脚
                     <tr><th>子命令</th><th>能力说明</th></tr>
                   </thead>
                   <tbody>
-                    <tr><td><code>reeve plugin create &lt;name&gt;</code></td><td>生成零依赖脚手架（<code>--template quick|slot|config|theme|genui-style</code>），开箱附带单测与 <code>locale/{zh,en}.json</code></td></tr>
-                    <tr><td><code>reeve plugin dev &lt;dir&gt;</code></td><td>建立 DevLink 软挂接，实时监听源码、<code>locale/</code>、<code>docs/DETAIL.md</code> 与 <code>previews/</code> 变更自动热重载</td></tr>
-                    <tr><td><code>reeve plugin verify [dir]</code></td><td>离线静态审计（清单、<code>contractVersion: 1</code>、双语 <code>locale/*.json</code>、<code>docs/DETAIL.md</code>、<code>previews</code>、<code>dependencies</code> 与 UTF-8 确定性 <code>SHA-256</code>），输出 <code>locales</code> / <code>previewsCount</code> / <code>dependenciesCount</code></td></tr>
+                    <tr><td><code>reeve plugin create &lt;id&gt;</code></td><td>生成零依赖脚手架（<code>--template worker|slot|config|theme</code>），开箱附带单测与 <code>locale/{zh,en}.json</code></td></tr>
+                    <tr><td><code>reeve plugin verify [dir]</code></td><td>离线静态审计（清单、<code>contractVersion: 1</code>、双语 <code>locale/*.json</code>、<code>docs/DETAIL.md</code>、<code>previews</code>、<code>dependencies</code> 与 UTF-8 确定性 <code>SHA-256</code>），支持 <code>--json</code> 输出</td></tr>
+                    <tr><td><code>reeve plugin link [dir]</code></td><td>将本地目录以开发态链接至本机 Reeve，自动监听源码、<code>locale/</code>、<code>docs/DETAIL.md</code> 与 <code>previews/</code> 变更热重载</td></tr>
+                    <tr><td><code>reeve plugin inspect [id]</code></td><td>查看插件列表或单个插件详情（名称、ID、状态、来源、SHA-256 与声明权限），支持 <code>--json</code></td></tr>
                     <tr><td><code>reeve plugin logs &lt;id&gt;</code></td><td>查询 Worker 200 条内存脱敏日志环，支持 <code>--follow</code> 增量追踪（单调 <code>Seq</code> 游标防丢行）</td></tr>
-                    <tr><td><code>reeve plugin pack &lt;dir&gt;</code> / <code>install</code></td><td>打包合规发行物并计算 <code>SHA-256</code>；支持从官方市场、本地目录或 <code>npm:&lt;pkg&gt;</code> 安装与一键原子回滚</td></tr>
+                    <tr><td><code>reeve plugin reload &lt;id&gt;</code></td><td>立即重同步开发态源码并无中断热重载 Worker，配置与授权凭据不丢失</td></tr>
                   </tbody>
                 </table>
+              </div>
+
+              <h3>社区投稿：无需提交源码，仅提交外部仓库 JSON 即可上架与上墙</h3>
+              <p>
+                开发者可将插件托管在自己的独立 GitHub 仓库中，通过以下任意一种轻量 PR 接入官方市场与官网贡献墙（官网与桌面端自动解析 <code>icon.svg</code>、<code>reeve.plugin.json</code>，并自动将作者与插件关联上墙）：
+              </p>
+              <div class="doc-code-card">
+                <div class="doc-code-head">
+                  <span>方式 A · 在 MokitaStark/reeve-plugins/registry.json 追加外部插件条目</span>
+                  <button type="button" class="copy-mini-btn" data-copy-target="docExtEntryCmd" data-i18n="common.copy">复制</button>
+                </div>
+                <pre id="docExtEntryCmd">{
+  "id": "my-awesome-plugin",
+  "name": "My Awesome Plugin",
+  "version": "1.0.0",
+  "description": "一句话说明插件能力",
+  "category": "研发协同",
+  "author": "your-github-handle",
+  "homepage": "https://github.com/your-github-handle/reeve-my-awesome-plugin",
+  "downloadUrl": "https://github.com/your-github-handle/reeve-my-awesome-plugin/archive/refs/tags/v1.0.0.tar.gz",
+  "sha256": "&lt;64位SHA256&gt;",
+  "kind": "worker",
+  "reeveVersion": "&gt;=0.1.031",
+  "updatedAt": "2026-12-01"
+}</pre>
+              </div>
+              <div class="doc-code-card">
+                <div class="doc-code-head">
+                  <span>方式 B · 在 community-registries.json 登记独立第三方仓库市场源</span>
+                  <button type="button" class="copy-mini-btn" data-copy-target="docExtRegCmd" data-i18n="common.copy">复制</button>
+                </div>
+                <pre id="docExtRegCmd">[
+  "https://github.com/your-org/reeve-plugins",
+  { "repo": "your-org/monorepo", "branch": "main", "subdir": "plugins" }
+]</pre>
               </div>
 
               <h3>插件开发四条黄金守则与运行时契约</h3>
               <ul class="spec-list">
                 <li><span class="spec-check">01</span><span><strong>严禁污染 <code>stdout</code>，善用 <code>ctx.effect</code> 自动回收</strong>：Worker 通过 <code>stdin/stdout</code> 单行 JSON-Line 通信，禁止调用 <code>console.log</code>（诊断请用 <code>console.error</code> 进入脱敏日志环）；在 <code>activate(ctx)</code> 中注册定时器、连接或监听器时使用 <code>ctx.effect</code> / <code>ctx.onDispose</code>，停用、重载或激活失败时宿主按 LIFO 逆序自动清理。</span></li>
-                <li><span class="spec-check">02</span><span><strong>官方插件零 <code>node_modules</code>，第三方支持 <code>npm:</code> 审批安装</strong>：85 款官方内置插件坚持纯标准库零依赖极速离线（20 MB 上限）；第三方/社区扩展支持 <code>npm:&lt;pkg&gt;</code> 安装，宿主先弹窗审批权限，再对顶层 <code>preinstall/install/postinstall</code> 要求显式构建审批，且传递依赖强制 <code>--ignore-scripts</code> 隔离供应链风险。</span></li>
+                <li><span class="spec-check">02</span><span><strong>官方插件零 <code>node_modules</code>，第三方支持独立仓库分发</strong>：85 款官方内置插件坚持纯标准库零依赖极速离线（20 MB 上限）；社区与团队插件支持通过外部 GitHub 仓库或私有 <code>registry.json</code> 压缩包分发，安装前经权限风险分级弹窗审批与 <code>SHA-256</code> 完整性校验。</span></li>
                 <li><span class="spec-check">03</span><span><strong>完整声明式契约（权限 / 授权 / 配置 / 依赖）</strong>：纯查询工具如实标记 <code>"readOnly": true</code>；接入云服务或 SaaS 优先声明 <code>manifest.auth</code>（复用平台 OAuth 2.0 PKCE、CLI 会话或加密凭据保险箱）；可调参数通过 <code>configSchema</code> 声明自动生成设置表单；跨插件依赖通过 <code>manifest.dependencies</code> 声明，由宿主执行 SemVer 校验、环路拦截（<code>409</code>）与反向 <code>DependedBy</code> 保护。</span></li>
                 <li><span class="spec-check">04</span><span><strong>路径防穿越、凭据脱敏与静态媒体安全</strong>：文件操作严格限定在 <code>context.project.rootPath</code> 且防符号链接逃逸；外部鉴权请求设置 <code>redirect: 'error'</code>；双语 <code>locale/*.json</code>（最多 8 种 BCP-47 语言）、<code>docs/DETAIL.md</code>（≤128 KiB）与 <code>previews</code>（≤4 项，SVG 白名单净化且禁空壳、位图限 4096×4096 防解压炸弹）均为零代码静态加载。</span></li>
               </ul>
@@ -294,10 +448,10 @@ reeve plugin install npm:reeve-plugin-demo      # 兼容 npm: 包（含构建脚
             
           </section>
 
-          <!-- 7. Security & Auto Update -->
+          <!-- 8. Security & Auto Update -->
           <section class="doc-section" id="security-update">
             <div data-active-lang-block="zh">
-              <h2>7. Ed25519 数字签名校验与免限流自动更新</h2>
+              <h2>8. Ed25519 数字签名校验与免限流自动更新</h2>
               <p>
                 每次发布的平台更新清单（<code>update-&lt;target&gt;.json</code>）、全量安装包、增量差分包（<code>.delta</code>）及校验文件（<code>SHA256SUMS</code> / <code>SHA256SUMS.sig</code>）均经离线 Ed25519 私钥签名，验证公钥固定公开在
                 <a href="https://github.com/MokitaStark/reeve-releases/blob/main/update.pub" target="_blank" rel="noopener noreferrer" style="color:var(--accent); text-decoration:underline;">MokitaStark/reeve-releases/update.pub</a>。
@@ -337,7 +491,7 @@ reeve plugin install npm:reeve-plugin-demo      # 兼容 npm: 包（含构建脚
     </div>
   </footer>
 
-  <script src="/i18n-data.js?v=20261201-7"></script>
-  <script src="/app.js?v=20261201-7"></script>
+  <script src="/locales/zh.js?v=20261202-3"></script>
+  <script src="/app.js?v=20261202-3"></script>
 </body>
 </html>

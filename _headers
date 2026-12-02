@@ -18,14 +18,61 @@
 
 /zh
   Cache-Control: public, max-age=0, must-revalidate
-
 /zh/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/zh-tw
+  Cache-Control: public, max-age=0, must-revalidate
+/zh-tw/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ja
+  Cache-Control: public, max-age=0, must-revalidate
+/ja/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ko
+  Cache-Control: public, max-age=0, must-revalidate
+/ko/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/de
+  Cache-Control: public, max-age=0, must-revalidate
+/de/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/fr
+  Cache-Control: public, max-age=0, must-revalidate
+/fr/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/es
+  Cache-Control: public, max-age=0, must-revalidate
+/es/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/pt
+  Cache-Control: public, max-age=0, must-revalidate
+/pt/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/it
+  Cache-Control: public, max-age=0, must-revalidate
+/it/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ru
+  Cache-Control: public, max-age=0, must-revalidate
+/ru/*
   Cache-Control: public, max-age=0, must-revalidate
 
 /sitemap.xml
   Cache-Control: public, max-age=3600, must-revalidate
 
 /*.js
+  Cache-Control: public, max-age=300, must-revalidate
+
+/locales/*.js
   Cache-Control: public, max-age=300, must-revalidate
 
 /*.css

@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark" data-locale="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Экосистема плагинов и нативные слоты — Reeve</title>
+  <meta name="description" content="Изучите декларативную экосистему нативных плагинов Reeve: 85 официальных плагинов и тем, единая аутентификация OAuth/CLI, поддержка пакетов npm: с подтверждением сборки, CLI reeve plugin, проверка прав и SHA-256, двуязычные превью и 7 нативных слотов UI." />
+  <link rel="canonical" href="https://usereeve.si/ru/plugins" />
+  <link rel="alternate" hreflang="en" href="https://usereeve.si/plugins" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://usereeve.si/zh/plugins" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://usereeve.si/zh-tw/plugins" />
+  <link rel="alternate" hreflang="ja" href="https://usereeve.si/ja/plugins" />
+  <link rel="alternate" hreflang="ko" href="https://usereeve.si/ko/plugins" />
+  <link rel="alternate" hreflang="de" href="https://usereeve.si/de/plugins" />
+  <link rel="alternate" hreflang="fr" href="https://usereeve.si/fr/plugins" />
+  <link rel="alternate" hreflang="es" href="https://usereeve.si/es/plugins" />
+  <link rel="alternate" hreflang="pt" href="https://usereeve.si/pt/plugins" />
+  <link rel="alternate" hreflang="it" href="https://usereeve.si/it/plugins" />
+  <link rel="alternate" hreflang="ru" href="https://usereeve.si/ru/plugins" />
+  <link rel="alternate" hreflang="x-default" href="https://usereeve.si/plugins" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Reeve" />
+  <meta property="og:url" content="https://usereeve.si/ru/plugins" />
+  <meta property="og:title" content="Экосистема плагинов и нативные слоты — Reeve" />
+  <meta property="og:description" content="Изучите декларативную экосистему нативных плагинов Reeve: 85 официальных плагинов и тем, единая аутентификация OAuth/CLI, поддержка пакетов npm: с подтверждением сборки, CLI reeve plugin, проверка прав и SHA-256, двуязычные превью и 7 нативных слотов UI." />
+  <meta property="og:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Экосистема плагинов и нативные слоты — Reeve" />
+  <meta name="twitter:description" content="Изучите декларативную экосистему нативных плагинов Reeve: 85 официальных плагинов и тем, единая аутентификация OAuth/CLI, поддержка пакетов npm: с подтверждением сборки, CLI reeve plugin, проверка прав и SHA-256, двуязычные превью и 7 нативных слотов UI." />
+  <meta name="twitter:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-3" />
+</head>
+<body data-page="plugins">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="page-grid-bg" aria-hidden="true"></div>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <!-- Floating Island Navigation -->
+  <div class="navbar-wrap">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="/ru/" class="brand" aria-label="Reeve Home">
+          <img class="brand-icon brand-mark-dark" src="/assets/reeve-mark-dark.png" alt="Reeve" width="24" height="24" />
+          <img class="brand-icon brand-mark-light" src="/assets/reeve-mark-light.png" alt="Reeve" width="24" height="24" />
+          <span>Reeve</span>
+          <span class="version-chip">v0.1.030</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+          <a href="/ru/" data-i18n="nav.home">Главная</a>
+          <a href="/ru/harness" data-i18n="nav.harness">Harness</a>
+          <a href="/ru/plugins" class="active" data-i18n="nav.plugins">Плагины</a>
+          <a href="/ru/docs" data-i18n="nav.docs">Документация</a>
+          <a href="/ru/download" data-i18n="nav.download">Скачать</a>
+          <a href="https://github.com/MokitaStark/reeve-releases/issues" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.feedback">Отзывы</span><span class="nav-ext-arrow" aria-hidden="true">↗</span></a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="icon-btn" href="https://github.com/MokitaStark/reeve-plugins" target="_blank" rel="noopener noreferrer" aria-label="Official Plugins Repository" title="MokitaStark/reeve-plugins">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+          </a>
+          <div class="lang-menu-wrap" id="langMenuWrap">
+            <button class="icon-btn lang-trigger-btn" id="langToggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Language: Русский" title="Русский">
+              <span>RU</span>
+              <svg class="lang-trigger-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+            </button>
+            <div class="lang-popover" id="langPopover" role="menu" hidden>
+              <a href="/plugins" class="lang-option" data-switch-locale="en" hreflang="en" lang="en" role="menuitem"><span>English</span><span class="lang-option-code">EN</span></a>
+              <a href="/zh/plugins" class="lang-option" data-switch-locale="zh" hreflang="zh-Hans" lang="zh-Hans" role="menuitem"><span>简体中文</span><span class="lang-option-code">简体</span></a>
+              <a href="/zh-tw/plugins" class="lang-option" data-switch-locale="zh-tw" hreflang="zh-Hant" lang="zh-Hant" role="menuitem"><span>繁體中文</span><span class="lang-option-code">繁體</span></a>
+              <a href="/ja/plugins" class="lang-option" data-switch-locale="ja" hreflang="ja" lang="ja" role="menuitem"><span>日本語</span><span class="lang-option-code">日本語</span></a>
+              <a href="/ko/plugins" class="lang-option" data-switch-locale="ko" hreflang="ko" lang="ko" role="menuitem"><span>한국어</span><span class="lang-option-code">한국어</span></a>
+              <a href="/de/plugins" class="lang-option" data-switch-locale="de" hreflang="de" lang="de" role="menuitem"><span>Deutsch</span><span class="lang-option-code">DE</span></a>
+              <a href="/fr/plugins" class="lang-option" data-switch-locale="fr" hreflang="fr" lang="fr" role="menuitem"><span>Français</span><span class="lang-option-code">FR</span></a>
+              <a href="/es/plugins" class="lang-option" data-switch-locale="es" hreflang="es" lang="es" role="menuitem"><span>Español</span><span class="lang-option-code">ES</span></a>
+              <a href="/pt/plugins" class="lang-option" data-switch-locale="pt" hreflang="pt" lang="pt" role="menuitem"><span>Português</span><span class="lang-option-code">PT</span></a>
+              <a href="/it/plugins" class="lang-option" data-switch-locale="it" hreflang="it" lang="it" role="menuitem"><span>Italiano</span><span class="lang-option-code">IT</span></a>
+              <a href="/ru/plugins" class="lang-option is-active" data-switch-locale="ru" hreflang="ru" lang="ru" role="menuitem"><span>Русский</span><span class="lang-option-code">RU<span>✓</span></span></a>
+            </div>
+          </div>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <a class="btn btn-primary btn-sm" href="/ru/download" data-i18n="nav.cta">Скачать v0.1.031</a>
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <!-- Subpage Hero -->
+    <section class="subpage-hero">
+      <div class="container">
+        <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap;">
+          <div class="subpage-hero-inner">
+            <span class="eyebrow">OFFICIAL PLUGIN ECOSYSTEM · CONTRACT V1 · NPM COMPATIBLE</span>
+            <h1 class="subpage-title">
+              <span class="hero-title-main" data-i18n="plg.title1">Экосистема нативных плагинов без WebView,</span><br />
+              <span class="hero-title-muted" data-i18n="plg.title2">85 официальных расширений, единая авторизация и поддержка npm.</span>
+            </h1>
+            <p class="subpage-desc" data-i18n-html="plg.desc">Каждый плагин работает в изолированном подпроцессе JSON-Line, отрисовывая декларативные деревья нативного UI прямо внутри Reeve. <strong>Все 85 встроенных официальных расширений не используют <code>node_modules</code> и готовы к работе офлайн</strong>, тогда как плагины сообщества поддерживают <strong>пакеты <code>npm:</code> с явным подтверждением скриптов сборки</strong>, единую авторизацию OAuth/CLI, проверку прав и SHA-256 до установки, атомарный откат, двуязычные превью и CLI <code>reeve plugin</code>.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="https://github.com/MokitaStark/reeve-plugins" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="plg.repoBtn">Официальный репо плагинов →</a>
+            <a href="/ru/docs#plugin-dev" class="btn btn-secondary" data-i18n="plg.docBtn">Гайд по разработке плагинов</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official 85 Extensions Searchable Catalog -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:24px;">
+          <span class="eyebrow">NEWLY SHIPPED · DESIGN &amp; ENGINEERING GOVERNANCE</span>
+          <h2 class="section-title" data-i18n="plg.newTitle">Ключевые новинки: дизайн, архитектура и управление облаком</h2>
+          <p class="section-desc" data-i18n="plg.newDesc">Показательные наборы инструментов без зависимостей с декларативными формами настроек, статическими векторными превью UI и двуязычными метаданными. Нажмите на карточку, чтобы открыть полную панель.</p>
+        </div>
+
+        <div class="new-plugins-strip reveal">
+          <article class="new-plugin-spotlight" data-open-plugin="design-engineer-kit" tabindex="0" role="button" aria-label="Design Engineer Kit">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                <div class="plugin-icon-box"><img src="/assets/plugin-icons/design-engineer-kit.svg" alt="Design Engineer Kit" /></div>
+                <span class="mono" style="font-size:11px; color:var(--accent); overflow:hidden; text-overflow:ellipsis;">design-engineer-kit</span>
+              </div>
+              <span class="tag tag-green">config</span>
+            </div>
+            
+            <div data-active-lang-block="en">
+              <h3>Design Engineer Kit</h3>
+              <p>Zero-overhead declarative kit bundling 4 Skills (Design DNA, UI polish, WCAG a11y, UX critique) plus composer dock shortcuts.</p>
+            </div>
+            <div class="plugin-card-footer">
+              <span class="mono">4 skills · 2 slots</span>
+              <div class="plugin-card-actions">
+                <span class="plugin-card-more" data-i18n="plg.viewDetail">Подробнее</span>
+                <button type="button" class="plugin-install-mini" data-install-plugin="design-engineer-kit" data-i18n="plg.install">Установить</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="new-plugin-spotlight" data-open-plugin="design-tokens" tabindex="0" role="button" aria-label="Design Tokens">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                <div class="plugin-icon-box"><img src="/assets/plugin-icons/design-tokens.svg" alt="Design Tokens" /></div>
+                <span class="mono" style="font-size:11px; color:var(--accent); overflow:hidden; text-overflow:ellipsis;">design-tokens</span>
+              </div>
+              <span class="tag tag-blue">worker</span>
+            </div>
+            
+            <div data-active-lang-block="en">
+              <h3>Design Tokens Governance</h3>
+              <p>Scans CSS/Tailwind/TSX/Vue for hardcoded color &amp; spacing drift and compiles <code>.reeve/design-tokens.json</code> to CSS / Tailwind v4 / SwiftUI.</p>
+            </div>
+            <div class="plugin-card-footer">
+              <span class="mono">tokens · drift audit</span>
+              <div class="plugin-card-actions">
+                <span class="plugin-card-more" data-i18n="plg.viewDetail">Подробнее</span>
+                <button type="button" class="plugin-install-mini" data-install-plugin="design-tokens" data-i18n="plg.install">Установить</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="new-plugin-spotlight" data-open-plugin="arch-lens" tabindex="0" role="button" aria-label="Architecture Lens">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                <div class="plugin-icon-box"><img src="/assets/plugin-icons/arch-lens.svg" alt="Arch Lens" /></div>
+                <span class="mono" style="font-size:11px; color:var(--accent); overflow:hidden; text-overflow:ellipsis;">arch-lens</span>
+              </div>
+              <span class="tag tag-blue">read-only</span>
+            </div>
+            
+            <div data-active-lang-block="en">
+              <h3>Architecture &amp; Dep Lens</h3>
+              <p>Offline dependency graph analyzer for JS/TS, Go, Python, and Rust with Tarjan cycle detection, Blast Radius, and Mermaid export.</p>
+            </div>
+            <div class="plugin-card-footer">
+              <span class="mono">100% read-only</span>
+              <div class="plugin-card-actions">
+                <span class="plugin-card-more" data-i18n="plg.viewDetail">Подробнее</span>
+                <button type="button" class="plugin-install-mini" data-install-plugin="arch-lens" data-i18n="plg.install">Установить</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="new-plugin-spotlight" data-open-plugin="env-guard" tabindex="0" role="button" aria-label="Env Guard">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                <div class="plugin-icon-box"><img src="/assets/plugin-icons/env-guard.svg" alt="Env Guard" /></div>
+                <span class="mono" style="font-size:11px; color:var(--accent); overflow:hidden; text-overflow:ellipsis;">env-guard</span>
+              </div>
+              <span class="tag tag-amber">security</span>
+            </div>
+            
+            <div data-active-lang-block="en">
+              <h3>Env &amp; Secret Guard</h3>
+              <p>Detects <code>.env*</code> drift and hardcoded secrets, audits <code>.gitignore</code>, and syncs <code>.env.example</code> without exposing plaintext values.</p>
+            </div>
+            <div class="plugin-card-footer">
+              <span class="mono">zero-leak · offline</span>
+              <div class="plugin-card-actions">
+                <span class="plugin-card-more" data-i18n="plg.viewDetail">Подробнее</span>
+                <button type="button" class="plugin-install-mini" data-install-plugin="env-guard" data-i18n="plg.install">Установить</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-head" style="margin-bottom:28px;">
+          <span class="eyebrow">OFFICIAL REGISTRY</span>
+          <h2 class="section-title" data-i18n="plg.catTitle">Все 85 официальных встроенных плагинов и тем</h2>
+          <p class="section-desc" data-i18n="plg.catDesc">Синхронизировано в реальном времени с официальным реестром Reeve — 79 плагинов инструментов и управления с нативными панелями инспектора и официальными векторными иконками брендов (22 с единой авторизацией OAuth/CLI, 6 со схемами конфигурации, 10 двуязычных), плюс 6 двухрежимных тем Liquid Glass. Нажмите на карточку для просмотра превью, авторизации, инструментов и целостности SHA-256.</p>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="search-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="pluginSearchInput" class="search-input" type="search" data-i18n-placeholder="plg.searchPh" placeholder="Поиск по названию плагина, ID, инструменту, методу авторизации или возможности (напр. cloudflare, oauth, wrangler, arch-lens, a2ui)…" aria-label="Search plugins" />
+          </div>
+          <div class="plugin-quick-filters" id="pluginQuickFilters" aria-label="Capability Filters"></div>
+          <span class="catalog-count tabular" id="pluginMatchCount">85 / 85</span>
+        </div>
+
+        <div class="plugin-filter-bar" id="pluginCategoryBar" role="tablist" aria-label="Plugin Categories"></div>
+
+        <div class="plugin-cards-grid" id="officialPluginCards"></div>
+      </div>
+    </section>
+
+    <!-- Three Production Pillars of the Plugin Platform -->
+    <section class="section section-bordered" id="plugin-platform">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">SECURITY · NPM COMPATIBILITY · LIFECYCLE</span>
+          <h2 class="section-title" data-i18n="plg.archTitle">Три промышленных столпа платформы плагинов Reeve</h2>
+          <p class="section-desc" data-i18n="plg.archDesc">Сквозная инженерия: от предварительного одобрения прав и проверок SHA-256 до совместимости с npm, hot-reload DevLink, автотестов, автоочистки ctx.effect и управления зависимостями.</p>
+        </div>
+
+        
+
+        <div class="plugin-pillars-grid reveal" data-active-lang-block="en">
+          <div class="bezel-shell">
+            <div class="eco-panel" style="height:100%;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <span class="mono" style="font-size:11px; color:var(--accent);">01 · SECURITY &amp; AUTH</span>
+                <span class="tag tag-green">Contract v1</span>
+              </div>
+              <h3 class="cell-title" style="font-size:16.5px;">Security Contract, Unified Auth &amp; Rollback</h3>
+              <ul class="spec-list" style="margin:0;">
+                <li><span class="spec-check">✓</span><span><strong>Unified Credential Vault</strong>: 22 official cloud &amp; collaboration plugins support browser OAuth 2.0 PKCE, 9 allowlisted local CLI session probes, and encrypted token injection—zero plaintext secrets on disk.</span></li>
+                <li><span class="spec-check">✓</span><span><strong>Pre-Install Approval &amp; SHA-256</strong>: Low/Medium/High permission risk consent dialogs, deterministic UTF-8 <code>SHA-256</code> integrity checks, and strict <code>contractVersion: 1</code> gating.</span></li>
+                <li><span class="spec-check">✓</span><span><strong>Config Forms &amp; Atomic Rollback</strong>: Declarative <code>configSchema</code> renders native settings forms; upgrades snapshot the prior version for one-click atomic rollback with permission re-checks.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bezel-shell">
+            <div class="eco-panel" style="height:100%;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <span class="mono" style="font-size:11px; color:var(--accent);">02 · NPM &amp; CLI TOOLCHAIN</span>
+                <span class="tag tag-blue">npm: ready</span>
+              </div>
+              <h3 class="cell-title" style="font-size:16.5px;">npm Compatibility &amp; Official CLI Workflow</h3>
+              <ul class="spec-list" style="margin:0;">
+                <li><span class="spec-check">✓</span><span><strong><code>npm:</code> Packages &amp; Supply-Chain Isolation</strong>: All 85 official built-ins stay zero-<code>node_modules</code> offline; third-party plugins support <code>npm:</code> installs with explicit build-script approval and transitive <code>--ignore-scripts</code>.</span></li>
+                <li><span class="spec-check">✓</span><span><strong><code>reeve plugin</code> Official CLI</strong>: Ships <code>create</code> (5 starter templates including zero-code <code>config-starter</code>), <code>dev</code> (DevLink watch hot-reload), <code>verify</code>, <code>logs --follow</code>, and <code>pack</code>.</span></li>
+                <li><span class="spec-check">✓</span><span><strong>Redacted Log Ring &amp; <code>@reeve/plugin-test</code></strong>: Each worker keeps a 200-entry redacted log ring; the official test SDK supports both mock contexts and real child-process IPC tests.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bezel-shell">
+            <div class="eco-panel" style="height:100%;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <span class="mono" style="font-size:11px; color:var(--accent);">03 · RICH META &amp; LIFECYCLE</span>
+                <span class="tag tag-amber">ctx.effect</span>
+              </div>
+              <h3 class="cell-title" style="font-size:16.5px;">Bilingual Previews, Auto-Cleanup &amp; Dependencies</h3>
+              <ul class="spec-list" style="margin:0;">
+                <li><span class="spec-check">✓</span><span><strong>Zero-Exec Bilingual Rich Details</strong>: Statically loads up to 8 BCP-47 <code>locale/*.json</code> files, on-demand <code>docs/DETAIL.md</code>, and sanitized preview galleries (with 4096px decompression-bomb guards).</span></li>
+                <li><span class="spec-check">✓</span><span><strong><code>ctx.effect</code> / <code>ctx.onDispose</code> Cleanup</strong>: Runs registered disposers in LIFO order on stop, reload, or failed activation with error isolation and bounded timeouts.</span></li>
+                <li><span class="spec-check">✓</span><span><strong>Declarative <code>dependencies</code></strong>: Enforces SemVer ranges, DFS cycle rejection (<code>409</code>), graceful waiting states, reverse <code>DependedBy</code> warnings on disable/remove, and Kahn topological restore.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 Real Native Plugin Slots + 4 Manifest Kinds -->
+    <section class="section section-bordered">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">NATIVE PLUGIN SLOTS &amp; PROTOCOL</span>
+          <h2 class="section-title" data-i18n="plg.slotsSecTitle">7 нативных слотов UI для плагинов и 4 типа манифеста</h2>
+          <p class="section-desc" data-i18n-html="plg.slotsSecDesc">Никаких тяжёлых iframe или WebView из Electron — плагины возвращают декларативные JSON-деревья узлов (22 компонента <code>PluginUINode</code>, очищенный <code>.svg</code> и 6 действий), которые рендерятся как чёткие нативные десктопные контролы.</p>
+        </div>
+
+        
+
+        <div class="ecosystem-grid reveal" data-active-lang-block="en">
+          <div class="bezel-shell">
+            <div class="eco-panel">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <h3 class="cell-title" style="font-size:17px;">7 Native Slot Protocol IDs</h3>
+                <span class="tag tag-blue">protocol.PluginSlot*</span>
+              </div>
+              <div class="slot-list">
+                <div class="slot-item">
+                  <div><div class="slot-id">main</div><div class="slot-desc">Full-bleed workspace panel in the main content area (auto-registers left sidebar entry)</div></div>
+                  <span class="tag">Full View</span>
+                </div>
+                <div class="slot-item">
+                  <div><div class="slot-id">sidebar.nav</div><div class="slot-desc">Left sidebar navigation item (automatically pairs with matching <code>main</code> panel ID)</div></div>
+                  <span class="tag">Sidebar</span>
+                </div>
+                <div class="slot-item">
+                  <div><div class="slot-id">right_panel</div><div class="slot-desc">Topbar utility capsule icon + resizable right split inspector panel</div></div>
+                  <span class="tag">Inspector</span>
+                </div>
+                <div class="slot-item">
+                  <div><div class="slot-id">conversation.header.utilities</div><div class="slot-desc">Status capsule on the topbar right with click-to-expand frosted popover</div></div>
+                  <span class="tag">Utility</span>
+                </div>
+                <div class="slot-item">
+                  <div><div class="slot-id">conversation.composer.dock</div><div class="slot-desc">Dock strip directly above the chat composer (quick prompts, timers, SVG widgets)</div></div>
+                  <span class="tag">Dock</span>
+                </div>
+                <div class="slot-item">
+                  <div><div class="slot-id">conversation.starter</div><div class="slot-desc">Starter prompt cards shown on new-conversation empty states</div></div>
+                  <span class="tag">Starter</span>
+                </div>
+                <div class="slot-item">
+                  <div><div class="slot-id">conversation.message.footer</div><div class="slot-desc">Custom action button on assistant messages (receives message ID &amp; body)</div></div>
+                  <span class="tag">Action</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bezel-shell">
+            <div class="eco-panel" style="height:100%;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <h3 class="cell-title" style="font-size:17px;">4 Official Manifest Kinds (<code>kind</code>)</h3>
+                <span class="tag tag-green">Zero-dep built-ins · npm: ready</span>
+              </div>
+
+              <div class="slot-list">
+                <div class="slot-item">
+                  <div>
+                    <div class="slot-id">"worker" · Tool &amp; Dynamic Slot Plugin</div>
+                    <div class="slot-desc"><code>reeve.plugin.json</code> + <code>index.mjs</code> (Bun / Node ≥ 20 / Python / native binary; third-party <code>npm:</code> supported with build approval) exporting <code>tools</code>, dynamic <code>slots</code>, <code>manifest.auth</code>, <code>configSchema</code>, and <code>ctx.effect</code>.</div>
+                  </div>
+                </div>
+                <div class="slot-item">
+                  <div>
+                    <div class="slot-id">"config" · Declarative Kit &amp; Static Slots</div>
+                    <div class="slot-desc">Manifest-only (<code>tools: []</code>, zero subprocess overhead; ships with <code>config-starter</code> template) for bundling <code>skills</code>, quick prompt docks, or SVG starter cards.</div>
+                  </div>
+                </div>
+                <div class="slot-item">
+                  <div>
+                    <div class="slot-id">"theme" · Liquid Glass Gradient Theme</div>
+                    <div class="slot-desc">Declarative JSON defining 19 light/dark palette and ambient glow tokens under <code>themes[].light / dark</code> for instant hot-swapping.</div>
+                  </div>
+                </div>
+                <div class="slot-item">
+                  <div>
+                    <div class="slot-id">"genui-style" · Generative UI Style Pack</div>
+                    <div class="slot-desc">Customizes <code>render_ui</code> card radii, density, chart curves, and dual-mode 8-color palettes across desktop and remote views.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-top:auto; padding-top:12px; border-top:1px solid var(--hairline); font-size:13px; color:var(--text-secondary);">
+                <strong>Zero-code <code>/create</code> builder:</strong> Type <code>/create</code> and describe your plugin—the agent invokes <code>inspect_plugin_slots</code>, writes the code, runs <code>slotVerification</code>, and hot-mounts it immediately.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Official Plugin Skills & CLI Quick-Start Boxes -->
+        <div class="skills-cli-stack reveal">
+          <div class="skills-install-box">
+            <div>
+              <div style="font-size:15.5px; font-weight:600; margin-bottom:4px;" data-i18n="plg.skillsTitle">Создавайте нативные плагины и темы с ИИ за минуты (официальные Skills)</div>
+              <div style="font-size:13px; color:var(--text-secondary);" data-i18n-html="plg.skillsDesc">Включает <code>reeve-plugin-dev</code> и <code>reeve-theme-dev</code> для Reeve, Claude Code, Codex, Gemini CLI, Cursor и Antigravity. Поддерживаются self-hosted командные маркетплейсы <code>registry.json</code>.</div>
+            </div>
+            <div class="skills-cmd">
+              <code id="skillsInstallCmd">npx skills add MokitaStark/reeve-releases</code>
+              <button class="copy-mini-btn" type="button" data-copy-target="skillsInstallCmd" data-i18n="common.copy">Копировать</button>
+            </div>
+          </div>
+
+          <div class="skills-install-box">
+            <div>
+              <div style="font-size:15.5px; font-weight:600; margin-bottom:4px;" data-i18n="plg.cliTitle">Официальный CLI reeve plugin и инструментарий Hot-Reload</div>
+              <div style="font-size:13px; color:var(--text-secondary);" data-i18n-html="plg.cliDesc">Разворачивайте 5 шаблонов без зависимостей (включая <code>config-starter</code>), запускайте hot-reload DevLink с отслеживанием исходников, проверяйте локали/превью/зависимости/SHA-256 через <code>verify</code>, читайте редактированные логи и пишите юнит-тесты с <code>@reeve/plugin-test</code>.</div>
+            </div>
+            <div class="skills-cmd">
+              <code id="pluginCliCmd">reeve plugin create my-plugin &amp;&amp; reeve plugin dev ./my-plugin</code>
+              <button class="copy-mini-btn" type="button" data-copy-target="pluginCliCmd" data-i18n="common.copy">Копировать</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Contributors Wall (Chronological Reeve Logo Mosaic) -->
+    <section class="section section-bordered" id="contributors">
+      <div class="container">
+        <div class="bezel-shell reveal">
+          <div class="contributors-shell">
+            <div class="contributors-head">
+              <div style="max-width:660px;">
+                <span class="eyebrow">CONTRIBUTORS WALL · LIVE FROM GITHUB</span>
+                <h2 class="section-title" style="font-size:clamp(1.45rem, 2.5vw, 1.95rem); margin-bottom:8px;" data-i18n="plg.contribTitle">Контрибьюторы экосистемы плагинов</h2>
+                <p class="section-desc" style="font-size:14px;" data-i18n="plg.contribDesc">Хронологическая лента каждого контрибьютора и релиза плагина, синхронизируемая в реальном времени из MokitaStark/reeve-plugins. Наведите курсор для обзора плагинов, нажмите на аватар для подробностей о контрибьюторе.</p>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <a href="https://github.com/MokitaStark/reeve-plugins/pulls" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="plg.contribPrBtn">Отправить PR плагина →</a>
+                <a href="https://github.com/MokitaStark/reeve-plugins/issues/new" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="plg.contribIssueBtn">Запросить плагин</a>
+              </div>
+            </div>
+
+            <div class="contrib-wall-frame" id="contribWallFrame">
+              <div class="contrib-stage" id="contribStage">
+                <canvas id="contribLogoCanvas" class="contrib-canvas" aria-label="Reeve Contributors &amp; Plugins Timeline Mosaic"></canvas>
+
+                <!-- Top-left Chronological Date & Version HUD -->
+                <div class="contrib-hud-tl">
+                  <div id="contribHudDate" class="contrib-hud-date tabular">1 дек. 2026 г.</div>
+                  <div id="contribHudVer" class="contrib-hud-ver mono">v0.1.030</div>
+                </div>
+
+                <!-- Top-right Accumulated Count HUD -->
+                <div class="contrib-hud-tr tabular">
+                  <span id="contribHudPeople">1 контрибьюторов</span>
+                  <span class="contrib-hud-dot">·</span>
+                  <span id="contribHudPlugins">85 плагинов</span>
+                </div>
+
+                <!-- Bottom-left Live Chronological Contributor + Plugin Feed -->
+                <div id="contribArrivalFeed" class="contrib-arrival-feed"></div>
+
+                <!-- Interactive Liquid Glass Hover Card -->
+                <div id="contribHoverCard" class="contrib-hover-card" hidden></div>
+              </div>
+
+              <!-- Bottom Playback Controls + Real Chronological Histogram Scrubber -->
+              <div class="contrib-controls">
+                <button type="button" id="contribPlayBtn" class="contrib-ctrl-btn" aria-label="Play or pause timeline">❚❚</button>
+
+                <div id="contribHistTrack" class="contrib-hist-track" role="slider" aria-label="Timeline scrubber" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" tabindex="0">
+                  <div id="contribHistBars" class="contrib-hist-bars"></div>
+                  <div id="contribPlayhead" class="contrib-playhead"></div>
+                </div>
+
+                <button type="button" id="contribReplayBtn" class="contrib-ctrl-btn" aria-label="Replay timeline" title="Replay">↺</button>
+                <button type="button" id="contribFsBtn" class="contrib-ctrl-btn" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contributor Detail Modal -->
+    <div id="contributorDetailModal" class="plugin-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="plugin-modal contrib-detail-modal">
+        <div class="plugin-modal-head" id="contribModalHead"></div>
+        <div class="plugin-modal-body" id="contribModalBody"></div>
+        <div class="plugin-modal-foot" id="contribModalFoot"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <a href="/ru/" class="brand">
+          <img class="brand-icon brand-mark-dark" src="/assets/reeve-mark-dark.png" alt="Reeve" width="20" height="20" />
+          <img class="brand-icon brand-mark-light" src="/assets/reeve-mark-light.png" alt="Reeve" width="20" height="20" />
+          <span>Reeve</span>
+        </a>
+        <span>·</span>
+        <a href="https://usereeve.si" class="mono">usereeve.si</a>
+        <span>·</span>
+        <span>© 2026 Reeve</span>
+      </div>
+      <div class="footer-links">
+        <a href="/ru/" data-i18n="nav.home">Главная</a>
+        <a href="/ru/harness" data-i18n="nav.harness">Harness</a>
+        <a href="/ru/docs" data-i18n="nav.docs">Документация</a>
+        <a href="/ru/download" data-i18n="nav.download">Скачать</a>
+        <a href="https://github.com/MokitaStark/reeve-plugins" target="_blank" rel="noopener noreferrer" data-i18n="footer.pluginsRepo">Официальный репо плагинов</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/locales/ru.js?v=20261202-3"></script>
+  <script src="/plugins-data.js?v=20261202-3"></script>
+  <script src="/app.js?v=20261202-3"></script>
+</body>
+</html>

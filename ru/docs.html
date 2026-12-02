@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark" data-locale="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Документация — Reeve</title>
+  <meta name="description" content="Официальная документация Reeve: установка с проверкой подписи Ed25519, быстрый старт за 3 шага, настройка провайдеров моделей и ACP CLI, slash-команды, песочницы ОС и хуки, Design Studio, а также CLI плагинов и контракт безопасности." />
+  <link rel="canonical" href="https://usereeve.si/ru/docs" />
+  <link rel="alternate" hreflang="en" href="https://usereeve.si/docs" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://usereeve.si/zh/docs" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://usereeve.si/zh-tw/docs" />
+  <link rel="alternate" hreflang="ja" href="https://usereeve.si/ja/docs" />
+  <link rel="alternate" hreflang="ko" href="https://usereeve.si/ko/docs" />
+  <link rel="alternate" hreflang="de" href="https://usereeve.si/de/docs" />
+  <link rel="alternate" hreflang="fr" href="https://usereeve.si/fr/docs" />
+  <link rel="alternate" hreflang="es" href="https://usereeve.si/es/docs" />
+  <link rel="alternate" hreflang="pt" href="https://usereeve.si/pt/docs" />
+  <link rel="alternate" hreflang="it" href="https://usereeve.si/it/docs" />
+  <link rel="alternate" hreflang="ru" href="https://usereeve.si/ru/docs" />
+  <link rel="alternate" hreflang="x-default" href="https://usereeve.si/docs" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Reeve" />
+  <meta property="og:url" content="https://usereeve.si/ru/docs" />
+  <meta property="og:title" content="Документация — Reeve" />
+  <meta property="og:description" content="Официальная документация Reeve: установка с проверкой подписи Ed25519, быстрый старт за 3 шага, настройка провайдеров моделей и ACP CLI, slash-команды, песочницы ОС и хуки, Design Studio, а также CLI плагинов и контракт безопасности." />
+  <meta property="og:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Документация — Reeve" />
+  <meta name="twitter:description" content="Официальная документация Reeve: установка с проверкой подписи Ed25519, быстрый старт за 3 шага, настройка провайдеров моделей и ACP CLI, slash-команды, песочницы ОС и хуки, Design Studio, а также CLI плагинов и контракт безопасности." />
+  <meta name="twitter:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-3" />
+</head>
+<body data-page="docs">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="page-grid-bg" aria-hidden="true"></div>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <!-- Floating Island Navigation -->
+  <div class="navbar-wrap">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="/ru/" class="brand" aria-label="Reeve Home">
+          <img class="brand-icon brand-mark-dark" src="/assets/reeve-mark-dark.png" alt="Reeve" width="24" height="24" />
+          <img class="brand-icon brand-mark-light" src="/assets/reeve-mark-light.png" alt="Reeve" width="24" height="24" />
+          <span>Reeve</span>
+          <span class="version-chip">v0.1.030</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+          <a href="/ru/" data-i18n="nav.home">Главная</a>
+          <a href="/ru/harness" data-i18n="nav.harness">Harness</a>
+          <a href="/ru/plugins" data-i18n="nav.plugins">Плагины</a>
+          <a href="/ru/docs" class="active" data-i18n="nav.docs">Документация</a>
+          <a href="/ru/download" data-i18n="nav.download">Скачать</a>
+          <a href="https://github.com/MokitaStark/reeve-releases/issues" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.feedback">Отзывы</span><span class="nav-ext-arrow" aria-hidden="true">↗</span></a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="icon-btn" href="https://github.com/MokitaStark/reeve-releases" target="_blank" rel="noopener noreferrer" aria-label="GitHub Releases">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+          </a>
+          <div class="lang-menu-wrap" id="langMenuWrap">
+            <button class="icon-btn lang-trigger-btn" id="langToggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Language: Русский" title="Русский">
+              <span>RU</span>
+              <svg class="lang-trigger-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+            </button>
+            <div class="lang-popover" id="langPopover" role="menu" hidden>
+              <a href="/docs" class="lang-option" data-switch-locale="en" hreflang="en" lang="en" role="menuitem"><span>English</span><span class="lang-option-code">EN</span></a>
+              <a href="/zh/docs" class="lang-option" data-switch-locale="zh" hreflang="zh-Hans" lang="zh-Hans" role="menuitem"><span>简体中文</span><span class="lang-option-code">简体</span></a>
+              <a href="/zh-tw/docs" class="lang-option" data-switch-locale="zh-tw" hreflang="zh-Hant" lang="zh-Hant" role="menuitem"><span>繁體中文</span><span class="lang-option-code">繁體</span></a>
+              <a href="/ja/docs" class="lang-option" data-switch-locale="ja" hreflang="ja" lang="ja" role="menuitem"><span>日本語</span><span class="lang-option-code">日本語</span></a>
+              <a href="/ko/docs" class="lang-option" data-switch-locale="ko" hreflang="ko" lang="ko" role="menuitem"><span>한국어</span><span class="lang-option-code">한국어</span></a>
+              <a href="/de/docs" class="lang-option" data-switch-locale="de" hreflang="de" lang="de" role="menuitem"><span>Deutsch</span><span class="lang-option-code">DE</span></a>
+              <a href="/fr/docs" class="lang-option" data-switch-locale="fr" hreflang="fr" lang="fr" role="menuitem"><span>Français</span><span class="lang-option-code">FR</span></a>
+              <a href="/es/docs" class="lang-option" data-switch-locale="es" hreflang="es" lang="es" role="menuitem"><span>Español</span><span class="lang-option-code">ES</span></a>
+              <a href="/pt/docs" class="lang-option" data-switch-locale="pt" hreflang="pt" lang="pt" role="menuitem"><span>Português</span><span class="lang-option-code">PT</span></a>
+              <a href="/it/docs" class="lang-option" data-switch-locale="it" hreflang="it" lang="it" role="menuitem"><span>Italiano</span><span class="lang-option-code">IT</span></a>
+              <a href="/ru/docs" class="lang-option is-active" data-switch-locale="ru" hreflang="ru" lang="ru" role="menuitem"><span>Русский</span><span class="lang-option-code">RU<span>✓</span></span></a>
+            </div>
+          </div>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <a class="btn btn-primary btn-sm" href="/ru/download" data-i18n="nav.cta">Скачать v0.1.031</a>
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <!-- Subpage Hero -->
+    <section class="subpage-hero">
+      <div class="container">
+        <div class="subpage-hero-inner">
+          <span class="eyebrow">DOCUMENTATION · <span data-reeve-version>v0.1.030</span></span>
+          <h1 class="subpage-title">
+            <span class="hero-title-main" data-i18n="doc.title">Документация Reeve</span>
+          </h1>
+          <p class="subpage-desc" data-i18n="doc.desc">Полное инженерное руководство: верифицированная установка, настройка моделей и ACP CLI, slash-команды, песочницы ОС и хуки, Design Studio и разработка нативных плагинов.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="docs-layout">
+        <!-- Sticky Docs Sidebar -->
+        <aside class="docs-sidebar" aria-label="Documentation Sections">
+          <div class="docs-nav-group">
+            <div class="docs-nav-heading" data-i18n="doc.g1">Начало работы</div>
+            <a href="#quickstart" class="docs-nav-link active" data-i18n="doc.n1">1. Установка и быстрый старт за 3 шага</a>
+            <a href="#models-acp" class="docs-nav-link" data-i18n="doc.n2">2. Провайдеры и ACP CLI</a>
+            <a href="#magpie" class="docs-nav-link" data-i18n="doc.nMagpie">3. Быстрый старт в Magpie</a>
+            <a href="#commands" class="docs-nav-link" data-i18n="doc.n3">4. Справочник Slash-команд</a>
+          </div>
+          <div class="docs-nav-group">
+            <div class="docs-nav-heading" data-i18n="doc.g2">Harness и сценарии</div>
+            <a href="#sandbox" class="docs-nav-link" data-i18n="doc.n4">5. Песочница ОС, подтверждения и хуки</a>
+            <a href="#aide-mobile" class="docs-nav-link" data-i18n="doc.n5">6. Design Studio, Aide и удалённый доступ</a>
+          </div>
+          <div class="docs-nav-group">
+            <div class="docs-nav-heading" data-i18n="doc.g3">Расширения и безопасность</div>
+            <a href="#plugin-dev" class="docs-nav-link" data-i18n="doc.n6">7. Разработка плагинов и золотые правила</a>
+            <a href="#security-update" class="docs-nav-link" data-i18n="doc.n7">8. Ed25519 и автообновления</a>
+          </div>
+        </aside>
+
+        <!-- Documentation Content -->
+        <div class="docs-content">
+          <!-- 1. Quickstart -->
+          <section class="doc-section" id="quickstart">
+            
+
+            <div data-active-lang-block="en">
+              <h2>1. Install &amp; 3-Step Quickstart</h2>
+              <p>
+                Every Reeve installer bundles the native Go daemon and embedded SQLite database with <strong>zero external runtime dependencies</strong>. Use our verified one-line installer with automatic Ed25519 signature checks:
+              </p>
+
+              <div class="doc-code-card">
+                <div class="doc-code-head">
+                  <span>macOS (Apple Silicon) / Linux (x86_64)</span>
+                  <button type="button" class="copy-mini-btn" data-copy-target="docUnixInstallEn" data-i18n="common.copy">Копировать</button>
+                </div>
+                <pre id="docUnixInstallEn">curl -fsSL https://github.com/MokitaStark/reeve-releases/releases/latest/download/install.sh | sh</pre>
+              </div>
+
+              <div class="doc-code-card">
+                <div class="doc-code-head">
+                  <span>Windows (x64 / ARM64 PowerShell)</span>
+                  <button type="button" class="copy-mini-btn" data-copy-target="docWinInstallEn" data-i18n="common.copy">Копировать</button>
+                </div>
+                <pre id="docWinInstallEn">irm https://github.com/MokitaStark/reeve-releases/releases/latest/download/install.ps1 | iex</pre>
+              </div>
+
+              <h3>Get Running in 3 Steps</h3>
+              <ul class="spec-list">
+                <li><span class="spec-check">01</span><span><strong>Connect models or local CLIs</strong>: Press <code>⌘,</code> (<code>Ctrl+,</code> on Windows/Linux) to configure API keys under Settings → Providers, or scan and bind local Claude Code, Codex, and Gemini CLI binaries under Settings → Agent CLI.</span></li>
+                <li><span class="spec-check">02</span><span><strong>Start in Aide or any Git repo</strong>: Chat and build knowledge graphs directly in Aide Personal Space without creating a repo, or open any Git repository and launch <code>/orchestrator</code>, <code>/swarm</code>, or <code>/teamwork</code>.</span></li>
+                <li><span class="spec-check">03</span><span><strong>Inspect, verify &amp; merge safely</strong>: Open the native editor, Git diff, PTY terminal, or browser right inside the split inspector; run <code>/worktrees</code> to preflight conflicts and merge clean sandboxes in one click.</span></li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- 2. Models & ACP -->
+          <section class="doc-section" id="models-acp">
+            
+
+            <div data-active-lang-block="en">
+              <h2>2. Model Providers, ACP Session Pool &amp; Multi-Stage Orchestrator</h2>
+              <p>
+                Reeve lets cloud model APIs and local ACP (Agent Client Protocol) CLI agents collaborate as equal peers inside the same project with zero vendor lock-in.
+              </p>
+              <ul class="doc-provider-strip" aria-label="Supported Model Providers">
+                <li class="compat-brand"><img class="compat-icon" src="/assets/models/anthropic.svg?v=20261202-3" alt="Claude" width="20" height="20" loading="lazy" /><span>Claude</span></li>
+                <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/openai.svg?v=20261202-3" alt="OpenAI" width="20" height="20" loading="lazy" /><span>OpenAI</span></li>
+                <li class="compat-brand"><img class="compat-icon" src="/assets/models/gemini.svg?v=20261202-3" alt="Gemini" width="20" height="20" loading="lazy" /><span>Gemini</span></li>
+                <li class="compat-brand"><img class="compat-icon" src="/assets/models/deepseek.svg?v=20261202-3" alt="DeepSeek" width="20" height="20" loading="lazy" /><span>DeepSeek</span></li>
+                <li class="compat-brand"><img class="compat-icon" src="/assets/models/qwen.svg?v=20261202-3" alt="Qwen" width="20" height="20" loading="lazy" /><span>Qwen</span></li>
+                <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/kimi.svg?v=20261202-3" alt="Kimi" width="20" height="20" loading="lazy" /><span>Kimi</span></li>
+                <li class="compat-brand"><img class="compat-icon" src="/assets/models/zhipu.svg?v=20261202-3" alt="GLM / Z.AI" width="20" height="20" loading="lazy" /><span>GLM / Z.AI</span></li>
+                <li class="compat-brand"><img class="compat-icon" src="/assets/models/minimax.svg?v=20261202-3" alt="MiniMax" width="20" height="20" loading="lazy" /><span>MiniMax</span></li>
+                <li class="compat-brand"><img class="compat-icon" src="/assets/models/siliconflow.svg?v=20261202-3" alt="SiliconFlow" width="20" height="20" loading="lazy" /><span>SiliconFlow</span></li>
+                <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/openrouter.svg?v=20261202-3" alt="OpenRouter" width="20" height="20" loading="lazy" /><span>OpenRouter</span></li>
+                <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/ollama.svg?v=20261202-3" alt="Ollama" width="20" height="20" loading="lazy" /><span>Ollama</span></li>
+              </ul>
+              <ul class="spec-list">
+                <li><span class="spec-check">✓</span><span><strong>Cloud model protocols</strong>: Native support for Anthropic Claude, OpenAI, Google Gemini, DeepSeek, and any OpenAI-Compatible custom gateway with global defaults for Temperature, Top P, Max Tokens, reasoning effort, and system prompts.</span></li>
+                <li><span class="spec-check">✓</span><span><strong>Local ACP CLI pool</strong>: Manages installed <strong>Claude Code, Codex, Gemini CLI, Aider, OpenCode, and Goose</strong> sessions with live usage and quota monitoring (<code>/api/metrics/acp-usage</code> &amp; <code>/api/metrics/acp-limits</code>).</span></li>
+                <li><span class="spec-check">✓</span><span><strong>Multi-stage Model Orchestrator</strong>: Assign dedicated models to <code>plan</code>, <code>execute</code>, and <code>test</code> phases—fast direct replies for simple queries, automatic stage handoffs for complex tasks.</span></li>
+                <li><span class="spec-check">✓</span><span><strong>Global custom agent presets</strong>: Create, edit, and delete reusable agent personas under Settings → Agents (stored in <code>@reeve</code>) and invoke them anywhere with <code>@role</code>.</span></li>
+              </ul>
+              <div class="callout-box">
+                Using the <strong>Magpie</strong> local AI gateway? Install our official <code>magpie-agent-reeve</code> plugin to route Reeve models and track usage directly from Magpie with zero duplicate API key setup → <a href="#magpie" style="text-decoration:underline; font-weight:600;">Jump to Magpie Quickstart</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Magpie Quickstart -->
+          <section class="doc-section" id="magpie">
+            
+
+            <div data-active-lang-block="en">
+              <h2>3. Quickstart in Magpie (<code>magpie-agent-reeve</code>)</h2>
+              <p>
+                With the official <a href="https://github.com/MokitaStark/magpie-agent-reeve" target="_blank" rel="noopener noreferrer" style="color:var(--accent); text-decoration:underline;"><code>magpie-agent-reeve</code></a> external Agent plugin, you can manage Reeve's default model, routing policies, and usage directly inside <a href="https://usemagpie.ai" target="_blank" rel="noopener noreferrer" style="color:var(--accent); text-decoration:underline;">Magpie</a>'s local AI gateway without duplicating gateway URLs or API keys in Reeve. Toggle the connection off or switch back to a native Reeve model anytime for automatic fallback.
+              </p>
+
+              <h3>Step 1: Install the Plugin in Magpie</h3>
+              <div class="doc-code-card">
+                <div class="doc-code-head">
+                  <span>Option 1 (Recommended) · Install from GitHub via Magpie CLI</span>
+                  <button type="button" class="copy-mini-btn" data-copy-target="docMagpieInstallEn" data-i18n="common.copy">Копировать</button>
+                </div>
+                <pre id="docMagpieInstallEn">magpie plugin add github:MokitaStark/magpie-agent-reeve</pre>
+              </div>
+              <p>
+                Or install via <strong>Magpie Desktop → Settings → Plugins</strong> by entering <code>github:MokitaStark/magpie-agent-reeve</code>. For local development, run <code>git clone https://github.com/MokitaStark/magpie-agent-reeve.git &amp;&amp; magpie plugin add ./magpie-agent-reeve</code>.
+              </p>
+
+              <h3>Step 2: Initialize Reeve Config &amp; Enable Routing</h3>
+              <ul class="spec-list">
+                <li><span class="spec-check">01</span><span><strong>Launch Reeve once to initialize the sync file</strong>: Reeve automatically creates <code>~/.config/reeve/models.json</code> on startup (decoupled from Reeve's app data dir so reinstalls never wipe gateway settings; override via <code>REEVE_MODELS_CONFIG</code>).</span></li>
+                <li><span class="spec-check">02</span><span><strong>Detect Reeve in Magpie</strong>: Run <code>magpie agents</code> or refresh Magpie's <strong>Agent</strong> page to see <code>Reeve</code>. If it shows <code>not detected</code>, launch Reeve once to ensure <code>~/.config/reeve/models.json</code> exists, then refresh.</span></li>
+                <li><span class="spec-check">03</span><span><strong>Toggle on &amp; pick a model</strong>: Enable Reeve inside Magpie and choose any routed model. The plugin writes the gateway URL, dedicated key, and model catalog automatically—<strong>no restart needed</strong>, your next Reeve turn uses it immediately.</span></li>
+              </ul>
+
+              <h3>Resolution Priority, Security &amp; Automatic Fallback</h3>
+              <ul class="spec-list">
+                <li><span class="spec-check">✓</span><span><strong>Three-tier priority &amp; clean fallback</strong>: (1) Any model explicitly set on a chat, task, stage, role, or project always wins; (2) otherwise Reeve resolves the active Magpie route as <code>gateway:&lt;defaultModel&gt;</code>; (3) toggling Reeve off or picking a native <code>source: "reeve"</code> model in Magpie strips the <code>gateway</code> block and restores Reeve's local default.</span></li>
+                <li><span class="spec-check">✓</span><span><strong>Zero plaintext credential leaks</strong>: Reeve's own API keys stay encrypted inside its local vault (<code>credentials.key</code> + SQLite <code>secrets</code>) and are never written to <code>models.json</code>. Magpie uses <code>merge: ["models"]</code> so native Reeve models are preserved.</span></li>
+                <li><span class="spec-check">✓</span><span><strong>Normalized limits, pricing &amp; usage attribution</strong>: Context and output limits are normalized to Reeve bounds (<code>contextWindow ∈ [2048, 4000000]</code>) and per-token pricing is converted to USD per million tokens. Synced models carry the read-only <code>gateway:</code> prefix, and requests send <code>User-Agent: reeve/0.2.0</code> for accurate Magpie telemetry.</span></li>
+              </ul>
+
+              <div class="doc-code-card">
+                <div class="doc-code-head">
+                  <span>Example ~/.config/reeve/models.json after connecting Magpie</span>
+                  <button type="button" class="copy-mini-btn" data-copy-target="docMagpieJsonEn" data-i18n="common.copy">Копировать</button>
+                </div>
+                <pre id="docMagpieJsonEn">{
+  "version": 1,
+  "defaultModel": "anthropic/claude-sonnet-4-6",
+  "gateway": {
+    "baseUrl": "http://127.0.0.1:3425/v1",
+    "apiKey": "magpie-agent-reeve-key"
+  },
+  "models": {
+    "local-model-uuid": {
+      "id": "local-model-uuid",
+      "name": "Local OpenAI",
+      "provider": "openai-compatible",
+      "source": "reeve",
+      "model": "gpt-4.1-mini"
+    },
+    "anthropic/claude-sonnet-4-6": {
+      "id": "anthropic/claude-sonnet-4-6",
+      "name": "Claude Sonnet 4.6",
+      "provider": "openai-compatible",
+      "contextWindow": 200000,
+      "maxOutputTokens": 16384
+    }
+  }
+}</pre>
+              </div>
+
+              <div class="callout-box">
+                Browse source code, unit tests, and full protocol details: <a href="https://github.com/MokitaStark/magpie-agent-reeve" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:600;">GitHub · MokitaStark/magpie-agent-reeve ↗</a> · Magpie spec: <a href="https://usemagpie.ai/docs/en/plugins" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:600;">Magpie Agent Plugin Docs ↗</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. Slash Commands -->
+          <section class="doc-section" id="commands">
+            
+
+            <div data-active-lang-block="en">
+              <h2>4. Slash Commands &amp; Shortcuts Reference</h2>
+              <p>
+                Type <code>/</code> in the Reeve composer to open the floating keyboard-navigable command palette:
+              </p>
+              <div class="doc-table-wrap">
+                <table class="doc-table">
+                  <thead>
+                    <tr><th>Command / Shortcut</th><th>Group</th><th>Description</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>/orchestrator</code></td><td>Orchestrate</td><td>Auto-router: answers simple questions directly and delegates complex engineering across roles</td></tr>
+                    <tr><td><code>/swarm</code></td><td>Parallel</td><td>Splits non-overlapping work slices across parallel workers, each in its own Git Worktree</td></tr>
+                    <tr><td><code>/teamwork</code></td><td>Relay</td><td>Sequential relay workflow: Architecture → Implementation → Cross-Review &amp; Testing</td></tr>
+                    <tr><td><code>/board</code></td><td>Blackboard</td><td>Inspect the live shared blackboard (<code>contract</code> / <code>finding</code> / <code>handoff</code> / <code>risk</code>)</td></tr>
+                    <tr><td><code>/worktrees</code></td><td>Sandbox</td><td>Inspect per-branch and aggregate diffs, preflight conflicts, and merge clean sandboxes</td></tr>
+                    <tr><td><code>/grill-me</code></td><td>Interview</td><td>Read-only structured interview mode to lock down specs and edge cases before coding</td></tr>
+                    <tr><td><code>/checkpoints</code> · <code>/rollback</code></td><td>Recovery</td><td>Browse automatic per-turn file snapshots and execute conflict-aware rollbacks</td></tr>
+                    <tr><td><code>/compact</code></td><td>Context</td><td>Compact long conversation threads manually or at high watermarks with a boundary summary card</td></tr>
+                    <tr><td><code>/create</code></td><td>Extensions</td><td>Generate a native plugin or theme from natural language, verified via <code>slotVerification</code></td></tr>
+                    <tr><td><code>/plugins</code> · <code>/usage</code></td><td>Workspace</td><td>Jump to the full-screen Extensions workspace (Plugins / Skills / MCP) or Usage dialog</td></tr>
+                    <tr><td><code>/screenshot</code> · <code>⌘⇧S</code></td><td>Capture</td><td>Native region capture, auto-hide fullscreen capture, or offscreen app-window snapshot</td></tr>
+                    <tr><td><code>/perm-approve</code> · <code>/perm-full</code></td><td>Permissions</td><td>Toggle rapidly between Ask-to-Approve and Full-Access tool approval modes</td></tr>
+                    <tr><td><code>Ctrl+B</code></td><td>Terminal</td><td>Detach a running <code>run_command</code> to a persistent background job with auto checkpoint on exit</td></tr>
+                    <tr><td><code>⌘F</code> · <code>⌘7</code></td><td>UI</td><td>In-thread search with match highlights / toggle right team collaboration &amp; multi-topic panel</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. Sandbox, Approvals & Hooks -->
+          <section class="doc-section" id="sandbox">
+            
+
+            <div data-active-lang-block="en">
+              <h2>5. OS Execution Sandboxes, Two-Tier Approvals &amp; Hooks</h2>
+              <p>
+                Reeve's Harness enforces least-privilege boundaries and defense in depth whenever agents run commands, patch files, or touch the network.
+              </p>
+              <h3>OS-Level Sandbox Tiers (Settings → General)</h3>
+              <ul class="spec-list">
+                <li><span class="spec-check">•</span><span><code>workspace_write</code> (Recommended): Restricts writes strictly to the active project workspace and temp dir; blocks out-of-tree writes and symlink escapes.</span></li>
+                <li><span class="spec-check">•</span><span><code>read_only</code>: Pure read-only isolation ideal for code reviews, security audits, and verification runs.</span></li>
+                <li><span class="spec-check">•</span><span><code>off</code>: Disables kernel sandboxing while keeping workspace path checks, dangerous-command approvals, and SSRF protection active.</span></li>
+                <li><span class="spec-check">•</span><span><code>allowNetwork</code> toggle: Independently controls outbound network access inside sandboxes (macOS Seatbelt blocks inbound listening by default).</span></li>
+              </ul>
+
+              <h3>11 Lifecycle Hooks</h3>
+              <p>
+                Register local scripts under Settings → Hooks to intercept 11 core lifecycle events, including <code>PreToolUse</code> (deep-merge <code>updatedInput</code> rewriting), <code>PostToolUse</code> (<code>updatedOutput</code> redaction/transformation), <code>PreCompact</code>, and <code>Notification</code>.
+              </p>
+            </div>
+          </section>
+
+          <!-- 6. Design Studio, Aide, LoopForge & Mobile -->
+          <section class="doc-section" id="aide-mobile">
+            
+
+            <div data-active-lang-block="en">
+              <h2>6. Full-Screen Design Studio, Aide, LoopForge, 11 Languages &amp; Remote Access</h2>
+              <ul class="spec-list">
+                <li><span class="spec-check">✓</span><span><strong>Full-Screen Design Studio (<code>Work / Aide / Design</code> 3-Space Switcher)</strong>: Lock visual tokens in <code>.reeve/DESIGN.md</code> and <code>.reeve/design-tokens.json</code>; explore desktop &amp; mobile variants on a 100% infinite dot-grid canvas with live streaming React / Vue / SVG / HTML previews, real-time AI edit activity tracking, multi-select curtain diff / merge / align actions, and one-click handoff back to Work.</span></li>
+                <li><span class="spec-check">✓</span><span><strong>Aide Personal Space</strong>: Combines Daily Briefing, Sparks, multimodal knowledge base, interactive force-directed knowledge graph, and media gallery. Promote any mature thread into a full Git project with one click.</span></li>
+                <li><span class="spec-check">✓</span><span><strong>LoopForge 2D Automation Canvas</strong>: 4-port Bezier flows with automatic rework return loops, natural-language flow generation, single-node dry runs, human approval gates, and standard 5-field Cron scheduling.</span></li>
+                <li><span class="spec-check">✓</span><span><strong>11-Language Instant Hot-Switch</strong>: Switch instantly without restart under Settings → General → Language &amp; Region across System Auto + 11 languages (English, Simplified/Traditional Chinese, Japanese, Korean, German, French, Spanish, Portuguese, Italian, Russian) without altering AI response language.</span></li>
+                <li><span class="spec-check">✓</span><span><strong>Remote Access (<code>/mobile</code> ready · Native App Coming Soon)</strong>: Enable LAN or Tailscale remote listening under Settings → Remote and pair via a 5-minute 6-digit code or QR to monitor sessions, approve tools, or trigger emergency stop from any phone browser. Native iOS &amp; Android apps are currently in polish.</span></li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- 7. Plugin Dev -->
+          <section class="doc-section" id="plugin-dev">
+            
+
+            <div data-active-lang-block="en">
+              <h2>7. Plugin Development, Official CLI, External Repo Submissions &amp; Contract</h2>
+              <p>
+                Beyond live <code>/create</code> generation inside Reeve, install our official AI Skills or use the built-in <code>reeve plugin</code> CLI with <code>link</code> source watch hot-reload and <code>@reeve/plugin-test</code> to build and audit plugins locally:
+              </p>
+
+              <div class="doc-code-card">
+                <div class="doc-code-head">
+                  <span>Install official plugin &amp; theme authoring AI Skills</span>
+                  <button type="button" class="copy-mini-btn" data-copy-target="docSkillsCmdEn" data-i18n="common.copy">Копировать</button>
+                </div>
+                <pre id="docSkillsCmdEn">npx skills add MokitaStark/reeve-releases</pre>
+              </div>
+
+              <div class="doc-code-card">
+                <div class="doc-code-head">
+                  <span>Official reeve plugin CLI: Scaffold → Verify → Link Hot-Reload → Tail Logs</span>
+                  <button type="button" class="copy-mini-btn" data-copy-target="docPluginCliCmdEn" data-i18n="common.copy">Копировать</button>
+                </div>
+                <pre id="docPluginCliCmdEn">reeve plugin create my-plugin --template worker   # worker / slot / config / theme
+reeve plugin verify ./my-plugin --json            # Audit manifest, locales, previews, deps &amp; UTF-8 SHA-256
+reeve plugin link ./my-plugin --scope @reeve      # Dev-link local folder with live watch hot-reload
+reeve plugin inspect my-plugin --json             # Inspect installed status, permissions, SHA-256 &amp; source
+reeve plugin logs my-plugin --follow              # Stream redacted 200-entry worker log ring
+reeve plugin reload my-plugin                     # Force-sync source and reload worker without losing config</pre>
+              </div>
+
+              <h3><code>reeve plugin</code> CLI Subcommand Reference</h3>
+              <div class="table-wrap">
+                <table class="doc-table">
+                  <thead>
+                    <tr><th>Subcommand</th><th>Description</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>reeve plugin create &lt;id&gt;</code></td><td>Scaffolds a zero-dep starter (<code>--template worker|slot|config|theme</code>) with unit tests and bilingual <code>locale/{zh,en}.json</code></td></tr>
+                    <tr><td><code>reeve plugin verify [dir]</code></td><td>Offline static audit covering <code>contractVersion: 1</code>, <code>locale/*.json</code>, <code>docs/DETAIL.md</code>, <code>previews</code>, <code>dependencies</code>, and deterministic UTF-8 <code>SHA-256</code> (<code>--json</code> supported)</td></tr>
+                    <tr><td><code>reeve plugin link [dir]</code></td><td>Dev-links a local directory into Reeve Desktop with automatic hot-reload on source, <code>locale/</code>, <code>docs/DETAIL.md</code>, or <code>previews/</code> edits</td></tr>
+                    <tr><td><code>reeve plugin inspect [id]</code></td><td>Lists installed plugins or inspects one plugin's status, source, permissions, and <code>SHA-256</code> (<code>--json</code> supported)</td></tr>
+                    <tr><td><code>reeve plugin logs &lt;id&gt;</code></td><td>Reads the worker's 200-entry redacted log ring with monotonic <code>Seq</code> cursor support via <code>--follow</code></td></tr>
+                    <tr><td><code>reeve plugin reload &lt;id&gt;</code></td><td>Re-syncs local dev source and reloads the worker cleanly without clearing user config or auth credentials</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>Community Publishing: Submit External Repo JSON Without Moving Your Source Code</h3>
+              <p>
+                Keep your plugin in your own GitHub repository and list it via a lightweight JSON-only PR. Both Reeve Desktop and the website automatically resolve <code>icon.svg</code>, <code>reeve.plugin.json</code>, and list you on the Contributors Wall with your GitHub avatar and plugins:
+              </p>
+              <div class="doc-code-card">
+                <div class="doc-code-head">
+                  <span>Option A · Append an external plugin entry in MokitaStark/reeve-plugins/registry.json</span>
+                  <button type="button" class="copy-mini-btn" data-copy-target="docExtEntryCmdEn" data-i18n="common.copy">Копировать</button>
+                </div>
+                <pre id="docExtEntryCmdEn">{
+  "id": "my-awesome-plugin",
+  "name": "My Awesome Plugin",
+  "version": "1.0.0",
+  "description": "Concise summary of what your plugin adds to Reeve",
+  "category": "Dev &amp; Collaboration",
+  "author": "your-github-handle",
+  "homepage": "https://github.com/your-github-handle/reeve-my-awesome-plugin",
+  "downloadUrl": "https://github.com/your-github-handle/reeve-my-awesome-plugin/archive/refs/tags/v1.0.0.tar.gz",
+  "sha256": "&lt;64-char-sha256&gt;",
+  "kind": "worker",
+  "reeveVersion": "&gt;=0.1.031",
+  "updatedAt": "2026-12-01"
+}</pre>
+              </div>
+              <div class="doc-code-card">
+                <div class="doc-code-head">
+                  <span>Option B · Register an independent third-party registry in community-registries.json</span>
+                  <button type="button" class="copy-mini-btn" data-copy-target="docExtRegCmdEn" data-i18n="common.copy">Копировать</button>
+                </div>
+                <pre id="docExtRegCmdEn">[
+  "https://github.com/your-org/reeve-plugins",
+  { "repo": "your-org/monorepo", "branch": "main", "subdir": "plugins" }
+]</pre>
+              </div>
+
+              <h3>Four Golden Rules &amp; Runtime Contract</h3>
+              <ul class="spec-list">
+                <li><span class="spec-check">01</span><span><strong>Never pollute <code>stdout</code>; use <code>ctx.effect</code> for cleanup</strong>: Workers speak strict single-line JSON-Line over <code>stdin/stdout</code>—never call <code>console.log</code> (write diagnostics to <code>console.error</code> so they enter the redacted log ring). Register timers or connections via <code>ctx.effect</code> / <code>ctx.onDispose</code> for guaranteed LIFO teardown on stop, reload, or failed activation.</span></li>
+                <li><span class="spec-check">02</span><span><strong>Zero-dep official built-ins; verified external repo distribution</strong>: All 85 official plugins stay zero-<code>node_modules</code> offline (20 MB cap). Community and team plugins can be distributed from external GitHub repositories or self-hosted <code>registry.json</code> feeds with permission risk approval and <code>SHA-256</code> integrity verification.</span></li>
+                <li><span class="spec-check">03</span><span><strong>Declarative security, auth, config &amp; dependencies</strong>: Mark pure-query tools <code>"readOnly": true</code>; declare <code>manifest.auth</code> for unified OAuth 2.0 PKCE / CLI session / encrypted vault integration; use <code>configSchema</code> for native settings forms and <code>manifest.dependencies</code> for SemVer checks, cycle rejection (<code>409</code>), and reverse <code>DependedBy</code> warnings.</span></li>
+                <li><span class="spec-check">04</span><span><strong>Path boundary, redaction &amp; static media safety</strong>: Confine file I/O inside <code>context.project.rootPath</code> with symlink guards, set <code>redirect: 'error'</code> on authenticated requests, and ship zero-exec static metadata: up to 8 BCP-47 <code>locale/*.json</code> files, <code>docs/DETAIL.md</code> (≤128 KiB), and ≤4 <code>previews</code> (sanitized SVG + ≤4096×4096 bitmap guard).</span></li>
+              </ul>
+
+              <div class="callout-box">
+                Explore all 5 starter templates (<code>quick-starter</code>, <code>slot-starter</code>, <code>config-starter</code>, <code>theme-starter</code>, <code>genui-style-starter</code>), the <code>@reeve/plugin-test</code> SDK, and self-hosted <code>registry.json</code> specs in the
+                <a href="https://github.com/MokitaStark/reeve-releases/blob/main/docs/plugin-development.md" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:600;">GitHub Plugin Development Handbook ↗</a>
+                or browse the <a href="/ru/plugins" style="text-decoration:underline; font-weight:600;">Plugins Ecosystem page</a>.
+              </div>
+            </div>
+          </section>
+
+          <!-- 8. Security & Auto Update -->
+          <section class="doc-section" id="security-update">
+            
+
+            <div data-active-lang-block="en">
+              <h2>8. Ed25519 Signature Verification &amp; Rate-Limit-Free Updates</h2>
+              <p>
+                Every release manifest (<code>update-&lt;target&gt;.json</code>), full installer, binary delta patch (<code>.delta</code>), and checksum file (<code>SHA256SUMS</code> / <code>SHA256SUMS.sig</code>) is signed offline with Ed25519 against our pinned public key at
+                <a href="https://github.com/MokitaStark/reeve-releases/blob/main/update.pub" target="_blank" rel="noopener noreferrer" style="color:var(--accent); text-decoration:underline;">MokitaStark/reeve-releases/update.pub</a>.
+              </p>
+              <p>
+                The built-in updater (Settings → App Updates) fetches static signed assets directly to avoid GitHub API rate limits, supports Stable and Beta delta channels, and automatically hot-backs up your local SQLite database before swapping binaries.
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <a href="/ru/" class="brand">
+          <img class="brand-icon brand-mark-dark" src="/assets/reeve-mark-dark.png" alt="Reeve" width="20" height="20" />
+          <img class="brand-icon brand-mark-light" src="/assets/reeve-mark-light.png" alt="Reeve" width="20" height="20" />
+          <span>Reeve</span>
+        </a>
+        <span>·</span>
+        <a href="https://usereeve.si" class="mono">usereeve.si</a>
+        <span>·</span>
+        <span>© 2026 Reeve</span>
+      </div>
+      <div class="footer-links">
+        <a href="/ru/" data-i18n="nav.home">Главная</a>
+        <a href="/ru/harness" data-i18n="nav.harness">Harness</a>
+        <a href="/ru/plugins" data-i18n="nav.plugins">Плагины</a>
+        <a href="/ru/download" data-i18n="nav.download">Скачать</a>
+        <a href="https://github.com/MokitaStark/reeve-releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">GitHub Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/locales/ru.js?v=20261202-3"></script>
+  <script src="/app.js?v=20261202-3"></script>
+</body>
+</html>

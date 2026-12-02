@@ -85,8 +85,8 @@ window.REEVE_I18N = {
         desc: "左侧主控对话流与右侧实时 Swarm 成员面板（@主控 / @verifier / @worker-1..3）同屏联动，底栏直接提示「2 个待合入沙箱 · 审阅沙箱」。"
       },
       design: {
-        fig: "[ fig.02 · /design multi-variant board ]",
-        desc: "全新 AI Design Engineer 画板：并发探索多套沙箱设计方案（独立分支 + 自动 UI 体检评分 + Design DNA 约束），支持缩放审阅与局部 AI 调优。"
+        fig: "[ fig.02 · design-studio infinite canvas ]",
+        desc: "全新独立全屏 Design Studio（Work / Aide / Design 三空间一键切换）：无限点阵画布多端方案探索、React/Vue 实时渲染、AI 操控轨迹与底部悬浮宽幅对话重构。"
       },
       board: {
         fig: "[ fig.03 · /board shared-blackboard ]",
@@ -111,8 +111,8 @@ window.REEVE_I18N = {
         desc: "Coordinator chat paired live with the Swarm roster (@coordinator, @verifier, @worker-1..3) and a bottom banner highlighting 2 worktrees ready for review."
       },
       design: {
-        fig: "[ fig.02 · /design multi-variant board ]",
-        desc: "AI Design Engineer board: explore multiple UI variants in parallel Git branches with automated audit scores, Design DNA guardrails, and in-place tuning."
+        fig: "[ fig.02 · design-studio infinite canvas ]",
+        desc: "Brand-new full-screen Design Studio (Work / Aide / Design switcher): infinite dot-grid multi-variant canvas, live React/Vue preview, AI edit activity stream, and floating wide composer."
       },
       board: {
         fig: "[ fig.03 · /board shared-blackboard ]",
@@ -153,7 +153,7 @@ window.REEVE_I18N = {
     "footer.changelog": "完整更新日志",
 
     // Home Hero
-    "hero.badge": "v{ver} · Design Board 多方案画板 · {total} 款官方扩展 · Production Agent Harness",
+    "hero.badge": "v{ver} · 全屏 Design Studio · {total} 款官方扩展 · Production Agent Harness",
     "hero.title1": "原生多智能体",
     "hero.title2": "工程与执行工作台。",
     "hero.subtitle": "不是简单的多模型聊天套壳，而是内置在 Go 原生桌面中的生产级 Agent Harness。在同一工作区编排云端模型与本机 Agent CLI，让多智能体在隔离 Git Worktree 与 OS 级沙箱中并行编码、共享黑板协作并安全交付。",
@@ -208,9 +208,9 @@ window.REEVE_I18N = {
     "bento.c6Desc": "统一沉淀项目规范、交付产出与置顶避坑教训，随时点击「引用到对话」注入上下文，跨会话持续复利。",
 
     // Home 02 AI Design Engineer
-    "de.title": "Design Board 多方案画板与全链路视觉工程闭环",
-    "de.desc": "告别 AI 写前端“盲人摸象、风格漂移”。Reeve 原生集成从 Design DNA 约束、并发多方案探索、浏览器元素点选反查源码、像素级视觉 Diff 到自动 UI/UX 体检的完整设计工程管线。",
-    "de.cap": "每个变体方案运行在独立 Git 分支中，支持 <code>构建 → 抓图 → 体检 → 局部调优</code> 全自动流光状态追踪。",
+    "de.title": "全新全屏 Design Studio：无限画布与实时预览设计工程闭环",
+    "de.desc": "Work / Aide / Design 独立三空间切换。在 100% 铺满的无限点阵画布中并行探索多端设计方案，实时渲染 React / Vue / HTML 改动、追踪 AI 操控轨迹，多选画板一键卷帘对比或携带上下文直接转交 Work 开发。",
+    "de.cap": "独立全屏 Design Studio：左侧项目画布、中间无限点阵多端画板与自动 UI 评分、底部宽幅悬浮对话框支持多选画板原地重构。",
     "de.s1Title": "项目级 Design DNA 与 Token 治理",
     "de.s1Desc": "将色彩、字号、圆角与设计原则固化为项目级 <code>DESIGN.md</code> 与 <code>design-tokens.json</code>，配合 <code>design-tokens</code> 插件自动扫描漂移并导出 CSS / Tailwind v4 / SwiftUI。",
     "de.s2Title": "浏览器点选/框选反查 DOM 与源码线索",
@@ -460,7 +460,7 @@ window.REEVE_I18N = {
     "footer.changelog": "Full Changelog",
 
     // Home Hero
-    "hero.badge": "v{ver} · AI Design Board · {total} Official Extensions · Production Agent Harness",
+    "hero.badge": "v{ver} · Full-Screen Design Studio · {total} Official Extensions · Production Agent Harness",
     "hero.title1": "The native multi-agent",
     "hero.title2": "engineering harness.",
     "hero.subtitle": "Not another multi-model chat wrapper—a production-grade Agent Harness built into a native Go desktop workbench. Orchestrate cloud models and local Agent CLIs in isolated Git Worktrees and OS-level sandboxes with a shared blackboard and verifiable delivery.",
@@ -476,7 +476,7 @@ window.REEVE_I18N = {
 
     // Home Hero Tabs
     "htab.swarm": "Swarm & Worktree",
-    "htab.design": "Design Board",
+    "htab.design": "Design Studio",
     "htab.board": "Shared Blackboard",
     "htab.loop": "LoopForge 2D",
     "htab.sandbox": "OS Sandbox & Gate",
@@ -515,9 +515,9 @@ window.REEVE_I18N = {
     "bento.c6Desc": "Capture architecture specs, deliverables, and pinned lessons learned—reference any node into active sessions in one click so context compounds over time.",
 
     // Home 02 AI Design Engineer
-    "de.title": "Design Board multi-variant canvas & closed-loop UI engineering",
-    "de.desc": "Stop shipping generic, drifting AI UIs. Reeve unifies project-level Design DNA, parallel multi-variant exploration, browser point-and-inspect source mapping, pixel-level Design Diff, and automated UI/UX audits.",
-    "de.cap": "Each variant runs in its own isolated Git branch with live <code>Build → Capture → Audit → Tune</code> motion tracking.",
+    "de.title": "Full-Screen Design Studio: infinite canvas & live UI engineering",
+    "de.desc": "Dedicated Work / Aide / Design top-level spaces. Explore desktop and mobile variants on a 100% infinite dot-grid canvas with live React/Vue/HTML preview, AI edit activity tracking, curtain diffing, and one-click handoff back to Work.",
+    "de.cap": "Full-screen Design Studio with project canvas switcher, multi-viewport artboards & audit scores, floating compare bar, and wide context-aware composer.",
     "de.s1Title": "Project-level Design DNA & Token governance",
     "de.s1Desc": "Lock palette, typography, radii, and principles in <code>.reeve/DESIGN.md</code> and <code>design-tokens.json</code>, paired with the <code>design-tokens</code> plugin to detect drift and export CSS / Tailwind v4 / SwiftUI.",
     "de.s2Title": "Browser point-and-inspect to DOM & source hints",

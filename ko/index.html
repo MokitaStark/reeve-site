@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark" data-locale="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reeve — 네이티브 멀티 에이전트 워크벤치 &amp; Agent Harness</title>
+  <meta name="description" content="Reeve는 네이티브 Go 데스크톱 워크벤치에 내장된 프로덕션급 Multi-Agent Harness입니다. 격리된 Git Worktree와 OS 레벨 샌드박스에서 클라우드 모델과 로컬 Agent CLI를 오케스트레이션하고, 공유 블랙보드, Design Board 및 85개의 공식 네이티브 플러그인을 제공합니다." />
+  <link rel="canonical" href="https://usereeve.si/ko/" />
+  <link rel="alternate" hreflang="en" href="https://usereeve.si/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://usereeve.si/zh/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://usereeve.si/zh-tw/" />
+  <link rel="alternate" hreflang="ja" href="https://usereeve.si/ja/" />
+  <link rel="alternate" hreflang="ko" href="https://usereeve.si/ko/" />
+  <link rel="alternate" hreflang="de" href="https://usereeve.si/de/" />
+  <link rel="alternate" hreflang="fr" href="https://usereeve.si/fr/" />
+  <link rel="alternate" hreflang="es" href="https://usereeve.si/es/" />
+  <link rel="alternate" hreflang="pt" href="https://usereeve.si/pt/" />
+  <link rel="alternate" hreflang="it" href="https://usereeve.si/it/" />
+  <link rel="alternate" hreflang="ru" href="https://usereeve.si/ru/" />
+  <link rel="alternate" hreflang="x-default" href="https://usereeve.si/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Reeve" />
+  <meta property="og:url" content="https://usereeve.si/ko/" />
+  <meta property="og:title" content="Reeve — 네이티브 멀티 에이전트 워크벤치 &amp; Agent Harness" />
+  <meta property="og:description" content="Reeve는 네이티브 Go 데스크톱 워크벤치에 내장된 프로덕션급 Multi-Agent Harness입니다. 격리된 Git Worktree와 OS 레벨 샌드박스에서 클라우드 모델과 로컬 Agent CLI를 오케스트레이션하고, 공유 블랙보드, Design Board 및 85개의 공식 네이티브 플러그인을 제공합니다." />
+  <meta property="og:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Reeve — 네이티브 멀티 에이전트 워크벤치 &amp; Agent Harness" />
+  <meta name="twitter:description" content="Reeve는 네이티브 Go 데스크톱 워크벤치에 내장된 프로덕션급 Multi-Agent Harness입니다. 격리된 Git Worktree와 OS 레벨 샌드박스에서 클라우드 모델과 로컬 Agent CLI를 오케스트레이션하고, 공유 블랙보드, Design Board 및 85개의 공식 네이티브 플러그인을 제공합니다." />
+  <meta name="twitter:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-3" />
+</head>
+<body data-page="home">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="page-grid-bg" aria-hidden="true"></div>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <!-- Floating Island Navigation -->
+  <div class="navbar-wrap">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="/ko/" class="brand" aria-label="Reeve Home">
+          <img class="brand-icon brand-mark-dark" src="/assets/reeve-mark-dark.png" alt="Reeve" width="24" height="24" />
+          <img class="brand-icon brand-mark-light" src="/assets/reeve-mark-light.png" alt="Reeve" width="24" height="24" />
+          <span>Reeve</span>
+          <span class="version-chip">v0.1.030</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+          <a href="/ko/" class="active" data-i18n="nav.home">홈</a>
+          <a href="/ko/harness" data-i18n="nav.harness">Harness</a>
+          <a href="/ko/plugins" data-i18n="nav.plugins">플러그인</a>
+          <a href="/ko/docs" data-i18n="nav.docs">문서</a>
+          <a href="/ko/download" data-i18n="nav.download">다운로드</a>
+          <a href="https://github.com/MokitaStark/reeve-releases/issues" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.feedback">피드백</span><span class="nav-ext-arrow" aria-hidden="true">↗</span></a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="icon-btn" href="https://github.com/MokitaStark/reeve-releases" target="_blank" rel="noopener noreferrer" aria-label="GitHub Releases" title="GitHub Releases">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+          </a>
+          <div class="lang-menu-wrap" id="langMenuWrap">
+            <button class="icon-btn lang-trigger-btn" id="langToggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Language: 한국어" title="한국어">
+              <span>한국어</span>
+              <svg class="lang-trigger-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+            </button>
+            <div class="lang-popover" id="langPopover" role="menu" hidden>
+              <a href="/" class="lang-option" data-switch-locale="en" hreflang="en" lang="en" role="menuitem"><span>English</span><span class="lang-option-code">EN</span></a>
+              <a href="/zh/" class="lang-option" data-switch-locale="zh" hreflang="zh-Hans" lang="zh-Hans" role="menuitem"><span>简体中文</span><span class="lang-option-code">简体</span></a>
+              <a href="/zh-tw/" class="lang-option" data-switch-locale="zh-tw" hreflang="zh-Hant" lang="zh-Hant" role="menuitem"><span>繁體中文</span><span class="lang-option-code">繁體</span></a>
+              <a href="/ja/" class="lang-option" data-switch-locale="ja" hreflang="ja" lang="ja" role="menuitem"><span>日本語</span><span class="lang-option-code">日本語</span></a>
+              <a href="/ko/" class="lang-option is-active" data-switch-locale="ko" hreflang="ko" lang="ko" role="menuitem"><span>한국어</span><span class="lang-option-code">한국어<span>✓</span></span></a>
+              <a href="/de/" class="lang-option" data-switch-locale="de" hreflang="de" lang="de" role="menuitem"><span>Deutsch</span><span class="lang-option-code">DE</span></a>
+              <a href="/fr/" class="lang-option" data-switch-locale="fr" hreflang="fr" lang="fr" role="menuitem"><span>Français</span><span class="lang-option-code">FR</span></a>
+              <a href="/es/" class="lang-option" data-switch-locale="es" hreflang="es" lang="es" role="menuitem"><span>Español</span><span class="lang-option-code">ES</span></a>
+              <a href="/pt/" class="lang-option" data-switch-locale="pt" hreflang="pt" lang="pt" role="menuitem"><span>Português</span><span class="lang-option-code">PT</span></a>
+              <a href="/it/" class="lang-option" data-switch-locale="it" hreflang="it" lang="it" role="menuitem"><span>Italiano</span><span class="lang-option-code">IT</span></a>
+              <a href="/ru/" class="lang-option" data-switch-locale="ru" hreflang="ru" lang="ru" role="menuitem"><span>Русский</span><span class="lang-option-code">RU</span></a>
+            </div>
+          </div>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <a class="btn btn-primary btn-sm" href="/ko/download" data-i18n="nav.cta">v0.1.031 다운로드</a>
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-header">
+          <a href="/ko/download" class="release-pill">
+            <span class="release-pill-tag">NEW</span>
+            <span data-i18n="hero.badge">v0.1.031 · 풀스크린 Design Studio · 공식 확장 85종 · Production Agent Harness</span>
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <h1 class="hero-title">
+            <span class="hero-title-main" data-i18n="hero.title1">네이티브 멀티 에이전트</span><br />
+            <span class="hero-title-muted" data-i18n="hero.title2">엔지니어링 하네스.</span>
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero.subtitle">단순한 멀티 모델 채팅 래퍼가 아닙니다. 네이티브 Go 데스크톱 워크벤치에 내장된 프로덕션급 Agent Harness입니다. 격리된 Git Worktree와 OS 레벨 샌드박스에서 클라우드 모델과 로컬 Agent CLI를 오케스트레이션하고, 공유 블랙보드와 검증 가능한 배포 파이프라인을 제공합니다.</p>
+
+          <div class="hero-cta-row">
+            <a id="heroPrimaryDownload" href="https://github.com/MokitaStark/reeve-releases/releases/download/desktop-v0.1.030/reeve-0.1.030-arm64.dmg" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span id="heroDownloadLabel" data-i18n="hero.downloadMac">macOS용 다운로드 (Apple Silicon)</span>
+            </a>
+            <a href="/ko/harness" class="btn btn-secondary" data-i18n="hero.exploreHarness">Agent Harness 살펴보기</a>
+            <a href="/ko/docs" class="btn btn-secondary" data-i18n="hero.readDocs">문서 읽기</a>
+          </div>
+
+          <div class="hero-quick-install">
+            <span class="prompt-sign">$</span>
+            <code id="heroInstallCmd">curl -fsSL https://github.com/MokitaStark/reeve-releases/releases/latest/download/install.sh | sh</code>
+            <button class="copy-mini-btn" type="button" data-copy-target="heroInstallCmd" data-i18n="common.copy">복사</button>
+          </div>
+
+          <div class="hero-metrics">
+            <span><span class="dot"></span><span data-i18n="hero.m1">Go / MyGo 네이티브 UI (Electron 없음)</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m2">프레임 빌드 &lt; 1ms · 네이티브 반응성</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m3">OS 샌드박스 + 턴별 자동 체크포인트</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m4">내장 SQLite · 외부 의존성 제로</span></span>
+          </div>
+        </div>
+
+        <!-- Real 2x Retina Desktop App Showcase (Orca 6-Tab Switcher × Alma Crosshair Frame) -->
+        <div class="workbench-stage">
+          <div class="wb-mode-bar" role="tablist" aria-label="Reeve Real Desktop Views">
+            <button class="wb-mode-btn active" role="tab" aria-selected="true" data-shot-tab="swarm">
+              <span class="cmd">/swarm</span>
+              <span data-i18n="htab.swarm">Swarm &amp; Worktree</span>
+            </button>
+            <button class="wb-mode-btn" role="tab" aria-selected="false" data-shot-tab="design">
+              <span class="cmd">/design</span>
+              <span data-i18n="htab.design">Design Studio</span>
+            </button>
+            <button class="wb-mode-btn" role="tab" aria-selected="false" data-shot-tab="board">
+              <span class="cmd">/board</span>
+              <span data-i18n="htab.board">공유 블랙보드</span>
+            </button>
+            <button class="wb-mode-btn" role="tab" aria-selected="false" data-shot-tab="loopforge">
+              <span class="cmd">LoopForge</span>
+              <span data-i18n="htab.loop">LoopForge 2D</span>
+            </button>
+            <button class="wb-mode-btn" role="tab" aria-selected="false" data-shot-tab="sandbox">
+              <span class="cmd">Sandbox</span>
+              <span data-i18n="htab.sandbox">OS 샌드박스 &amp; 게이트</span>
+            </button>
+            <button class="wb-mode-btn" role="tab" aria-selected="false" data-shot-tab="genui">
+              <span class="cmd">render_ui</span>
+              <span data-i18n="htab.genui">네이티브 GenUI</span>
+            </button>
+          </div>
+
+          <div class="shot-frame">
+            <span class="corner-tick tick-tl" aria-hidden="true">+</span>
+            <span class="corner-tick tick-tr" aria-hidden="true">+</span>
+            <span class="corner-tick tick-bl" aria-hidden="true">+</span>
+            <span class="corner-tick tick-br" aria-hidden="true">+</span>
+
+            <div class="shot-frame-bar">
+              <div class="shot-fig-label">
+                <span class="shot-fig-code" id="heroFigCode">[ fig.01 · /swarm &amp; git-worktree ]</span>
+                <span data-i18n="hero.figMeta">Reeve Desktop v0.1.031 · Go/MyGo 네이티브 2x Retina (테마에 따라 다크/라이트 스킨 자동 전환)</span>
+              </div>
+              <button type="button" id="heroShotZoom" class="shot-zoom-btn" data-i18n="common.zoom">확대 ↗</button>
+            </div>
+
+            <div class="shot-stage" data-lightbox-group>
+              <!-- Slide 1: Swarm Panel -->
+              <div class="shot-slide active" data-shot-slide="swarm" data-lightbox-caption="[ fig.01 ] /swarm Parallel Roster & Git Worktree Sandbox Panel" data-lightbox-caption-en="[ fig.01 ] /swarm Parallel Roster & Git Worktree Sandbox Panel">
+                <img class="shot-dark" src="/assets/shots/ko/swarm-panel-dark.webp?v=20261202-3" alt="Reeve Swarm concurrent Git Worktree sandbox screenshot (Dark)" loading="eager" />
+                <img class="shot-light" src="/assets/shots/ko/swarm-panel-light.webp?v=20261202-3" alt="Reeve Swarm concurrent Git Worktree sandbox screenshot (Light)" loading="eager" />
+              </div>
+
+              <!-- Slide 2: AI Design Board -->
+              <div class="shot-slide" data-shot-slide="design" data-lightbox-caption="[ fig.02 ] /design AI Design Engineer Multi-Variant Sandbox Board" data-lightbox-caption-en="[ fig.02 ] /design AI Design Engineer Multi-Variant Sandbox Board">
+                <img class="shot-dark" src="/assets/shots/ko/design-board-dark.webp?v=20261202-3" alt="Reeve Design Studio multi-variant canvas screenshot (Dark)" loading="lazy" />
+                <img class="shot-light" src="/assets/shots/ko/design-board-light.webp?v=20261202-3" alt="Reeve Design Studio multi-variant canvas screenshot (Light)" loading="lazy" />
+              </div>
+
+              <!-- Slide 3: Shared Blackboard -->
+              <div class="shot-slide" data-shot-slide="board" data-lightbox-caption="[ fig.03 ] /board Cross-Agent Live Shared Blackboard" data-lightbox-caption-en="[ fig.03 ] /board Cross-Agent Live Shared Blackboard">
+                <img class="shot-dark" src="/assets/shots/ko/swarm-board-dark.webp?v=20261202-3" alt="Reeve live cross-agent shared blackboard screenshot (Dark)" loading="lazy" />
+                <img class="shot-light" src="/assets/shots/ko/swarm-board-light.webp?v=20261202-3" alt="Reeve live cross-agent shared blackboard screenshot (Light)" loading="lazy" />
+              </div>
+
+              <!-- Slide 4: LoopForge 2D Canvas -->
+              <div class="shot-slide" data-shot-slide="loopforge" data-lightbox-caption="[ fig.04 ] LoopForge 2D Automation Canvas & Auto-Rework Loops" data-lightbox-caption-en="[ fig.04 ] LoopForge 2D Automation Canvas & Auto-Rework Loops">
+                <img class="shot-dark" src="/assets/shots/ko/loopforge-dark.webp?v=20261202-3" alt="Reeve LoopForge 2D visual automation canvas screenshot (Dark)" loading="lazy" />
+                <img class="shot-light" src="/assets/shots/ko/loopforge-light.webp?v=20261202-3" alt="Reeve LoopForge 2D visual automation canvas screenshot (Light)" loading="lazy" />
+              </div>
+
+              <!-- Slide 5: OS Sandbox & Approvals Settings -->
+              <div class="shot-slide" data-shot-slide="sandbox" data-lightbox-caption="[ fig.05 ] OS Execution Sandbox, Two-Tier Approvals & Companion Settings" data-lightbox-caption-en="[ fig.05 ] OS Execution Sandbox, Two-Tier Approvals & Companion Settings">
+                <img class="shot-dark" src="/assets/shots/ko/sandbox-settings-dark.webp?v=20261202-3" alt="Reeve OS execution sandbox and approval settings screenshot (Dark)" loading="lazy" />
+                <img class="shot-light" src="/assets/shots/ko/sandbox-settings-light.webp?v=20261202-3" alt="Reeve OS execution sandbox and approval settings screenshot (Light)" loading="lazy" />
+              </div>
+
+              <!-- Slide 6: Native GenUI -->
+              <div class="shot-slide" data-shot-slide="genui" data-lightbox-caption="[ fig.06 ] render_ui Zero-WebView Native Generative UI" data-lightbox-caption-en="[ fig.06 ] render_ui Zero-WebView Native Generative UI">
+                <img class="shot-dark" src="/assets/shots/ko/genui-dark.webp?v=20261202-3" alt="Reeve native in-chat Generative UI charts screenshot (Dark)" loading="lazy" />
+                <img class="shot-light" src="/assets/shots/ko/genui-light.webp?v=20261202-3" alt="Reeve native in-chat Generative UI dashboard screenshot (Light)" loading="lazy" />
+              </div>
+            </div>
+
+            <div class="shot-caption-row">
+              <span id="heroFigDesc">코디네이터 채팅과 실시간 Swarm 로스터(@coordinator, @verifier, @worker-1..3)가 한 화면에 연동되며, 하단 배너에 검토 대기 중인 2개의 worktree가 즉시 표시됩니다.</span>
+              <span class="mono" style="font-size:11.5px; color:var(--text-muted);" data-i18n="hero.lightboxHint">실제 화면 캡처를 클릭하면 전체 해상도로 확인할 수 있습니다</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Measured Engineering Specs Strip -->
+    <section class="specs-strip" aria-label="Measured Engineering Specifications">
+      <div class="container">
+        <div class="specs-grid tabular">
+          <div class="spec-stat">
+            <div class="spec-stat-val">&lt; 1ms</div>
+            <div class="spec-stat-label" data-i18n="stat.s1Label">정상 상태 프레임 빌드</div>
+            <div class="spec-stat-sub" data-i18n="stat.s1Sub">Go/MyGo 네이티브 UI · 이중 계층 스트림 캐시</div>
+          </div>
+          <div class="spec-stat">
+            <div class="spec-stat-val">3 Tiers</div>
+            <div class="spec-stat-label" data-i18n="stat.s2Label">OS 샌드박스 정책</div>
+            <div class="spec-stat-sub" data-i18n="stat.s2Sub">macOS Seatbelt · Linux bwrap + Landlock</div>
+          </div>
+          <div class="spec-stat">
+            <div class="spec-stat-val">18 Tools</div>
+            <div class="spec-stat-label" data-i18n="stat.s3Label">외부 노출 MCP 도구</div>
+            <div class="spec-stat-sub" data-i18n="stat.s3Sub">양방향 MCP · 워크스페이스 패치 &amp; 네이티브 LSP</div>
+          </div>
+          <div class="spec-stat">
+            <div class="spec-stat-val" data-i18n="stat.s4Val">85 Built-in</div>
+            <div class="spec-stat-label" data-i18n="stat.s4Label">공식 플러그인 &amp; 테마</div>
+            <div class="spec-stat-sub" data-i18n="stat.s4Sub">공식 도구 및 키트 79종 + 테마 6종</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bring Your Own Agent / Model Strip (usemagpie.ai-inspired icon wall) -->
+    <section class="compat-strip" aria-label="Supported Models and Agent CLIs">
+      <div class="container">
+        <p class="compat-heading" data-i18n="compat.heading">보유 중인 API 키와 CLI 구독을 그대로 연결 — 클라우드 API와 로컬 ACP 에이전트 간 벤더 종속 제로</p>
+
+        <div class="compat-group-block">
+          <p class="compat-eyebrow" data-i18n="compat.modelsLabel">지원 모델 프로바이더</p>
+          <ul class="compat-icon-list">
+            <li class="compat-brand"><img class="compat-icon" src="/assets/models/anthropic.svg?v=20261202-3" alt="Claude" width="22" height="22" loading="lazy" /><span>Claude</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/openai.svg?v=20261202-3" alt="OpenAI" width="22" height="22" loading="lazy" /><span>OpenAI</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/models/gemini.svg?v=20261202-3" alt="Gemini" width="22" height="22" loading="lazy" /><span>Gemini</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/models/deepseek.svg?v=20261202-3" alt="DeepSeek" width="22" height="22" loading="lazy" /><span>DeepSeek</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/models/qwen.svg?v=20261202-3" alt="Qwen" width="22" height="22" loading="lazy" /><span>Qwen</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/kimi.svg?v=20261202-3" alt="Kimi" width="22" height="22" loading="lazy" /><span>Kimi</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/models/zhipu.svg?v=20261202-3" alt="GLM / Z.AI" width="22" height="22" loading="lazy" /><span>GLM / Z.AI</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/models/minimax.svg?v=20261202-3" alt="MiniMax" width="22" height="22" loading="lazy" /><span>MiniMax</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/models/siliconflow.svg?v=20261202-3" alt="SiliconFlow" width="22" height="22" loading="lazy" /><span>SiliconFlow</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/openrouter.svg?v=20261202-3" alt="OpenRouter" width="22" height="22" loading="lazy" /><span>OpenRouter</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/ollama.svg?v=20261202-3" alt="Ollama" width="22" height="22" loading="lazy" /><span>Ollama</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/gateway.svg?v=20261202-3" alt="OpenAI-Compatible" width="22" height="22" loading="lazy" /><span data-i18n="compat.customGateway">OpenAI 호환 게이트웨이</span></li>
+          </ul>
+        </div>
+
+        <div class="compat-group-block">
+          <p class="compat-eyebrow" data-i18n="compat.agentsLabel">지원 로컬 Agent CLI (ACP)</p>
+          <ul class="compat-icon-list">
+            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/claudecode.svg?v=20261202-3" alt="Claude Code" width="22" height="22" loading="lazy" /><span>Claude Code</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/codex.svg?v=20261202-3" alt="Codex" width="22" height="22" loading="lazy" /><span>Codex</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/geminicli.svg?v=20261202-3" alt="Gemini CLI" width="22" height="22" loading="lazy" /><span>Gemini CLI</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/antigravity.svg?v=20261202-3" alt="Antigravity" width="22" height="22" loading="lazy" /><span>Antigravity</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/agents/cursor.svg?v=20261202-3" alt="Cursor" width="22" height="22" loading="lazy" /><span>Cursor</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/agents/opencode.svg?v=20261202-3" alt="OpenCode" width="22" height="22" loading="lazy" /><span>OpenCode</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/qwen.svg?v=20261202-3" alt="Qwen Code" width="22" height="22" loading="lazy" /><span>Qwen Code</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/agents/goose.svg?v=20261202-3" alt="Goose" width="22" height="22" loading="lazy" /><span>Goose</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/aider.png?v=20261202-3" alt="Aider" width="22" height="22" loading="lazy" /><span>Aider</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/agents/copilot.svg?v=20261202-3" alt="Copilot" width="22" height="22" loading="lazy" /><span>Copilot</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/agents/cline.svg?v=20261202-3" alt="Cline" width="22" height="22" loading="lazy" /><span>Cline</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/agents/kimi.svg?v=20261202-3" alt="Kimi Code" width="22" height="22" loading="lazy" /><span>Kimi Code</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/glm.svg?v=20261202-3" alt="GLM Agent" width="22" height="22" loading="lazy" /><span>GLM Agent</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/minimax.svg?v=20261202-3" alt="MiniMax Code" width="22" height="22" loading="lazy" /><span>MiniMax Code</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/codebuddy.svg?v=20261202-3" alt="CodeBuddy" width="22" height="22" loading="lazy" /><span>CodeBuddy</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/agents/qoder.svg?v=20261202-3" alt="Qoder CLI" width="22" height="22" loading="lazy" /><span>Qoder CLI</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/iflow.png?v=20261202-3" alt="iFlow CLI" width="22" height="22" loading="lazy" /><span>iFlow CLI</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/trae.svg?v=20261202-3" alt="Trae CLI" width="22" height="22" loading="lazy" /><span>Trae CLI</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/agents/dimcode.svg?v=20261202-3" alt="DimCode" width="22" height="22" loading="lazy" /><span>DimCode</span></li>
+          </ul>
+        </div>
+
+        <div class="compat-callout-wrap">
+          <a href="/ko/docs#magpie" class="compat-callout">
+            <span class="compat-callout-tag">MAGPIE PLUGIN</span>
+            <span class="compat-callout-text" data-i18n="compat.magpieCallout">공식 플러그인 magpie-agent-reeve로 명령어 한 줄 만에 Magpie 로컬 게이트웨이에서 Reeve 모델 라우팅과 사용량을 관리하세요</span>
+            <span class="compat-callout-cta" data-i18n="compat.magpieCta">빠른 시작 가이드 →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01: Real Screenshot Bento Gallery -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker-row">
+            <span class="section-index-pill">01</span>
+            <span>AGENT CAPABILITIES · REAL NATIVE SCREENS</span>
+          </div>
+          <h2 class="section-title" data-i18n="cap.title">실제 프로덕션 배포를 위해 설계된 Agent 역량</h2>
+          <p class="section-desc" data-i18n="cap.desc">아래의 모든 화면은 네이티브 Reeve 데스크톱 앱에서 직접 캡처되었습니다. 멀티 역할 스테이지 파이프라인과 실시간 블랙보드부터 2D 자동화 캔버스, OS 샌드박스 게이트까지 바로 사용할 수 있습니다.</p>
+        </div>
+
+        <div class="shot-bento-grid reveal">
+          <!-- Wide 1 -->
+          <article class="shot-bento-card is-wide">
+            <div class="shot-thumb" data-lightbox-group data-lightbox-caption="Multi-role stage pipeline + parallel local CLI terminals" data-lightbox-caption-en="Multi-role stage pipeline + parallel local CLI terminals">
+              <span class="shot-thumb-badge">01 · WORKSPACE &amp; ACP</span>
+              <img class="shot-dark" src="/assets/shots/ko/workspace-dark.webp?v=20261202-3" alt="Reeve multi-role stage pipeline and parallel CLI screenshot (Dark)" loading="lazy" />
+              <img class="shot-light" src="/assets/shots/ko/workspace-light.webp?v=20261202-3" alt="Reeve multi-role stage pipeline and parallel CLI screenshot (Light)" loading="lazy" />
+            </div>
+            <div class="shot-card-body">
+              <h3 data-i18n="bento.c1Title">멀티 역할 스테이지 파이프라인 + 클라우드 &amp; CLI 하이브리드 오케스트레이션</h3>
+              <p data-i18n-html="bento.c1Desc">상단 바에서 <code>Spec → Plan → Build → Test → Ship</code> 흐름을 추적하며 클라우드 모델과 로컬 Codex / Claude Code / Gemini CLI가 나란히 협업합니다. 원클릭으로 실행 중인 터미널에 즉시 진입할 수 있습니다.</p>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="shot-bento-card">
+            <div class="shot-thumb" data-lightbox-group data-lightbox-caption="OS execution sandbox, two-tier approvals & Dynamic Island / Pet Orb" data-lightbox-caption-en="OS execution sandbox, two-tier approvals & Dynamic Island / Pet Orb">
+              <span class="shot-thumb-badge">02 · OS SANDBOX</span>
+              <img class="shot-dark" src="/assets/shots/ko/sandbox-settings-dark.webp?v=20261202-3" alt="Reeve OS sandbox and tool permissions settings screenshot (Dark)" loading="lazy" />
+              <img class="shot-light" src="/assets/shots/ko/sandbox-settings-light.webp?v=20261202-3" alt="Reeve OS sandbox and tool permissions settings screenshot (Light)" loading="lazy" />
+            </div>
+            <div class="shot-card-body">
+              <h3 data-i18n="bento.c2Title">OS 레벨 실행 샌드박스 &amp; 데스크톱 컴패니언 모드</h3>
+              <p data-i18n-html="bento.c2Desc">macOS 스타일의 반투명 설정 모달에서 <code>Off / Workspace Write / Read-Only</code> OS 샌드박스, 2단계 도구 승인, 메뉴 바 / Dynamic Island / Pet Orb를 손쉽게 구성합니다.</p>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="shot-bento-card">
+            <div class="shot-thumb" data-lightbox-group data-lightbox-caption="Four-column task DAG Kanban board with live agent states" data-lightbox-caption-en="Four-column task DAG Kanban board with live agent states">
+              <span class="shot-thumb-badge">03 · KANBAN DAG</span>
+              <img class="shot-dark" src="/assets/shots/ko/kanban-dark.webp?v=20261202-3" alt="Reeve four-column task DAG Kanban board screenshot (Dark)" loading="lazy" />
+              <img class="shot-light" src="/assets/shots/ko/kanban-light.webp?v=20261202-3" alt="Reeve four-column task DAG Kanban board screenshot (Light)" loading="lazy" />
+            </div>
+            <div class="shot-card-body">
+              <h3 data-i18n="bento.c3Title">객관적 검증을 갖춘 4컬럼 태스크 DAG 칸반</h3>
+              <p data-i18n-html="bento.c3Desc">활성 에이전트 세션, 하위 작업 의존성, 실제 테스트 검증 실행과 직접 연동되는 시각적 <code>Todo / Doing / Review / Done</code> 보드입니다.</p>
+            </div>
+          </article>
+
+          <!-- Wide 4 -->
+          <article class="shot-bento-card is-wide">
+            <div class="shot-thumb" data-lightbox-group data-lightbox-caption="LoopForge 2D automation canvas with auto-rework return loops" data-lightbox-caption-en="LoopForge 2D automation canvas with auto-rework return loops">
+              <span class="shot-thumb-badge">04 · LOOPFORGE 2D</span>
+              <img class="shot-dark" src="/assets/shots/ko/loopforge-dark.webp?v=20261202-3" alt="Reeve LoopForge 2D automation canvas screenshot (Dark)" loading="lazy" />
+              <img class="shot-light" src="/assets/shots/ko/loopforge-light.webp?v=20261202-3" alt="Reeve LoopForge 2D automation canvas screenshot (Light)" loading="lazy" />
+            </div>
+            <div class="shot-card-body">
+              <h3 data-i18n="bento.c4Title">자동 재작업 루프를 갖춘 LoopForge 2D 자동화 캔버스</h3>
+              <p data-i18n="bento.c4Desc">자연어로 플로우를 생성하고 단일 노드를 드라이런하며, 실패한 테스트를 점선 재작업 엣지로 자동 회송하고 사람 승인 게이트나 5필드 Cron 스케줄을 트리거합니다.</p>
+            </div>
+          </article>
+
+          <!-- Wide 5 -->
+          <article class="shot-bento-card is-wide">
+            <div class="shot-thumb" data-lightbox-group data-lightbox-caption="Live shared blackboard: contracts, handoffs, findings & risks" data-lightbox-caption-en="Live shared blackboard: contracts, handoffs, findings & risks">
+              <span class="shot-thumb-badge">05 · SHARED BLACKBOARD</span>
+              <img class="shot-dark" src="/assets/shots/ko/swarm-board-dark.webp?v=20261202-3" alt="Reeve live cross-agent shared blackboard screenshot (Dark)" loading="lazy" />
+              <img class="shot-light" src="/assets/shots/ko/swarm-board-light.webp?v=20261202-3" alt="Reeve live cross-agent shared blackboard screenshot (Light)" loading="lazy" />
+            </div>
+            <div class="shot-card-body">
+              <h3 data-i18n-html="bento.c5Title">실시간 공유 블랙보드(<code>/board</code>) & 경쟁 상태 핸드오프</h3>
+              <p data-i18n-html="bento.c5Desc">병렬 워커가 격리된 Git Worktree 간에 <code>contracts</code>, <code>handoffs</code>, <code>findings</code>, <code>risks</code>를 실시간 브로드캐스트합니다. <code>@verifier</code>가 경쟁 상태를 포착하면 <code>@worker-1</code>이 즉시 수정합니다.</p>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="shot-bento-card">
+            <div class="shot-thumb" data-lightbox-group data-lightbox-caption="Aide knowledge base, deliverables & pinned lessons learned" data-lightbox-caption-en="Aide knowledge base, deliverables & pinned lessons learned">
+              <span class="shot-thumb-badge">06 · AIDE KNOWLEDGE</span>
+              <img class="shot-dark" src="/assets/shots/ko/knowledge-dark.webp?v=20261202-3" alt="Reeve Aide knowledge base and long-term memory screenshot (Dark)" loading="lazy" />
+              <img class="shot-light" src="/assets/shots/ko/knowledge-light.webp?v=20261202-3" alt="Reeve Aide knowledge base and long-term memory screenshot (Light)" loading="lazy" />
+            </div>
+            <div class="shot-card-body">
+              <h3 data-i18n="bento.c6Title">Aide 지식 베이스, 그래프 &amp; 복리 메모리</h3>
+              <p data-i18n="bento.c6Desc">아키텍처 스펙, 산출물, 고정된 교훈을 축적하고, 원하는 노드를 원클릭으로 활성 세션에 참조해 컨텍스트가 시간이 지날수록 복리로 쌓이게 합니다.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: AI Design Engineer Closed-Loop Showcase -->
+    <section class="section section-bordered" id="design-engineer">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker-row">
+            <span class="section-index-pill">02</span>
+            <span>NEW · AI DESIGN ENGINEER WORKFLOW</span>
+          </div>
+          <h2 class="section-title" data-i18n="de.title">풀스크린 Design Studio: 무한 캔버스 &amp; 실시간 UI 엔지니어링</h2>
+          <p class="section-desc" data-i18n="de.desc">Work / Aide / Design 전용 최상위 공간을 전환하세요. 100% 무한 도트 그리드 캔버스에서 데스크톱 및 모바일 시안을 탐색하고, React/Vue/HTML 실시간 프리뷰, AI 편집 활동 추적, 커튼 비교 및 Work로의 원클릭 핸드오프를 수행할 수 있습니다.</p>
+        </div>
+
+        <div class="design-eng-grid reveal">
+          <div class="shot-frame" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <span class="corner-tick tick-tl" aria-hidden="true">+</span>
+            <span class="corner-tick tick-tr" aria-hidden="true">+</span>
+            <span class="corner-tick tick-bl" aria-hidden="true">+</span>
+            <span class="corner-tick tick-br" aria-hidden="true">+</span>
+            <div class="shot-frame-bar">
+              <span class="shot-fig-code">[ fig.07 · .reeve/design-board &amp; audit-score ]</span>
+              <span data-i18n="common.clickZoom">크게 보기 ↗</span>
+            </div>
+            <div class="shot-stage" data-lightbox-group data-lightbox-caption="[ fig.07 ] Design Board Parallel Sandbox Variants & Automated UI Audit Scores" data-lightbox-caption-en="[ fig.07 ] Design Board Parallel Sandbox Variants & Automated UI Audit Scores">
+              <img class="shot-dark" src="/assets/shots/ko/design-board-dark.webp?v=20261202-3" alt="Reeve Design Studio multi-variant workspace screenshot (Dark)" loading="lazy" />
+              <img class="shot-light" src="/assets/shots/ko/design-board-light.webp?v=20261202-3" alt="Reeve Design Studio multi-variant workspace screenshot (Light)" loading="lazy" />
+            </div>
+            <div class="shot-caption-row" style="margin-top:10px; font-size:12.5px;">
+              <span data-i18n-html="de.cap">프로젝트 캔버스 스위처, 멀티 뷰포트 아트보드 및 감사 점수, 플로팅 비교 바, 컨텍스트 인식 와이드 컴포저를 갖춘 풀스크린 Design Studio.</span>
+            </div>
+          </div>
+
+          <div class="design-eng-specs">
+            <div class="design-spec-card">
+              <div class="design-spec-card-head">
+                <span data-i18n="de.s1Title">프로젝트 레벨 Design DNA &amp; Token 거버넌스</span>
+                <span class="tag tag-blue">.reeve/DESIGN.md</span>
+              </div>
+              <p data-i18n-html="de.s1Desc">컬러 팔레트, 타이포그래피, 라운딩, 디자인 원칙을 <code>.reeve/DESIGN.md</code>와 <code>design-tokens.json</code>에 고정하고, <code>design-tokens</code> 플러그인과 연동해 드리프트를 감지하고 CSS / Tailwind v4 / SwiftUI로 내보냅니다.</p>
+            </div>
+
+            <div class="design-spec-card">
+              <div class="design-spec-card-head">
+                <span data-i18n="de.s2Title">브라우저 포인트 앤 인스펙트로 DOM &amp; 소스 힌트 역추적</span>
+                <span class="tag">BrowserInspect</span>
+              </div>
+              <p data-i18n="de.s2Desc">내장 브라우저에서 원하는 영역을 클릭하거나 드래그 선택하여 CSS 선택자, Computed Styles, 컴포넌트 소스 위치 힌트, 크롭 이미지를 즉시 캡처해 정밀 수정을 지시합니다.</p>
+            </div>
+
+            <div class="design-spec-card">
+              <div class="design-spec-card-head">
+                <span data-i18n="de.s3Title">멀티 뷰포트 듀얼 테마 일괄 캡처 &amp; 4모드 Design Diff</span>
+                <span class="tag tag-green">Pixel Diff</span>
+              </div>
+              <p data-i18n="de.s3Desc">라이트/다크 모드 전반의 브레이크포인트를 일괄 캡처하고, 나란히 보기 / 커튼 / 오버레이 / 픽셀 차이의 4가지 모드로 모든 픽셀 변화를 누락 없이 검증합니다.</p>
+            </div>
+
+            <div class="design-spec-card">
+              <div class="design-spec-card-head">
+                <span data-i18n="de.s4Title">자동 UI/UX 감사, 스타일 엔트로피 분석 &amp; 코드-투-이미지 렌더링</span>
+                <span class="tag tag-amber">render_code_image</span>
+              </div>
+              <p data-i18n-html="de.s4Desc">WCAG 명도 대비, 오버플로우, 터치 타겟 이슈, 스타일 엔트로피를 자동 탐지하며, 헤드리스 <code>render_code_image</code>로 HTML/SVG/CSS에서 선명한 PNG 산출물을 생성합니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: Reeve Mobile Coming Soon (Restrained Teaser Banner) -->
+    <section class="section section-bordered" id="mobile-companion">
+      <div class="container">
+        <div class="bezel-shell reveal">
+          <div style="padding:36px 34px; border-radius:calc(var(--r-xl) - 7px); background:var(--bg-surface); border:1px solid var(--hairline); display:flex; align-items:center; justify-content:space-between; gap:28px; flex-wrap:wrap;">
+            <div style="max-width:640px;">
+              <div class="section-kicker-row" style="margin-bottom:10px;">
+                <span class="section-index-pill">03</span>
+                <span>REEVE MOBILE · iOS &amp; ANDROID</span>
+                <span class="tag tag-amber" data-i18n="mob.badge">COMING SOON</span>
+              </div>
+              <h2 class="section-title" style="font-size:clamp(1.45rem, 2.5vw, 1.95rem); margin-bottom:10px;" data-i18n="mob.title">네이티브 모바일 컴패니언이 곧 출시됩니다</h2>
+              <p class="section-desc" style="font-size:14.5px;" data-i18n-html="mob.desc">데스크톱의 Liquid Glass 완성도에 걸맞은 네이티브 iOS 및 Android 컴패니언 앱(mDNS LAN 자동 검색, 원격 승인 및 비상 정지, 데스크톱 포커스 동기화, 생체 인증 잠금)을 정교하게 다듬고 있습니다. 그전까지는 내장된 <code>/mobile</code> 웹 콘솔을 LAN 및 Tailscale에서 바로 사용하실 수 있습니다.</p>
+            </div>
+
+            <div style="display:flex; flex-direction:column; align-items:flex-start; gap:10px; min-width:220px;">
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <span class="tag">iOS / Android Native</span>
+                <span class="tag">LAN Auto-Discovery</span>
+                <span class="tag">Remote Approval</span>
+              </div>
+              <a href="/ko/docs#aide-mobile" class="btn btn-secondary btn-sm" data-i18n="mob.cta">기존 /mobile 원격 가이드 보기 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: Flagship Spotlight: Production Agent Harness + Comparison Table -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal" style="display:flex; align-items:flex-end; justify-content:space-between; max-width:none; gap:24px; flex-wrap:wrap;">
+          <div style="max-width:720px;">
+            <div class="section-kicker-row">
+              <span class="section-index-pill">04</span>
+              <span>PRODUCTION AGENT HARNESS</span>
+            </div>
+            <h2 class="section-title" data-i18n="hsec.title">프로덕션 Agent Harness: 제어 가능하고, 검증 가능하며, 되돌릴 수 있는 구조</h2>
+            <p class="section-desc" data-i18n="hsec.desc">에이전트를 프로덕션에 투입할 수 있게 만드는 것은 프롬프트 요령이 아니라 기반 Harness입니다. OS 샌드박스, 병렬 스케줄링, 컨텍스트 엔지니어링, 코드 인텔리전스, 라이프사이클 훅, 결정론적 평가가 이를 뒷받침합니다.</p>
+          </div>
+          <a href="/ko/harness" class="btn btn-primary" data-i18n="hsec.cta">Harness 아키텍처 자세히 보기 →</a>
+        </div>
+
+        <div class="harness-split reveal">
+          <div class="harness-nav" role="tablist" aria-label="Harness Pillars">
+            <button type="button" class="harness-tab active" data-harness-tab="sandbox">
+              <span class="harness-tab-idx">01 · OS SANDBOX</span>
+              <span class="harness-tab-name" data-i18n="hp.t1Name">OS 레벨 실행 샌드박스 &amp; 가드</span>
+              <span class="harness-tab-brief" data-i18n="hp.t1Brief">Seatbelt · bwrap + Landlock · Symlink &amp; SSRF 방어</span>
+            </button>
+            <button type="button" class="harness-tab" data-harness-tab="concurrency">
+              <span class="harness-tab-idx">02 · CONCURRENCY &amp; BG</span>
+              <span class="harness-tab-name" data-i18n="hp.t2Name">멀티 세션 동시성 &amp; 백그라운드 작업</span>
+              <span class="harness-tab-brief" data-i18n="hp.t2Brief">effectLock · Ctrl+B 영속화 · 서브에이전트 재개</span>
+            </button>
+            <button type="button" class="harness-tab" data-harness-tab="context">
+              <span class="harness-tab-idx">03 · CONTEXT ENGINEERING</span>
+              <span class="harness-tab-name" data-i18n="hp.t3Name">콜드 스타트 경량화, KV 캐시 &amp; 압축</span>
+              <span class="harness-tab-brief" data-i18n="hp.t3Brief">activate_toolset · ≤16KB 원문 패스 · 페이징</span>
+            </button>
+            <button type="button" class="harness-tab" data-harness-tab="codeintel">
+              <span class="harness-tab-idx">04 · CODE INTELLIGENCE</span>
+              <span class="harness-tab-name" data-i18n="hp.t4Name">프로덕션 LSP &amp; 크로스 언어 AST-Grep</span>
+              <span class="harness-tab-brief" data-i18n="hp.t4Brief">UTF-8/16 매핑 · 32문서 LRU · AST 폴백</span>
+            </button>
+            <button type="button" class="harness-tab" data-harness-tab="governance">
+              <span class="harness-tab-idx">05 · HOOKS &amp; BIDIRECTIONAL MCP</span>
+              <span class="harness-tab-name" data-i18n="hp.t5Name">11개 라이프사이클 Hooks &amp; 18도구 MCP Server</span>
+              <span class="harness-tab-brief" data-i18n="hp.t5Brief">PreToolUse 재작성 · 외부 에이전트 대등 연동</span>
+            </button>
+            <button type="button" class="harness-tab" data-harness-tab="eval">
+              <span class="harness-tab-idx">06 · TELEMETRY &amp; EVALS</span>
+              <span class="harness-tab-name" data-i18n="hp.t6Name">W3C 텔레메트리 &amp; reeve eval 벤치마크</span>
+              <span class="harness-tab-brief" data-i18n="hp.t6Brief">OTLP/HTTP Spans · 7개 결정론적 게이트</span>
+            </button>
+          </div>
+
+          <div class="bezel-shell">
+            <div class="harness-detail-box" style="height:100%;">
+              <div class="harness-pane active" data-harness-pane="sandbox">
+                <div>
+                  <span class="tag tag-green">internal/sandbox</span>
+                  <h3 class="cell-title" style="margin-top:12px;" data-i18n="hp.p1Title">커널 수준에서 강제되는 격리 경계</h3>
+                  <p class="cell-desc" style="margin-top:8px;" data-i18n-html="hp.p1Desc"><code>run_command</code>와 <code>code_exec</code>에 대해 <code>off</code> / <code>workspace_write</code> / <code>read_only</code> 정책과 독립적인 <code>allowNetwork</code> 토글을 제공합니다. macOS에서는 동적 Seatbelt 프로파일을, Linux에서는 <code>bwrap</code> + 의존성 없는 커널 <code>Landlock</code>을 사용하며 심볼릭 링크 탈출 및 SSRF 가드로 보호합니다.</p>
+                </div>
+                <pre class="harness-code-block"><span class="hl-muted"># GET /api/system/sandbox-capabilities</span>
+{
+  <span class="hl-accent">"platform"</span>: "darwin/arm64",
+  <span class="hl-accent">"driver"</span>:   <span class="hl-green">"seatbelt-dynamic"</span>,
+  <span class="hl-accent">"policies"</span>: ["off", <span class="hl-green">"workspace_write"</span>, "read_only"],
+  <span class="hl-accent">"guards"</span>:   ["symlink-boundary", "ssrf-metadata-block", "inbound-deny"]
+}</pre>
+              </div>
+
+              <div class="harness-pane" data-harness-pane="concurrency">
+                <div>
+                  <span class="tag tag-blue">workersWG · effectLock</span>
+                  <h3 class="cell-title" style="margin-top:12px;" data-i18n="hp.p2Title">스코프 읽기/쓰기 잠금, 영속 백그라운드 작업 &amp; 체크포인트</h3>
+                  <p class="cell-desc" style="margin-top:8px;" data-i18n-html="hp.p2Desc">멀티 세션 동시 실행과 읽기 전용 도구 병렬 배치를 지원하면서 쓰기 작업은 <code>effectLock</code>으로 엄격히 직렬화하고, 비정상적인 스트리밍 도구 호출에 대해 제한된 재시도를 수행합니다. <code>Ctrl+B</code>로 실행 중인 명령을 손실 없이 백그라운드로 분리하고 종료 시 Git 체크포인트를 자동 캡처하며, <code>subagent_send</code>로 서브에이전트를 비동기로 재개할 수 있습니다.</p>
+                </div>
+                <pre class="harness-code-block"><span class="hl-muted">// Background command + automatic checkpoint</span>
+<span class="hl-accent">run_command</span>("go test -race ./...") <span class="hl-amber">→ Ctrl+B → background_persist</span>
+  ├── SSE live tail stream (non-blocking)
+  ├── Interrupted state recovery across restart
+  └── On exit → <span class="hl-green">auto Git Checkpoint (/rollback ready)</span></pre>
+              </div>
+
+              <div class="harness-pane" data-harness-pane="context">
+                <div>
+                  <span class="tag tag-green">KV Cache · Tool Compression</span>
+                  <h3 class="cell-title" style="margin-top:12px;" data-i18n="hp.p3Title">슬림 콜드 스타트 도구셋, 안정적 KV 프리픽스 &amp; 스마트 압축</h3>
+                  <p class="cell-desc" style="margin-top:8px;" data-i18n-html="hp.p3Desc">높은 KV Cache 적중률을 위해 콜드 스타트 핵심 도구셋을 가볍게 유지하고, 특수 도구는 <code>activate_toolset(query)</code>로 필요 시점에 활성화합니다. 장황한 도구 출력은 유형별로 압축하되 16KB 이하의 <code>read_file</code> 결과는 원문 그대로 전달해 정확한 패치를 보장합니다.</p>
+                </div>
+                <pre class="harness-code-block"><span class="hl-muted">// On-demand toolsets + typed output compression</span>
+<span class="hl-accent">activate_toolset</span>({ query: "kubernetes pod logs" })  <span class="hl-green">// stable KV prefix</span>
+<span class="hl-accent">read_file</span>(≤16KB)     → <span class="hl-green">verbatim passthrough (exact patch match)</span>
+<span class="hl-accent">run_command</span>(verbose) → <span class="hl-amber">structured summary</span> (full raw in read_tool_result)</pre>
+              </div>
+
+              <div class="harness-pane" data-harness-pane="codeintel">
+                <div>
+                  <span class="tag tag-blue">Native LSP · AST-Grep</span>
+                  <h3 class="cell-title" style="margin-top:12px;" data-i18n="hp.p4Title">시맨틱 코드 탐색, 리팩토링 &amp; 구조적 검색</h3>
+                  <p class="cell-desc" style="margin-top:8px;" data-i18n-html="hp.p4Desc">UTF-8/UTF-16 열 오프셋 매핑, 32개 문서 LRU 캐시, <code>workspace/configuration</code> 및 다중 파일 <code>documentChanges</code>를 처리하는 내장 프로덕션 LSP 클라이언트(<code>gopls</code>, <code>tsserver</code>, <code>clangd</code> 검증 완료)와 크로스 언어 <code>ast_grep</code>을 결합했습니다.</p>
+                </div>
+                <pre class="harness-code-block"><span class="hl-muted">// Production LSP + AST-Grep tools</span>
+<span class="hl-accent">lsp_definition</span> / <span class="hl-accent">lsp_references</span> / <span class="hl-accent">lsp_diagnostics</span>
+<span class="hl-accent">lsp_rename</span>     → UTF-16 offset guard + sanitized env
+<span class="hl-accent">ast_grep</span>       → <span class="hl-green">pattern: "func $NAME($$$ARGS) error"</span> (step-budgeted)</pre>
+              </div>
+
+              <div class="harness-pane" data-harness-pane="governance">
+                <div>
+                  <span class="tag tag-amber">11 Hooks · 18-Tool MCP Server</span>
+                  <h3 class="cell-title" style="margin-top:12px;" data-i18n="hp.p5Title">프로그래밍 가능한 라이프사이클 훅 &amp; 양방향 MCP</h3>
+                  <p class="cell-desc" style="margin-top:8px;" data-i18n-html="hp.p5Desc"><code>PreToolUse</code>(<code>updatedInput</code> 딥 병합), <code>PostToolUse</code>(<code>updatedOutput</code> 정제), <code>PreCompact</code>, <code>Notification</code>을 포함한 11개 라이프사이클 Hooks를 제공합니다. 또한 워크스페이스 검색, 패치, 네이티브 LSP를 외부 에이전트에 공개하는 <strong>18개 도구 MCP Server</strong>로도 동작합니다.</p>
+                </div>
+                <pre class="harness-code-block"><span class="hl-muted">// 11 Lifecycle Hooks + Bidirectional MCP</span>
+Hooks: <span class="hl-accent">PreToolUse</span>(updatedInput) · <span class="hl-accent">PostToolUse</span>(updatedOutput)
+       <span class="hl-accent">PreCompact</span> · <span class="hl-accent">Notification</span> · SessionStart / Stop ...
+MCP Server (18 Tools): <span class="hl-green">workspace_search · apply_patch · lsp_* · tasks · board</span></pre>
+              </div>
+
+              <div class="harness-pane" data-harness-pane="eval">
+                <div>
+                  <span class="tag tag-green">W3C Tracing · reeve eval</span>
+                  <h3 class="cell-title" style="margin-top:12px;" data-i18n="hp.p6Title">엔드투엔드 W3C Span 트레이싱 &amp; 결정론적 평가</h3>
+                  <p class="cell-desc" style="margin-top:8px;" data-i18n-html="hp.p6Desc"><code>GET /api/ops/traces</code> 조회와 OTLP/HTTP 내보내기를 지원하는 오버헤드 제로 인프로세스 W3C Span 트레이서와, 7개의 결정론적 하네스 회귀 벤치마크를 제공하는 내장 <strong><code>reeve eval</code></strong> CLI를 함께 제공합니다.</p>
+                </div>
+                <pre class="harness-code-block"><span class="hl-muted">$ reeve eval --baseline ./evals/harness-baseline.json</span>
+[PASS] 01_worktree_conflict_free_merge   <span class="hl-green">142ms</span>
+[PASS] 02_seatbelt_symlink_escape_deny   <span class="hl-green"> 38ms</span>
+[PASS] 03_lsp_rename_utf16_boundary      <span class="hl-green"> 94ms</span>
+[PASS] 04_bg_command_checkpoint_rollback <span class="hl-green">211ms</span>
+<span class="hl-green">✓ 7/7 deterministic harness cases passed (0 regressions)</span></pre>
+              </div>
+
+              <div style="display:flex; align-items:center; justify-content:space-between; padding-top:14px; border-top:1px solid var(--hairline); font-size:12.5px; color:var(--text-muted); flex-wrap:wrap; gap:10px;">
+                <span data-i18n="hp.footPlanes">액세스 플레인 → 컨트롤 플레인 → 실행 플레인 → 역량 플레인</span>
+                <a href="/ko/harness" style="color:var(--accent); font-weight:550;" data-i18n="hp.footLink">전체 4계층 아키텍처 및 평가 보기 →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="compare-wrap reveal">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th data-i18n="cmp.h1">역량 항목</th>
+                <th class="col-reeve" data-i18n="cmp.h2">Reeve (Native Multi-Agent Harness)</th>
+                <th data-i18n="cmp.h3">채팅 래퍼 / 단일 스레드 IDE 플러그인</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="cmp.r1k">데스크톱 엔진</td>
+                <td class="col-reeve" data-i18n-html="cmp.r1v"><span class="cmp-check">✓</span>Go / MyGo 네이티브 UI, 정상 상태 프레임 빌드 &lt; 1ms</td>
+                <td class="col-other" data-i18n="cmp.r1o">Electron / WebView, 긴 스레드에서 느려지고 높은 메모리 점유</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r2k">병렬 격리</td>
+                <td class="col-reeve" data-i18n-html="cmp.r2v"><span class="cmp-check">✓</span>자동 Git Worktree + 실시간 <code>/board</code> 블랙보드 + 토폴로지 리플레이</td>
+                <td class="col-other" data-i18n="cmp.r2o">단일 워킹 트리, 파일 충돌 및 덮어쓰기 위험 높음</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r3k">OS 샌드박스</td>
+                <td class="col-reeve" data-i18n-html="cmp.r3v"><span class="cmp-check">✓</span>macOS Seatbelt / Linux bwrap + Landlock 3단계 격리</td>
+                <td class="col-other" data-i18n="cmp.r3o">프롬프트 수준 가드레일 또는 단순 차단 목록</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r4k">모델 &amp; CLI 풀</td>
+                <td class="col-reeve" data-i18n-html="cmp.r4v"><span class="cmp-check">✓</span>클라우드 API + 로컬 ACP CLI 6종 + <code>plan → execute → test</code></td>
+                <td class="col-other" data-i18n="cmp.r4o">단일 벤더 종속 또는 파편화된 터미널 환경</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r5k">안전성 &amp; 거버넌스</td>
+                <td class="col-reeve" data-i18n-html="cmp.r5v"><span class="cmp-check">✓</span>턴별 자동 체크포인트 + 11개 Hooks + <code>reeve eval</code></td>
+                <td class="col-other" data-i18n-html="cmp.r5o">수동 <code>git reset</code> 의존, 프로그래밍 가능한 훅 부재</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r6k">UI 확장성</td>
+                <td class="col-reeve" data-i18n-html="cmp.r6v"><span class="cmp-check">✓</span>7개 네이티브 UI 슬롯(WebView 없음), 공식 플러그인 85종 + <code>npm:</code> 지원 + 통합 인증 + <code>reeve plugin</code> CLI</td>
+                <td class="col-other" data-i18n="cmp.r6o">텍스트 전용 도구 또는 별도 프론트엔드 빌드 필요</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05: FAQ Accordion -->
+    <section class="section section-bordered">
+      <div class="container">
+        <div class="section-head reveal" style="margin-bottom:32px;">
+          <div class="section-kicker-row">
+            <span class="section-index-pill">05</span>
+            <span>FAQ · ANSWERED</span>
+          </div>
+          <h2 class="section-title" data-i18n="faq.title">자주 묻는 질문</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item open">
+            <button type="button" class="faq-q" aria-expanded="true">
+              <span data-i18n="faq.q1">별도 구독이 필요한가요? 기존 Claude / OpenAI / Codex 계정을 사용할 수 있나요?</span>
+              <span class="faq-marker">[-]</span>
+            </button>
+            <div class="faq-a" data-i18n="faq.a1">Reeve는 벤더 종속이 전혀 없습니다. 보유하신 API 키(Anthropic, OpenAI, Gemini, DeepSeek 또는 커스텀 게이트웨이)를 그대로 사용하고, 로컬에 로그인된 Claude Code, Codex, Gemini CLI, Aider, OpenCode, Goose 구독을 ACP를 통해 통합 관리할 수 있습니다.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="faq.q2">내 코드, 대화 내역, API 키는 어디에 저장되나요? 제3자 클라우드로 업로드되나요?</span>
+              <span class="faq-marker">[+]</span>
+            </button>
+            <div class="faq-a" data-i18n="faq.a2">Reeve는 철저한 Local-First 아키텍처를 따릅니다. 프로젝트, 대화 기록, 지식 그래프, 체크포인트 및 암호화된 자격 증명은 모두 로컬 SQLite 데이터베이스에 저장되며, 모델 호출도 사용자가 설정한 엔드포인트로만 직접 전송됩니다.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="faq.q3">병렬 에이전트가 파일을 덮어쓰거나 위험한 명령을 실행하지 못하게 어떻게 막나요?</span>
+              <span class="faq-marker">[+]</span>
+            </button>
+            <div class="faq-a" data-i18n-html="faq.a3">3중 방어 체계를 적용합니다: ① <code>/swarm</code>은 모든 코딩 워커를 각자의 Git Worktree 브랜치로 격리합니다; ② 커널이 강제하는 OS 샌드박스(Seatbelt / bwrap + Landlock)가 디스크와 네트워크 접근을 제한합니다; ③ 턴별 자동 스냅샷을 통해 충돌 인식형 <code>/rollback</code>을 지원합니다.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="faq.q4">릴리스 검증과 업데이트는 어떻게 이루어지나요?</span>
+              <span class="faq-marker">[+]</span>
+            </button>
+            <div class="faq-a" data-i18n-html="faq.a4">모든 인스톨러, 델타 패치(<code>.delta</code>), <code>SHA256SUMS</code> 파일은 <code>MokitaStark/reeve-releases/update.pub</code>에 고정된 공개키에 대응하는 오프라인 Ed25519 개인키로 서명됩니다. 앱 내 업데이트 시에는 업그레이드 전 로컬 SQLite 데이터베이스를 자동으로 백업합니다.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cross-Page Portals -->
+    <section class="section section-bordered">
+      <div class="container">
+        <div class="portal-grid reveal">
+          <a href="/ko/plugins" class="portal-card">
+            <span class="eyebrow" style="margin-bottom:4px;">PLUGINS &amp; SLOTS</span>
+            <h3 class="cell-title" data-i18n="p1.title">네이티브 플러그인 생태계 &amp; 7개 UI 슬롯</h3>
+            <p class="cell-desc" data-i18n="p1.desc">WebView 없는 격리 워커 — 의존성 제로 공식 내장 85종과 빌드 스크립트 승인을 지원하는 npm: 패키지, 통합 OAuth/CLI 인증 볼트, SHA-256 검증, 원자적 롤백, 이중 언어 프리뷰, reeve plugin CLI를 제공합니다.</p>
+            <span class="portal-link" data-i18n="p1.link">플러그인 페이지 살펴보기 →</span>
+          </a>
+
+          <a href="/ko/docs" class="portal-card">
+            <span class="eyebrow" style="margin-bottom:4px;">DOCUMENTATION &amp; INSTALL</span>
+            <h3 class="cell-title" data-i18n="p2.title">문서 &amp; 서명 검증 인스톨러</h3>
+            <p class="cell-desc" data-i18n="p2.desc">3단계 빠른 시작, 전체 슬래시 커맨드 레퍼런스, OS 샌드박스 및 Hooks 설정부터 Ed25519 서명 검증 및 서명된 설치 파일 다운로드까지 한눈에 확인하세요.</p>
+            <span class="portal-link" data-i18n="p2.link">문서 읽기 →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <a href="/ko/" class="brand">
+          <img class="brand-icon brand-mark-dark" src="/assets/reeve-mark-dark.png" alt="Reeve" width="20" height="20" />
+          <img class="brand-icon brand-mark-light" src="/assets/reeve-mark-light.png" alt="Reeve" width="20" height="20" />
+          <span>Reeve</span>
+        </a>
+        <span>·</span>
+        <a href="https://usereeve.si" class="mono">usereeve.si</a>
+        <span>·</span>
+        <span>© 2026 Reeve</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="/ko/harness" data-i18n="nav.harness">Harness</a>
+        <a href="/ko/plugins" data-i18n="nav.plugins">플러그인</a>
+        <a href="/ko/docs" data-i18n="nav.docs">문서</a>
+        <a href="/ko/download" data-i18n="nav.download">다운로드</a>
+        <a href="https://github.com/MokitaStark/reeve-releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">GitHub Releases</a>
+        <a href="https://github.com/MokitaStark/reeve-plugins" target="_blank" rel="noopener noreferrer" data-i18n="footer.pluginsRepo">공식 플러그인 저장소</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/locales/ko.js?v=20261202-3"></script>
+  <script src="/app.js?v=20261202-3"></script>
+</body>
+</html>

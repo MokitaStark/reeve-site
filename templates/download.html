@@ -163,111 +163,27 @@
       </div>
     </section>
 
-    <!-- Recent Release Milestones -->
+    <!-- Release Highlights (Live Synced from GitHub MokitaStark/reeve-releases) -->
     <section class="section section-bordered">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">RELEASE HIGHLIGHTS</span>
-          <h2 class="section-title" data-i18n="dl.relTitle">近期核心版本演进</h2>
-          <p class="section-desc" data-i18n="dl.relDesc">摘录自官方仓库真实更新记录，点击下方可查阅完整版本日志。</p>
+        <div class="release-head-row reveal">
+          <div class="section-head" style="margin-bottom:0;">
+            <span class="eyebrow">RELEASE HIGHLIGHTS · LIVE FROM GITHUB</span>
+            <h2 class="section-title" data-i18n="dl.relTitle">近期核心版本演进</h2>
+            <p class="section-desc" data-i18n="dl.relDesc">摘录自官方仓库真实更新记录，点击下方可查阅完整版本日志。</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="https://github.com/MokitaStark/reeve-releases/releases" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="footer.releases">GitHub Releases</a>
+            <a href="https://github.com/MokitaStark/reeve-releases/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="footer.changelog">完整更新日志</a>
+          </div>
         </div>
 
-        <div class="release-list reveal" data-lang-block="zh">
-          <article class="release-entry">
-            <div>
-              <div class="release-ver">v0.1.027</div>
-            </div>
-            <div>
-              <h3>独立全屏「扩展」工作区、动态画布壁纸库与双向轮次分页加固</h3>
-              <ul>
-                <li>新增独立全屏「扩展」工作区（插件 / Skills / MCP 三段式管理与双栏详情），完全解耦独立「用量统计」弹窗。</li>
-                <li>完善「动态画布」壁纸皮肤、主题切换涟漪开关与 <code>wallpaper-engine</code> v1.1.0；解耦 macOS 状态栏快捕与主窗口全局快捷键。</li>
-                <li>后端消息分页新增 <code>after / around / align=turn</code> 双向轮次对齐窗口，全面接通运行期间「排队 / 引导」后续消息策略。</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="release-entry">
-            <div><div class="release-ver">v0.1.025</div></div>
-            <div>
-              <h3>插件检查更新与就地升级、对话流双层流式缓存</h3>
-              <ul>
-                <li>插件管理新增并发「检查更新」与就地升级入口，重构详情面板按卡片分组展示工具、只读徽章、托管 MCP 与中文权限。</li>
-                <li>对话流拆分为历史稳定基础层与尾部 live 增量修补层，消除流式输出期间的历史全量重建。</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="release-entry">
-            <div><div class="release-ver">v0.1.020</div></div>
-            <div>
-              <h3>渲染性能与流畅度优化、全局自由智能体与多会话并发调度引擎</h3>
-              <ul>
-                <li>无壁纸默认态关闭离屏 Backdrop Blur、引入无锁原子主题快槽与稳态布局缓存，实测帧构建耗时 <code>&lt; 1ms</code>。</li>
-                <li>后端升级为多会话并发调度（<code>workersWG</code> + <code>effectLock</code> 读写锁 + 单轮只读并行批处理 + 畸形工具调用自动纠偏）。</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="release-entry">
-            <div><div class="release-ver">v0.1.015</div></div>
-            <div>
-              <h3>Agent Harness 生产级十项补强、模型编排器、Grill Me 与 A2UI</h3>
-              <ul>
-                <li>全栈落地 OS 级执行沙箱（macOS Seatbelt / Linux <code>bwrap</code>+Landlock）、异步后台命令持久化、冷启动工具减负与按词激活、生产级 LSP 与跨语言 AST-Grep。</li>
-                <li>新增子智能体异步续接、11 事件 Hooks、18 工具对外 MCP Server、W3C Span 追踪、<code>reeve eval</code> 基准评测、<code>plan → execute → test</code> 模型编排器与 <code>/grill-me</code>。</li>
-              </ul>
-            </div>
-          </article>
+        <div class="release-list reveal" id="liveReleaseList" aria-live="polite">
+          <div class="release-loading" data-i18n="dl.relLoading">正在从 GitHub 同步最新更新日志…</div>
         </div>
 
-        <div class="release-list reveal" data-lang-block="en" hidden>
-          <article class="release-entry">
-            <div>
-              <div class="release-ver">v0.1.027</div>
-            </div>
-            <div>
-              <h3>Full-Screen Extensions Workspace, Live Wallpaper Library &amp; Turn-Aligned Paging</h3>
-              <ul>
-                <li>Added a dedicated full-screen Extensions workspace (Plugins / Skills / MCP segmented management with split details) decoupled from the standalone Usage modal.</li>
-                <li>Enhanced live canvas wallpaper skins, theme-transition ripple toggle, and <code>wallpaper-engine</code> v1.1.0; decoupled macOS menubar quick capture from global window shortcuts.</li>
-                <li>Added <code>after / around / align=turn</code> bidirectional turn-aligned message paging and live Queue / Steer follow-up strategies during active runs.</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="release-entry">
-            <div><div class="release-ver">v0.1.025</div></div>
-            <div>
-              <h3>In-Place Plugin Upgrades &amp; Dual-Layer Streaming Chat Cache</h3>
-              <ul>
-                <li>Added concurrent Check Updates and in-place upgrade flows for plugins, plus structured detail cards for tools, read-only badges, managed MCPs, and permissions.</li>
-                <li>Split the chat timeline into a frozen history layer and a live tail-patch layer, eliminating full history rebuilds while streaming.</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="release-entry">
-            <div><div class="release-ver">v0.1.020</div></div>
-            <div>
-              <h3>Native Render Optimization, Global Custom Agents &amp; Concurrent Scheduler</h3>
-              <ul>
-                <li>Bypassed offscreen backdrop blur when no wallpaper is active and added lock-free atomic theme slots and steady layout caching for <code>&lt; 1ms</code> frame builds.</li>
-                <li>Upgraded backend runtime to multi-session concurrency (<code>workersWG</code>, <code>effectLock</code> R/W locking, parallel read-only tool batches, and malformed tool-call recovery).</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="release-entry">
-            <div><div class="release-ver">v0.1.015</div></div>
-            <div>
-              <h3>10 Production Agent Harness Upgrades, Model Orchestrator, Grill Me &amp; A2UI</h3>
-              <ul>
-                <li>Shipped full-stack OS sandboxes (macOS Seatbelt / Linux <code>bwrap</code> + Landlock), persistent background commands, on-demand toolsets, production LSP, and cross-language AST-Grep.</li>
-                <li>Added async subagent resume, 11 Lifecycle Hooks, 18-tool MCP Server, W3C Span tracing, <code>reeve eval</code> benchmarks, <code>plan → execute → test</code> orchestration, and <code>/grill-me</code>.</li>
-              </ul>
-            </div>
-          </article>
+        <div class="release-more-wrap" id="liveReleaseMoreWrap" hidden>
+          <button type="button" class="btn btn-secondary btn-sm" id="liveReleaseToggleBtn"></button>
         </div>
       </div>
     </section>

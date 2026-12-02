@@ -47,7 +47,7 @@
   const cachedRegistry = readSessionCache("reeve-live-registry-v1");
 
   const liveState = {
-    version: (cachedRelease && cachedRelease.version) || "0.1.030",
+    version: (cachedRelease && cachedRelease.version) || "0.1.031",
     pluginTotal: (cachedRegistry && cachedRegistry.total) || bundledTotal,
     pluginTools: (cachedRegistry && cachedRegistry.tools) || bundledTools,
     pluginThemes: (cachedRegistry && cachedRegistry.themes) || bundledThemes
@@ -65,12 +65,21 @@
     windows: "irm https://github.com/MokitaStark/reeve-releases/releases/latest/download/install.ps1 | iex"
   };
 
+  const LOCALE = window.REEVE_LOCALE || null;
   const I18N = window.REEVE_I18N || { zh: {}, en: {}, titles: { zh: {}, en: {} }, categoryEn: {}, slotNames: { zh: {}, en: {} }, shotMeta: { zh: {}, en: {} } };
+  const SUPPORTED_SUBPATHS = new Set(["zh", "zh-tw", "ja", "ko", "de", "fr", "es", "pt", "it", "ru"]);
+  const SUBPATH_RE = /^\/(zh-tw|zh|ja|ko|de|fr|es|pt|it|ru)(?=\/|$)/;
 
   function detectLocaleFromPage() {
+    if (LOCALE && LOCALE.code) return LOCALE.code;
     const attr = htmlEl.getAttribute("data-locale");
-    if (attr === "en" || attr === "zh") return attr;
-    return /^\/zh(\/|$)/.test(window.location.pathname) ? "zh" : "en";
+    if (attr) return attr;
+    const m = window.location.pathname.match(SUBPATH_RE);
+    return m ? m[1] : "en";
+  }
+
+  function isChineseLocale(code) {
+    return code === "zh" || code === "zh-tw";
   }
 
   function setLocaleCookie(lang) {
@@ -83,15 +92,14 @@
 
   function buildLocalizedPath(targetLang) {
     let p = window.location.pathname || "/";
-    // Normalize /zh prefix and optional .html suffix
-    p = p.replace(/^\/zh(?=\/|$)/, "") || "/";
+    p = p.replace(SUBPATH_RE, "") || "/";
     if (p === "/index.html") p = "/";
     else if (p.endsWith(".html")) p = p.slice(0, -5);
     if (!p.startsWith("/")) p = `/${p}`;
 
     const suffix = `${window.location.search || ""}${window.location.hash || ""}`;
-    if (targetLang === "zh") {
-      return p === "/" ? `/zh/${suffix}` : `/zh${p}${suffix}`;
+    if (targetLang && targetLang !== "en" && SUPPORTED_SUBPATHS.has(targetLang)) {
+      return p === "/" ? `/${targetLang}/${suffix}` : `/${targetLang}${p}${suffix}`;
     }
     return `${p}${suffix}`;
   }
@@ -109,7 +117,12 @@
   }
 
   function t(key, fallback = "") {
-    const raw = (I18N[currentLang] && I18N[currentLang][key]) || (I18N.zh && I18N.zh[key]) || fallback;
+    const raw =
+      (LOCALE && LOCALE.strings && LOCALE.strings[key]) ||
+      (I18N[currentLang] && I18N[currentLang][key]) ||
+      (I18N.en && I18N.en[key]) ||
+      (I18N.zh && I18N.zh[key]) ||
+      fallback;
     return interpolateTokens(raw);
   }
 
@@ -273,8 +286,10 @@
   const heroZoomBtn = document.getElementById("heroShotZoom");
 
   function syncShotCaption(key) {
-    const meta = (I18N.shotMeta && I18N.shotMeta[currentLang] && I18N.shotMeta[currentLang][key]) ||
-      (I18N.shotMeta && I18N.shotMeta.zh && I18N.shotMeta.zh[key]);
+    const meta =
+      (LOCALE && LOCALE.shotMeta && LOCALE.shotMeta[key]) ||
+      (I18N.shotMeta && I18N.shotMeta[currentLang] && I18N.shotMeta[currentLang][key]) ||
+      (I18N.shotMeta && I18N.shotMeta.en && I18N.shotMeta.en[key]);
     if (!meta) return;
     if (figCodeEl) figCodeEl.textContent = meta.fig;
     if (figDescEl) figDescEl.textContent = meta.desc;
@@ -336,7 +351,7 @@
     const isLight = htmlEl.getAttribute("data-theme") === "light";
     const img = container.querySelector(isLight ? "img.shot-light" : "img.shot-dark") || container.querySelector("img");
     if (!img) return;
-    const capKey = currentLang === "en" ? "data-lightbox-caption-en" : "data-lightbox-caption";
+    const capKey = isChineseLocale(currentLang) ? "data-lightbox-caption" : "data-lightbox-caption-en";
     const cap = container.getAttribute(capKey) || container.getAttribute("data-lightbox-caption") || img.alt || "Reeve Desktop";
     openLightboxImage(img.currentSrc || img.src, img.alt || "Reeve Desktop Screenshot", cap);
   }
@@ -444,20 +459,25 @@
     });
 
     function catLabel(cat) {
-      if (currentLang === "en" && I18N.categoryEn && I18N.categoryEn[cat]) return I18N.categoryEn[cat];
+      if (LOCALE && LOCALE.categoryMap && LOCALE.categoryMap[cat]) return LOCALE.categoryMap[cat];
+      if (!isChineseLocale(currentLang) && I18N.categoryEn && I18N.categoryEn[cat]) return I18N.categoryEn[cat];
       return cat;
     }
 
     function pluginName(p) {
-      return currentLang === "en" && p.nameEn ? p.nameEn : p.name;
+      return !isChineseLocale(currentLang) && p.nameEn ? p.nameEn : p.name;
     }
 
     function pluginDesc(p) {
-      return currentLang === "en" && p.descriptionEn ? p.descriptionEn : p.description;
+      return !isChineseLocale(currentLang) && p.descriptionEn ? p.descriptionEn : p.description;
     }
 
     function slotLabel(slotId) {
-      return (I18N.slotNames && I18N.slotNames[currentLang] && I18N.slotNames[currentLang][slotId]) || slotId;
+      return (
+        (LOCALE && LOCALE.slotNames && LOCALE.slotNames[slotId]) ||
+        (I18N.slotNames && I18N.slotNames[currentLang] && I18N.slotNames[currentLang][slotId]) ||
+        slotId
+      );
     }
 
     function hasCjk(str) {
@@ -468,9 +488,9 @@
       return String(id || "").replace(/[_-]+/g, " ").trim();
     }
 
-    function formatCount(n, zhUnit, enSingular, enPlural) {
+    function formatCount(n, unitKey, enSingular, enPlural) {
       if (currentLang === "en") return `${n} ${n === 1 ? enSingular : enPlural}`;
-      return `${n} ${zhUnit}`;
+      return `${n} ${t(unitKey, enPlural)}`;
     }
 
     function openPluginModal(pid, opts = {}) {
@@ -483,8 +503,15 @@
       const pName = pluginName(p);
       const pDesc = pluginDesc(p);
       const installPrompt = `${t("plg.installPromptPrefix")}${p.id}`;
-      const cliInstallCmd = `reeve plugin install ${p.id}`;
-      const registryUrl = "https://github.com/MokitaStark/reeve-plugins";
+      const cliInstallCmd = p.external && p.sourceRegistryUrl
+        ? `reeve plugin install ${p.id} --source ${p.sourceRegistryUrl}`
+        : `reeve plugin install ${p.id}`;
+      const registryUrl = p.sourceRegistryUrl || "https://github.com/MokitaStark/reeve-plugins";
+      const sourceUrl =
+        (p.sourceUrl && /^https:\/\//i.test(p.sourceUrl) ? p.sourceUrl : "") ||
+        (p.homepage && /^https:\/\//i.test(p.homepage) ? p.homepage : "") ||
+        `https://github.com/MokitaStark/reeve-plugins/tree/main/${encodeURIComponent(p.id)}`;
+      const downloadPageHref = currentLang && currentLang !== "en" && SUPPORTED_SUBPATHS.has(currentLang) ? `/${currentLang}/download` : "/download";
       const content = document.getElementById("pluginDetailContent");
       const kindTag =
         p.kind === "theme"
@@ -556,8 +583,9 @@
         return out.join("");
       }
 
-      // Bilingual Rich Detail (from locale/{zh,en}.json)
-      const rawDetail = currentLang === "en" ? (p.detailEn || "") : (p.detail || "");
+      // Bilingual Rich Detail (from locale/{zh,en}.json; non-Chinese locales use English detail)
+      const nonZh = !isChineseLocale(currentLang);
+      const rawDetail = nonZh ? (p.detailEn || "") : (p.detail || "");
       const detailHtml = rawDetail ? renderSafeDetailMd(rawDetail) : "";
       const detailSection = detailHtml
         ? `<div>
@@ -594,7 +622,7 @@
       const authSection = (p.auth && Array.isArray(p.auth.methods) && p.auth.methods.length)
         ? (() => {
             const safeDocsUrl = p.auth.docsUrl && /^https:\/\//i.test(p.auth.docsUrl) ? p.auth.docsUrl : "";
-            const authSummary = currentLang === "en" && hasCjk(p.auth.summary) ? "" : (p.auth.summary || "");
+            const authSummary = nonZh && hasCjk(p.auth.summary) ? "" : (p.auth.summary || "");
             return `<div>
               <h4 class="pm-section-title">
                 <span>${escapeHtml(t("plg.mAuth"))}</span>
@@ -610,7 +638,7 @@
                         ? t("plg.authCli")
                         : t("plg.authToken");
                   const typeClass = m.type === "oauth2" ? "tag-blue" : m.type === "cli_session" ? "tag-green" : "tag-amber";
-                  const methodTitle = currentLang === "en" && hasCjk(m.label)
+                  const methodTitle = nonZh && hasCjk(m.label)
                     ? (m.provider ? `${typeLabel} (${m.provider})` : typeLabel)
                     : (m.label || typeLabel);
                   const metaParts = [];
@@ -638,7 +666,7 @@
             <h4 class="pm-section-title"><span>${escapeHtml(t("plg.mConfig"))}</span><span>${cfgFields.length}</span></h4>
             <div class="pm-tools-list">
               ${cfgFields.map((f) => {
-                const desc = currentLang === "en" && hasCjk(f.description)
+                const desc = nonZh && hasCjk(f.description)
                   ? `${humanizeId(f.key)} (${f.type})`
                   : (f.description || "");
                 const defText = f.default !== null && f.default !== undefined ? `default: ${JSON.stringify(f.default)}` : "";
@@ -678,7 +706,7 @@
             <div class="pm-tools-list">
               ${p.slots.map((s) => {
                 const rawDesc = s.title ? `${s.title}${s.description ? ` — ${s.description}` : ""}` : (s.description || "");
-                const displayDesc = currentLang === "en" && hasCjk(rawDesc)
+                const displayDesc = nonZh && hasCjk(rawDesc)
                   ? `Native ${slotLabel(s.slot)} panel (${humanizeId(s.id || s.slot)})`
                   : rawDesc;
                 return `
@@ -699,7 +727,7 @@
             <h4 class="pm-section-title"><span>${escapeHtml(t("plg.mTools"))}</span><span>${p.tools.length}</span></h4>
             <div class="pm-tools-list">
               ${p.tools.map((tl) => {
-                const displayDesc = currentLang === "en" && hasCjk(tl.description)
+                const displayDesc = nonZh && hasCjk(tl.description)
                   ? `${tl.readOnly ? "Read-only" : "Controlled write"} tool · ${humanizeId(tl.name)}`
                   : (tl.description || "");
                 return `
@@ -722,7 +750,7 @@
             <h4 class="pm-section-title"><span>${escapeHtml(t("plg.mSkills"))}</span><span>${p.skills.length}</span></h4>
             <div class="pm-tools-list">
               ${p.skills.map((sk) => {
-                const displayDesc = currentLang === "en" && hasCjk(sk.description)
+                const displayDesc = nonZh && hasCjk(sk.description)
                   ? `Bundled agent skill · ${humanizeId(sk.name)}`
                   : (sk.description || "");
                 return `
@@ -742,7 +770,7 @@
               ${p.themes.map((th) => `
                 <span class="tag">
                   <span style="width:9px;height:9px;border-radius:50%;background:${escapeHtml(th.accentDark || th.accentLight || "#0a84ff")};display:inline-block;"></span>
-                  ${escapeHtml(currentLang === "en" && hasCjk(th.name) ? (p.nameEn || th.id) : th.name)}
+                  ${escapeHtml(nonZh && hasCjk(th.name) ? (p.nameEn || th.id) : th.name)}
                 </span>
               `).join("")}
             </div>
@@ -758,7 +786,7 @@
           </div>`
         : "";
 
-      const activeReqs = currentLang === "en" && p.runtimeRequirementsEn && p.runtimeRequirementsEn.length
+      const activeReqs = nonZh && p.runtimeRequirementsEn && p.runtimeRequirementsEn.length
         ? p.runtimeRequirementsEn
         : p.runtimeRequirements;
 
@@ -786,6 +814,7 @@
                 <span>·</span>
                 <span>Reeve ${escapeHtml(p.reeveVersion)}</span>
                 ${kindTag}
+                ${p.external ? `<span class="tag tag-green">Community</span>` : ""}
               </div>
             </div>
           </div>
@@ -798,7 +827,7 @@
           <div class="pm-install-box" id="pmInstallBox" ${activePluginInstallOpen ? "" : "hidden"}>
             <div class="pm-install-head">
               <span class="pm-install-title">${escapeHtml(t("plg.installBoxTitle"))}</span>
-              <a href="./download.html" class="btn btn-secondary btn-sm">${escapeHtml(t("plg.downloadApp"))}</a>
+              <a href="${escapeHtml(downloadPageHref)}" class="btn btn-secondary btn-sm">${escapeHtml(t("plg.downloadApp"))}</a>
             </div>
             <div class="pm-install-steps">
               <div class="pm-install-row">
@@ -849,7 +878,7 @@
         <div class="plugin-modal-foot">
           <span>${escapeHtml(t("plg.mInstallTip"))}</span>
           <div class="plugin-modal-foot-actions">
-            <a href="https://github.com/MokitaStark/reeve-plugins/tree/main/${encodeURIComponent(p.id)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">${escapeHtml(t("plg.mSource"))}</a>
+            <a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">${escapeHtml(t("plg.mSource"))}</a>
             <button type="button" class="btn btn-primary btn-sm" id="pmInstallToggleBtn">${escapeHtml(t("plg.installNow"))}</button>
           </div>
         </div>
@@ -998,15 +1027,18 @@
                 ? `<span class="tag tag-green">config</span>`
                 : `<span class="tag tag-blue">worker</span>`;
 
+          const monogram = escapeHtml(String(p.id || "PL").slice(0, 2).toUpperCase());
           const iconHtml = p.icon
-            ? `<div class="plugin-icon-box"><img src="${escapeHtml(p.icon)}" alt="${escapeHtml(pName)}" loading="lazy" class="${p.mono ? "is-mono" : ""}" /></div>`
-            : "";
+            ? `<div class="plugin-icon-box" data-monogram="${monogram}"><img src="${escapeHtml(p.icon)}" alt="${escapeHtml(pName)}" loading="lazy" class="${p.mono ? "is-mono" : ""}" /></div>`
+            : `<div class="plugin-icon-box"><span class="mono" style="font-size:12px;font-weight:600;color:var(--text-secondary);">${monogram}</span></div>`;
 
           const stats = [];
-          if (p.tools && p.tools.length) stats.push(formatCount(p.tools.length, "个工具", "tool", "tools"));
-          if (p.slots && p.slots.length) stats.push(formatCount(p.slots.length, "个插槽", "slot", "slots"));
-          if (p.themes && p.themes.length) stats.push(formatCount(p.themes.length, "套主题", "theme", "themes"));
-          if (!stats.length && p.skills && p.skills.length) stats.push(formatCount(p.skills.length, "个技能", "skill", "skills"));
+          if (p.tools && p.tools.length) stats.push(formatCount(p.tools.length, "plg.toolsCount", "tool", "tools"));
+          if (p.slots && p.slots.length) stats.push(formatCount(p.slots.length, "plg.slotsCount", "slot", "slots"));
+          else if (p.slotsCount) stats.push(formatCount(p.slotsCount, "plg.slotsCount", "slot", "slots"));
+          if (p.themes && p.themes.length) stats.push(formatCount(p.themes.length, "plg.themesCount", "theme", "themes"));
+          if (!stats.length && p.skills && p.skills.length) stats.push(formatCount(p.skills.length, "plg.mSkills", "skill", "skills"));
+          else if (!stats.length && p.skillsCount) stats.push(formatCount(p.skillsCount, "plg.mSkills", "skill", "skills"));
 
           const capPills = [];
           if (p.auth && p.auth.methods && p.auth.methods.length) {
@@ -1062,6 +1094,16 @@
           openPluginModal(btn.getAttribute("data-install-plugin"), { focusInstall: true });
         });
       });
+
+      // Graceful monogram fallback if an external repo plugin has no icon.svg (zero broken images)
+      pluginGridEl.querySelectorAll("[data-monogram] img").forEach((img) => {
+        img.addEventListener("error", () => {
+          const box = img.parentElement;
+          if (!box) return;
+          const mono = box.getAttribute("data-monogram") || "PL";
+          box.innerHTML = `<span class="mono" style="font-size:12px;font-weight:600;color:var(--text-secondary);">${escapeHtml(mono)}</span>`;
+        }, { once: true });
+      });
     }
 
     // Wire spotlight cards on plugins.html to open detail modal directly
@@ -1109,33 +1151,83 @@
             permissionRisk: rp.permissionRisk || local.permissionRisk || "low",
             sha256: rp.sha256 || local.sha256 || "",
             contractVersion: rp.contractVersion || local.contractVersion || 1,
+            sourceUrl: rp.sourceUrl || local.sourceUrl || "",
+            sourceRepo: rp.sourceRepo || local.sourceRepo || "",
+            sourceRegistryUrl: rp.sourceRegistryUrl || local.sourceRegistryUrl || "",
+            githubOwner: rp.githubOwner || local.githubOwner || "",
+            external: Boolean(rp.external),
             runtimeRequirements: Array.isArray(rp.runtimeRequirements) ? rp.runtimeRequirements : local.runtimeRequirements
           };
         }
+
+        // Hydrate full registry.json fields directly for community / external repo JSON entries
+        const locEn = rp.locales && (rp.locales.en || rp.locales["en-US"]);
+        const locZh = rp.locales && (rp.locales.zh || rp.locales["zh-CN"]);
+        const regTools = Array.isArray(rp.tools)
+          ? rp.tools.map((tl) => ({
+              name: tl.name || "",
+              description: tl.description || "",
+              readOnly: Boolean(tl.readOnly)
+            }))
+          : [];
+        const regAuthMethods = Array.isArray(rp.authMethods) && rp.authMethods.length
+          ? {
+              summary: "",
+              docsUrl: rp.homepage || rp.sourceUrl || "",
+              defaultMethod: rp.authMethods[0],
+              methods: rp.authMethods.map((mt) => ({
+                type: String(mt),
+                id: String(mt),
+                label: String(mt),
+                provider: "",
+                scopesCount: 0,
+                envNames: []
+              }))
+            }
+          : null;
+        const canFetchManifest = Boolean(rp.path || (rp.sourceRepo && rp.external));
+
         return {
           id: rp.id,
-          name: rp.name || rp.id,
+          name: (locZh && locZh.name) || rp.name || rp.id,
+          nameEn: (locEn && locEn.name) || rp.nameEn || rp.name || rp.id,
           version: rp.version || "1.0.0",
-          reeveVersion: rp.reeveVersion || ">=0.1.020",
+          reeveVersion: rp.reeveVersion || (rp.engines && rp.engines.reeve) || ">=0.1.020",
           contractVersion: rp.contractVersion || 1,
           kind: rp.kind || "worker",
           category: rp.category || "基础设施",
           tags: Array.isArray(rp.tags) ? rp.tags : [],
-          description: rp.description || "",
-          author: rp.author || "Reeve Official",
-          addedAt: rp.addedAt || new Date().toISOString(),
+          description: (locZh && locZh.description) || rp.description || "",
+          descriptionEn: (locEn && locEn.description) || rp.descriptionEn || rp.description || "",
+          detail: (locZh && locZh.detail) || "",
+          detailEn: (locEn && locEn.detail) || "",
+          locales: rp.locales && typeof rp.locales === "object" ? Object.keys(rp.locales) : [],
+          author: rp.author || rp.githubOwner || "Reeve Official",
+          githubOwner: rp.githubOwner || "",
+          homepage: rp.homepage || "",
+          downloadUrl: rp.downloadUrl || "",
+          sourceUrl: rp.sourceUrl || rp.homepage || "",
+          sourceRepo: rp.sourceRepo || "",
+          sourceBranch: rp.sourceBranch || "main",
+          sourceSubpath: rp.sourceSubpath || "",
+          sourceRegistryUrl: rp.sourceRegistryUrl || "",
+          external: Boolean(rp.external),
+          addedAt: rp.addedAt || rp.updatedAt || new Date().toISOString(),
           permissions: Array.isArray(rp.permissions) ? rp.permissions : [],
           permissionRisk: rp.permissionRisk || "low",
           sha256: rp.sha256 || "",
           runtimeRequirements: Array.isArray(rp.runtimeRequirements) ? rp.runtimeRequirements : [],
           featured: Boolean(rp.featured),
-          icon: `/api/plugin-asset?id=${encodeURIComponent(rp.id)}&file=icon.svg`,
+          icon: rp.resolvedIconUrl || (rp.path ? `/api/plugin-asset?id=${encodeURIComponent(rp.id)}&file=icon.svg` : ""),
           mono: false,
-          tools: [],
+          auth: regAuthMethods,
+          tools: regTools,
           slots: [],
+          slotsCount: Number(rp.slotsCount) || 0,
           skills: [],
+          skillsCount: Number(rp.skillsCount) || 0,
           themes: [],
-          _remoteManifestPending: true
+          _remoteManifestPending: canFetchManifest && !regTools.length
         };
       });
       allPlugins = merged;
@@ -1150,14 +1242,20 @@
       }
     };
 
-    // Hydrate newly added remote plugins on modal open (lazy manifest fetch)
+    // Hydrate newly added remote plugins on modal open (supports both official & external GitHub repos)
     const origOpenPluginModal = openPluginModal;
     openPluginModal = (pid, opts = {}) => {
       origOpenPluginModal(pid, opts);
       const target = pluginMap.get(pid);
       if (target && target._remoteManifestPending) {
         target._remoteManifestPending = false;
-        fetch(`/api/plugin-asset?id=${encodeURIComponent(pid)}&file=reeve.plugin.json`)
+        const qs = new URLSearchParams({ id: pid, file: "reeve.plugin.json" });
+        if (target.external && target.sourceRepo) {
+          qs.set("repo", target.sourceRepo);
+          if (target.sourceBranch) qs.set("branch", target.sourceBranch);
+          if (target.sourceSubpath) qs.set("subpath", target.sourceSubpath);
+        }
+        fetch(`/api/plugin-asset?${qs.toString()}`)
           .then((r) => (r.ok ? r.json() : null))
           .then((mf) => {
             if (!mf) return;
@@ -1355,12 +1453,16 @@
   // 6. Full-Site Language Runtime (URL-driven subpath + dynamic live token sync)
   // --------------------------------------------------------------------------
   function applyLanguage(lang, forceStaticRewrite = false) {
-    currentLang = lang === "zh" ? "zh" : "en";
+    currentLang = lang || detectLocaleFromPage();
     localStorage.setItem("reeve-lang", currentLang);
-    htmlEl.lang = currentLang === "zh" ? "zh-Hans" : "en";
-    if (langToggle) langToggle.textContent = currentLang === "zh" ? "EN" : "中文";
-    if (I18N.titles && I18N.titles[currentLang] && I18N.titles[currentLang][pageId]) {
-      document.title = interpolateTokens(I18N.titles[currentLang][pageId]);
+    if (LOCALE && LOCALE.htmlLang) {
+      htmlEl.lang = LOCALE.htmlLang;
+    }
+    const pageTitle =
+      (LOCALE && LOCALE.titles && LOCALE.titles[pageId]) ||
+      (I18N.titles && I18N.titles[currentLang] && I18N.titles[currentLang][pageId]);
+    if (pageTitle) {
+      document.title = interpolateTokens(pageTitle);
     }
 
     // Static HTML is already pre-rendered for the URL locale; only rewrite static nodes when live tokens change or forced
@@ -1381,7 +1483,8 @@
       });
 
       document.querySelectorAll("[data-lang-block]").forEach((el) => {
-        el.hidden = el.getAttribute("data-lang-block") !== currentLang;
+        const wantBlock = isChineseLocale(currentLang) ? "zh" : "en";
+        el.hidden = el.getAttribute("data-lang-block") !== wantBlock;
       });
     }
 
@@ -1587,14 +1690,15 @@
     function formatDateByLang(ms) {
       const d = new Date(ms);
       if (Number.isNaN(d.getTime())) return "2026-12-01";
-      const y = d.getFullYear();
-      const m = d.getMonth() + 1;
-      const day = d.getDate();
-      if (currentLang === "en") {
-        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-        return `${months[d.getMonth()]} ${day}, ${y}`;
+      try {
+        return new Intl.DateTimeFormat(htmlEl.lang || "en", {
+          year: "numeric",
+          month: "short",
+          day: "numeric"
+        }).format(d);
+      } catch {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
       }
-      return `${y}年${m}月${day}日`;
     }
 
     function formatShortDate(ms) {
@@ -1614,14 +1718,19 @@
       return `${y}-${m}-${day}`;
     }
 
-    function resolveAuthorLogin(rawAuthor, contributors) {
-      const cleaned = String(rawAuthor || "").trim().replace(/^@/, "");
+    function resolveAuthorLogin(plugin, contributors) {
       const maintainer = contributors.find((c) => c.maintainer) || contributors[0];
-      if (!cleaned || cleaned.toLowerCase() === "reeve official" || cleaned.toLowerCase() === "reeve") {
+      const rawAuthor = String((plugin && plugin.author) || "").trim().replace(/^@/, "");
+      const ghOwner = String((plugin && plugin.githubOwner) || "").trim().replace(/^@/, "");
+      const candidate =
+        rawAuthor && rawAuthor.toLowerCase() !== "reeve official" && rawAuthor.toLowerCase() !== "reeve"
+          ? rawAuthor
+          : ghOwner;
+      if (!candidate) {
         return maintainer ? maintainer.login : "MokitaStark";
       }
-      const match = contributors.find((c) => c.login.toLowerCase() === cleaned.toLowerCase());
-      return match ? match.login : cleaned;
+      const match = contributors.find((c) => c.login.toLowerCase() === candidate.toLowerCase());
+      return match ? match.login : candidate;
     }
 
     function pickAdaptiveCols(totalItems) {
@@ -1723,13 +1832,29 @@
       contributorByKey = new Map();
       contributors.forEach((c) => contributorByKey.set(c.login.toLowerCase(), c));
 
-      // Attach each plugin to its contributor chronologically
+      // Attach each plugin to its contributor chronologically (auto-synthesizes external registry authors if missing!)
       const sortedPlugins = plugins
         .map((p, idx) => {
-          const ts = Date.parse(p.addedAt || "") || Date.parse("2026-11-30T12:00:00Z") + idx * 1000;
-          const authorLogin = resolveAuthorLogin(p.author, contributors);
-          const authorObj = contributorByKey.get(authorLogin.toLowerCase()) || contributors[0];
-          return { plugin: p, ts, authorLogin, authorObj, origIdx: idx };
+          const ts = Date.parse(p.addedAt || p.updatedAt || "") || Date.parse("2026-11-30T12:00:00Z") + idx * 1000;
+          const authorLogin = resolveAuthorLogin(p, contributors);
+          const authorKey = authorLogin.toLowerCase();
+          let authorObj = contributorByKey.get(authorKey);
+          if (!authorObj && /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(authorLogin)) {
+            authorObj = {
+              login: authorLogin,
+              avatarUrl: `https://github.com/${encodeURIComponent(authorLogin)}.png?size=96`,
+              profileUrl: `https://github.com/${encodeURIComponent(authorLogin)}`,
+              contributions: 0,
+              registryAuthor: true,
+              externalRepo: p.sourceUrl || p.homepage || "",
+              maintainer: false,
+              firstCommitAt: new Date(ts).toISOString(),
+              plugins: []
+            };
+            contributorByKey.set(authorKey, authorObj);
+            contributors.push(authorObj);
+          }
+          return { plugin: p, ts, authorLogin, authorObj: authorObj || contributors[0], origIdx: idx };
         })
         .sort((a, b) => a.ts - b.ts || a.origIdx - b.origIdx);
 
@@ -1963,6 +2088,7 @@
         ? `<span class="tag tag-blue">${escapeHtml(t("plg.contribMaintainer", "维护者"))}</span>`
         : `<span class="tag">${escapeHtml(t("plg.contribAuthor", "贡献者"))}</span>`;
       const firstDateStr = formatIsoDate(c._firstTs || Date.parse(c.firstCommitAt || ""));
+      const hasCommits = Number(c.contributions) > 0;
       const commitsText = `${c.contributions || 0} ${t("plg.contribCommits", "次提交")}`;
       const pluginsCountText =
         currentLang === "en"
@@ -1973,7 +2099,9 @@
         ? `<img class="contrib-hc-avatar" style="width:52px;height:52px;" src="${escapeHtml(c.avatarUrl)}" alt="${escapeHtml(c.login)}" />`
         : `<span class="contrib-hc-avatar" style="width:52px;height:52px;display:inline-flex;align-items:center;justify-content:center;font-weight:600;">${escapeHtml(c.login.slice(0, 2).toUpperCase())}</span>`;
 
-      const commitsUrl = `https://github.com/MokitaStark/reeve-plugins/commits?author=${encodeURIComponent(c.login)}`;
+      const commitsUrl = c.externalRepo && !hasCommits
+        ? c.externalRepo
+        : `https://github.com/MokitaStark/reeve-plugins/commits?author=${encodeURIComponent(c.login)}`;
 
       contribModalHead.innerHTML = `
         <div class="plugin-modal-title-row">
@@ -1985,8 +2113,7 @@
             </div>
             <div class="plugin-modal-meta">
               <span>${escapeHtml(t("plg.contribFirstAt", "首次贡献"))} ${escapeHtml(firstDateStr)}</span>
-              <span>·</span>
-              <span>${escapeHtml(commitsText)}</span>
+              ${hasCommits ? `<span>·</span><span>${escapeHtml(commitsText)}</span>` : ""}
               <span>·</span>
               <span>${escapeHtml(pluginsCountText)}</span>
             </div>
@@ -2130,7 +2257,11 @@
                   <span class="contrib-hc-title">@${escapeHtml(c.login)}</span>
                   ${roleTag}
                 </div>
-                <div class="contrib-hc-sub">${escapeHtml(firstDate)} · ${c.contributions} ${escapeHtml(t("plg.contribCommits", "次提交"))}</div>
+                <div class="contrib-hc-sub">${escapeHtml(firstDate)} · ${
+                  Number(c.contributions) > 0
+                    ? `${c.contributions} ${escapeHtml(t("plg.contribCommits", "次提交"))}`
+                    : `${c.plugins.length} ${escapeHtml(currentLang === "en" ? (c.plugins.length === 1 ? "plugin" : "plugins") : t("plg.contribPluginsUnit", "款插件"))}`
+                }</div>
               </div>
             </div>
             ${pillsHtml ? `<div class="contrib-hc-pills">${pillsHtml}${morePill}</div>` : ""}
@@ -2734,6 +2865,179 @@
   }
 
   // --------------------------------------------------------------------------
+  // 7.5 Live GitHub Changelog (Download Page — MokitaStark/reeve-releases)
+  // --------------------------------------------------------------------------
+  const liveReleaseListEl = document.getElementById("liveReleaseList");
+  const liveReleaseMoreWrap = document.getElementById("liveReleaseMoreWrap");
+  const liveReleaseToggleBtn = document.getElementById("liveReleaseToggleBtn");
+  if (liveReleaseListEl) {
+    let changelogEntries = [];
+    let showAllReleases = false;
+    const DEFAULT_VISIBLE = 6;
+
+    function renderInlineMd(str) {
+      let s = escapeHtml(str);
+      s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+      s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      return s;
+    }
+
+    function parseClientChangelogMd(md) {
+      const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+      const entries = [];
+      let cur = null;
+      let grp = null;
+      for (let i = 0; i < lines.length; i++) {
+        const raw = lines[i];
+        const trimmed = raw.trim();
+        if (!trimmed) continue;
+        const vm = trimmed.match(/^##\s+\[?v?(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)\]?(?:\s*[-–—·(]\s*(\d{4}-\d{2}-\d{2})\)?)?/);
+        if (vm) {
+          cur = {
+            version: vm[1],
+            tag: `desktop-v${vm[1]}`,
+            date: vm[2] || "",
+            releaseUrl: `https://github.com/MokitaStark/reeve-releases/releases/tag/desktop-v${vm[1]}`,
+            title: "",
+            sections: []
+          };
+          entries.push(cur);
+          grp = null;
+          continue;
+        }
+        if (!cur) continue;
+        const sm = trimmed.match(/^###\s+(.+)$/);
+        if (sm) {
+          if (!cur.title) cur.title = sm[1].trim();
+          else {
+            grp = { heading: sm[1].trim(), items: [] };
+            cur.sections.push(grp);
+          }
+          continue;
+        }
+        const nm = raw.match(/^(?: {2,}|\t+)[-*]\s+(.+)$/);
+        if (nm) {
+          if (!grp) {
+            grp = { heading: "", items: [] };
+            cur.sections.push(grp);
+          }
+          grp.items.push(nm[1].trim());
+          continue;
+        }
+        const tm = raw.match(/^[-*]\s+(.+)$/);
+        if (tm) {
+          const text = tm[1].trim();
+          const ho = text.match(/^\*\*(.+?)\*\*[：:]\s*$/);
+          if (ho) {
+            grp = { heading: ho[1].trim(), items: [] };
+            cur.sections.push(grp);
+          } else {
+            if (!grp || grp.heading) {
+              grp = { heading: "", items: [] };
+              cur.sections.push(grp);
+            }
+            grp.items.push(text);
+          }
+        }
+      }
+      return entries;
+    }
+
+    function renderChangelogList() {
+      if (!changelogEntries.length) {
+        liveReleaseListEl.innerHTML = `
+          <div class="release-loading">
+            <a href="https://github.com/MokitaStark/reeve-releases/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none;">
+              ${escapeHtml(t("dl.relError", "Unable to load changelog right now. View on GitHub →"))}
+            </a>
+          </div>`;
+        if (liveReleaseMoreWrap) liveReleaseMoreWrap.hidden = true;
+        return;
+      }
+
+      const slice = showAllReleases ? changelogEntries : changelogEntries.slice(0, DEFAULT_VISIBLE);
+      liveReleaseListEl.innerHTML = slice
+        .map((entry, idx) => {
+          const latestBadge =
+            idx === 0
+              ? `<span class="release-latest-pill">${escapeHtml(t("dl.relLatest", "Latest"))}</span>`
+              : "";
+          const dateHtml = entry.date ? `<span class="release-date-tag">${escapeHtml(entry.date)}</span>` : "";
+          const titleHtml = entry.title ? `<h3>${renderInlineMd(entry.title)}</h3>` : "";
+          const sectionsHtml = (entry.sections || [])
+            .map((sec) => {
+              const hHtml = sec.heading ? `<div class="release-group-title">${renderInlineMd(sec.heading)}</div>` : "";
+              const liHtml = (sec.items || []).map((it) => `<li>${renderInlineMd(it)}</li>`).join("");
+              return `${hHtml}${liHtml ? `<ul>${liHtml}</ul>` : ""}`;
+            })
+            .join("");
+
+          return `
+            <article class="release-entry">
+              <div class="release-ver-col">
+                <a class="release-ver release-ver-link" href="${escapeHtml(entry.releaseUrl || "https://github.com/MokitaStark/reeve-releases/releases")}" target="_blank" rel="noopener noreferrer">
+                  <span>v${escapeHtml(entry.version)}</span>
+                  <span class="nav-ext-arrow" aria-hidden="true">↗</span>
+                </a>
+                ${latestBadge}
+                ${dateHtml}
+              </div>
+              <div>
+                ${titleHtml}
+                ${sectionsHtml}
+              </div>
+            </article>`;
+        })
+        .join("");
+
+      if (liveReleaseMoreWrap && liveReleaseToggleBtn) {
+        if (changelogEntries.length > DEFAULT_VISIBLE) {
+          liveReleaseMoreWrap.hidden = false;
+          liveReleaseToggleBtn.textContent = showAllReleases
+            ? t("dl.relCollapse", "Show latest releases")
+            : t("dl.relShowAll", "Show all {n} releases").replace(/\{n\}/g, String(changelogEntries.length));
+        } else {
+          liveReleaseMoreWrap.hidden = true;
+        }
+      }
+    }
+
+    if (liveReleaseToggleBtn) {
+      liveReleaseToggleBtn.addEventListener("click", () => {
+        showAllReleases = !showAllReleases;
+        renderChangelogList();
+      });
+    }
+
+    const cachedChangelog = readSessionCache("reeve-live-changelog-v1");
+    if (cachedChangelog && Array.isArray(cachedChangelog.entries) && cachedChangelog.entries.length) {
+      changelogEntries = cachedChangelog.entries;
+      renderChangelogList();
+    } else {
+      fetch("/api/changelog")
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null)
+        .then((data) => {
+          if (data && Array.isArray(data.entries) && data.entries.length) return data;
+          return fetch("https://raw.githubusercontent.com/MokitaStark/reeve-releases/main/CHANGELOG.md")
+            .then((r) => (r.ok ? r.text() : ""))
+            .then((md) => {
+              const parsed = parseClientChangelogMd(md);
+              return parsed.length ? { entries: parsed } : null;
+            })
+            .catch(() => null);
+        })
+        .then((res) => {
+          if (res && Array.isArray(res.entries) && res.entries.length) {
+            changelogEntries = res.entries;
+            writeSessionCache("reeve-live-changelog-v1", { entries: changelogEntries });
+          }
+          renderChangelogList();
+        });
+    }
+  }
+
+  // --------------------------------------------------------------------------
   // 8. Live GitHub Sync (Version + Plugin Registry Counts & Catalog)
   // --------------------------------------------------------------------------
   function syncLiveFromGitHub() {
@@ -2800,7 +3104,40 @@
     }
   }
 
-  if (langToggle) {
+  // 11-Language Liquid Glass Dropdown Switcher
+  const langMenuWrap = document.getElementById("langMenuWrap");
+  const langPopover = document.getElementById("langPopover");
+
+  function setLangMenuOpen(open) {
+    if (!langMenuWrap || !langPopover || !langToggle) return;
+    langMenuWrap.classList.toggle("open", open);
+    langPopover.hidden = !open;
+    langToggle.setAttribute("aria-expanded", String(open));
+  }
+
+  if (langToggle && langPopover && langMenuWrap) {
+    langToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setLangMenuOpen(langPopover.hidden);
+    });
+    langPopover.addEventListener("click", (e) => {
+      const opt = e.target.closest("[data-switch-locale]");
+      if (!opt) return;
+      const nextLang = opt.getAttribute("data-switch-locale") || "en";
+      setLocaleCookie(nextLang);
+      localStorage.setItem("reeve-lang", nextLang);
+      if (window.location.search || window.location.hash) {
+        e.preventDefault();
+        window.location.assign(buildLocalizedPath(nextLang));
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (!langMenuWrap.contains(e.target)) setLangMenuOpen(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setLangMenuOpen(false);
+    });
+  } else if (langToggle) {
     langToggle.addEventListener("click", () => {
       const nextLang = currentLang === "zh" ? "en" : "zh";
       setLocaleCookie(nextLang);

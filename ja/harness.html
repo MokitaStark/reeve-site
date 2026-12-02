@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark" data-locale="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Harness アーキテクチャ — Reeve</title>
+  <meta name="description" content="Reeve の 4 層プロダクション Agent Harness を詳しく解説：OS レベル実行サンドボックス（Seatbelt / bwrap + Landlock）、並列 Git Worktree、LSP &amp; AST-Grep による遅延ツールロード、11 のライフサイクル Hooks、双方向 MCP、reeve eval。" />
+  <link rel="canonical" href="https://usereeve.si/ja/harness" />
+  <link rel="alternate" hreflang="en" href="https://usereeve.si/harness" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://usereeve.si/zh/harness" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://usereeve.si/zh-tw/harness" />
+  <link rel="alternate" hreflang="ja" href="https://usereeve.si/ja/harness" />
+  <link rel="alternate" hreflang="ko" href="https://usereeve.si/ko/harness" />
+  <link rel="alternate" hreflang="de" href="https://usereeve.si/de/harness" />
+  <link rel="alternate" hreflang="fr" href="https://usereeve.si/fr/harness" />
+  <link rel="alternate" hreflang="es" href="https://usereeve.si/es/harness" />
+  <link rel="alternate" hreflang="pt" href="https://usereeve.si/pt/harness" />
+  <link rel="alternate" hreflang="it" href="https://usereeve.si/it/harness" />
+  <link rel="alternate" hreflang="ru" href="https://usereeve.si/ru/harness" />
+  <link rel="alternate" hreflang="x-default" href="https://usereeve.si/harness" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Reeve" />
+  <meta property="og:url" content="https://usereeve.si/ja/harness" />
+  <meta property="og:title" content="Agent Harness アーキテクチャ — Reeve" />
+  <meta property="og:description" content="Reeve の 4 層プロダクション Agent Harness を詳しく解説：OS レベル実行サンドボックス（Seatbelt / bwrap + Landlock）、並列 Git Worktree、LSP &amp; AST-Grep による遅延ツールロード、11 のライフサイクル Hooks、双方向 MCP、reeve eval。" />
+  <meta property="og:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Agent Harness アーキテクチャ — Reeve" />
+  <meta name="twitter:description" content="Reeve の 4 層プロダクション Agent Harness を詳しく解説：OS レベル実行サンドボックス（Seatbelt / bwrap + Landlock）、並列 Git Worktree、LSP &amp; AST-Grep による遅延ツールロード、11 のライフサイクル Hooks、双方向 MCP、reeve eval。" />
+  <meta name="twitter:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-3" />
+</head>
+<body data-page="harness">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="page-grid-bg" aria-hidden="true"></div>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <!-- Floating Island Navigation -->
+  <div class="navbar-wrap">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="/ja/" class="brand" aria-label="Reeve Home">
+          <img class="brand-icon brand-mark-dark" src="/assets/reeve-mark-dark.png" alt="Reeve" width="24" height="24" />
+          <img class="brand-icon brand-mark-light" src="/assets/reeve-mark-light.png" alt="Reeve" width="24" height="24" />
+          <span>Reeve</span>
+          <span class="version-chip">v0.1.030</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+          <a href="/ja/" data-i18n="nav.home">ホーム</a>
+          <a href="/ja/harness" class="active" data-i18n="nav.harness">Harness</a>
+          <a href="/ja/plugins" data-i18n="nav.plugins">プラグイン</a>
+          <a href="/ja/docs" data-i18n="nav.docs">ドキュメント</a>
+          <a href="/ja/download" data-i18n="nav.download">ダウンロード</a>
+          <a href="https://github.com/MokitaStark/reeve-releases/issues" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.feedback">フィードバック</span><span class="nav-ext-arrow" aria-hidden="true">↗</span></a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="icon-btn" href="https://github.com/MokitaStark/reeve-releases" target="_blank" rel="noopener noreferrer" aria-label="GitHub Releases">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+          </a>
+          <div class="lang-menu-wrap" id="langMenuWrap">
+            <button class="icon-btn lang-trigger-btn" id="langToggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Language: 日本語" title="日本語">
+              <span>日本語</span>
+              <svg class="lang-trigger-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+            </button>
+            <div class="lang-popover" id="langPopover" role="menu" hidden>
+              <a href="/harness" class="lang-option" data-switch-locale="en" hreflang="en" lang="en" role="menuitem"><span>English</span><span class="lang-option-code">EN</span></a>
+              <a href="/zh/harness" class="lang-option" data-switch-locale="zh" hreflang="zh-Hans" lang="zh-Hans" role="menuitem"><span>简体中文</span><span class="lang-option-code">简体</span></a>
+              <a href="/zh-tw/harness" class="lang-option" data-switch-locale="zh-tw" hreflang="zh-Hant" lang="zh-Hant" role="menuitem"><span>繁體中文</span><span class="lang-option-code">繁體</span></a>
+              <a href="/ja/harness" class="lang-option is-active" data-switch-locale="ja" hreflang="ja" lang="ja" role="menuitem"><span>日本語</span><span class="lang-option-code">日本語<span>✓</span></span></a>
+              <a href="/ko/harness" class="lang-option" data-switch-locale="ko" hreflang="ko" lang="ko" role="menuitem"><span>한국어</span><span class="lang-option-code">한국어</span></a>
+              <a href="/de/harness" class="lang-option" data-switch-locale="de" hreflang="de" lang="de" role="menuitem"><span>Deutsch</span><span class="lang-option-code">DE</span></a>
+              <a href="/fr/harness" class="lang-option" data-switch-locale="fr" hreflang="fr" lang="fr" role="menuitem"><span>Français</span><span class="lang-option-code">FR</span></a>
+              <a href="/es/harness" class="lang-option" data-switch-locale="es" hreflang="es" lang="es" role="menuitem"><span>Español</span><span class="lang-option-code">ES</span></a>
+              <a href="/pt/harness" class="lang-option" data-switch-locale="pt" hreflang="pt" lang="pt" role="menuitem"><span>Português</span><span class="lang-option-code">PT</span></a>
+              <a href="/it/harness" class="lang-option" data-switch-locale="it" hreflang="it" lang="it" role="menuitem"><span>Italiano</span><span class="lang-option-code">IT</span></a>
+              <a href="/ru/harness" class="lang-option" data-switch-locale="ru" hreflang="ru" lang="ru" role="menuitem"><span>Русский</span><span class="lang-option-code">RU</span></a>
+            </div>
+          </div>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <a class="btn btn-primary btn-sm" href="/ja/download" data-i18n="nav.cta">v0.1.031 をダウンロード</a>
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <!-- Subpage Hero -->
+    <section class="subpage-hero">
+      <div class="container">
+        <div class="subpage-hero-inner">
+          <span class="eyebrow">AGENT HARNESS ARCHITECTURE</span>
+          <h1 class="subpage-title">
+            <span class="hero-title-main" data-i18n="har.title1">プロジェクト境界で完結する</span>
+            <span class="hero-title-muted" data-i18n="har.title2">プロダクション Multi-Agent Harness。</span>
+          </h1>
+          <p class="subpage-desc" data-i18n="har.desc">Reeve は実行層全体をローカルのネイティブ Go デーモン内で完結させます：モデルループ、OS サンドボックス、Git Worktree 隔離、コンテキスト圧縮、承認ゲート、チェックポイント、双方向 MCP、W3C トレース、決定論的評価。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Four-Layer Architecture -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">FOUR-PLANE ARCHITECTURE</span>
+          <h2 class="section-title" data-i18n="har.lTitle">クリーンな 4 層分離：コントロール層はモデル非依存、実行層はワークフロー非依存</h2>
+          <p class="section-desc" data-i18n="har.lDesc">Reeve ネイティブの Go Runner も外部 ACP/MCP エージェント（Claude Code、Codex、Gemini CLI）も、同じプロジェクト境界、ブラックボード、チェックポイント台帳上で対等なピアとして協調します。</p>
+        </div>
+
+        <div class="bezel-shell reveal">
+          <div style="padding:18px; border-radius:calc(var(--r-xl) - 7px); background:var(--bg); border:1px solid var(--hairline);">
+            
+
+            <div class="layer-stack" data-active-lang-block="en">
+              <div class="arch-layer">
+                <div class="layer-meta">
+                  <span class="layer-tag">LAYER 01 · ACCESS</span>
+                  <span class="layer-name">Access Plane</span>
+                </div>
+                <div class="layer-pills">
+                  <span class="layer-pill"><strong>Go/MyGo Native Desktop</strong> (Liquid Glass)</span>
+                  <span class="layer-pill"><strong>REST + SSE Stream Batching</strong></span>
+                  <span class="layer-pill"><strong>Exposed MCP Server</strong> (18 Tools)</span>
+                  <span class="layer-pill"><strong>/mobile Remote Console</strong> (LAN / Tailscale)</span>
+                </div>
+              </div>
+
+              <div class="arch-layer">
+                <div class="layer-meta">
+                  <span class="layer-tag">LAYER 02 · CONTROL</span>
+                  <span class="layer-name">Control Plane</span>
+                </div>
+                <div class="layer-pills">
+                  <span class="layer-pill"><strong>Project Boundary &amp; Role Model</strong></span>
+                  <span class="layer-pill"><strong>4-Column Task DAG State Machine</strong></span>
+                  <span class="layer-pill"><strong>Two-Tier Approval Gates</strong></span>
+                  <span class="layer-pill"><strong>Shared Blackboard (/board) &amp; Threads</strong></span>
+                  <span class="layer-pill"><strong>Auto Per-Turn Checkpoints (/checkpoints)</strong></span>
+                </div>
+              </div>
+
+              <div class="arch-layer is-core">
+                <div class="layer-meta">
+                  <span class="layer-tag">LAYER 03 · EXECUTION</span>
+                  <span class="layer-name">Execution Plane (Core Harness)</span>
+                </div>
+                <div class="layer-pills">
+                  <span class="layer-pill"><strong>Multi-Session Scheduler</strong> (workersWG)</span>
+                  <span class="layer-pill"><strong>Scoped R/W Lock</strong> (effectLock)</span>
+                  <span class="layer-pill"><strong>OS Sandbox</strong> (Seatbelt / bwrap+Landlock)</span>
+                  <span class="layer-pill"><strong>Git Worktree Parallel Isolation</strong></span>
+                  <span class="layer-pill"><strong>Async Background Ops</strong> (Ctrl+B)</span>
+                  <span class="layer-pill"><strong>Malformed Tool-Call Auto-Recovery</strong></span>
+                  <span class="layer-pill"><strong>W3C Span Tracing &amp; reeve eval</strong></span>
+                </div>
+              </div>
+
+              <div class="arch-layer">
+                <div class="layer-meta">
+                  <span class="layer-tag">LAYER 04 · CAPABILITY</span>
+                  <span class="layer-name">Capability Plane</span>
+                </div>
+                <div class="layer-pills">
+                  <span class="layer-pill"><strong>Cloud Model APIs</strong> (Claude / OpenAI / Gemini / DeepSeek)</span>
+                  <span class="layer-pill"><strong>ACP Session Pool</strong> (6 Local Agent CLIs)</span>
+                  <span class="layer-pill"><strong>Production LSP + AST-Grep</strong></span>
+                  <span class="layer-pill"><strong>Browser Use (CDP) &amp; Computer Use</strong></span>
+                  <span class="layer-pill"><strong>11 Lifecycle Hooks &amp; <span data-plugin-count="total">85</span> Official Plugins</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real Harness Screenshots Pair -->
+        <div class="portal-grid reveal" style="margin-top:24px;">
+          <div class="shot-frame">
+            <span class="corner-tick tick-tl" aria-hidden="true">+</span>
+            <span class="corner-tick tick-tr" aria-hidden="true">+</span>
+            <span class="corner-tick tick-bl" aria-hidden="true">+</span>
+            <span class="corner-tick tick-br" aria-hidden="true">+</span>
+            <div class="shot-frame-bar">
+              <span class="shot-fig-code">[ fig.01 · internal/sandbox &amp; approvals ]</span>
+              <span data-i18n="common.clickZoom">拡大表示 ↗</span>
+            </div>
+            <div class="shot-stage" data-lightbox-group data-lightbox-caption="[ fig.01 ] OS Execution Sandbox & Two-Tier Tool Approval Settings" data-lightbox-caption-en="[ fig.01 ] OS Execution Sandbox & Two-Tier Tool Approval Settings">
+              <img class="shot-dark" src="/assets/shots/ja/sandbox-settings-dark.webp?v=20261202-3" alt="Reeve OS sandbox and tool permissions UI screenshot (Dark)" loading="lazy" />
+              <img class="shot-light" src="/assets/shots/ja/sandbox-settings-light.webp?v=20261202-3" alt="Reeve OS sandbox and tool permissions UI screenshot (Light)" loading="lazy" />
+            </div>
+          </div>
+
+          <div class="shot-frame">
+            <span class="corner-tick tick-tl" aria-hidden="true">+</span>
+            <span class="corner-tick tick-tr" aria-hidden="true">+</span>
+            <span class="corner-tick tick-bl" aria-hidden="true">+</span>
+            <span class="corner-tick tick-br" aria-hidden="true">+</span>
+            <div class="shot-frame-bar">
+              <span class="shot-fig-code">[ fig.02 · swarm-topology-replay ]</span>
+              <span data-i18n="common.clickZoom">拡大表示 ↗</span>
+            </div>
+            <div class="shot-stage" data-lightbox-group data-lightbox-caption="[ fig.02 ] Multi-Agent Parallel Topology & Step Replay Inspector" data-lightbox-caption-en="[ fig.02 ] Multi-Agent Parallel Topology & Step Replay Inspector">
+              <img class="shot-dark" src="/assets/shots/ja/swarm-graph-dark.webp?v=20261202-3" alt="Reeve multi-agent collaboration topology replay screenshot (Dark)" loading="lazy" />
+              <img class="shot-light" src="/assets/shots/ja/swarm-graph-light.webp?v=20261202-3" alt="Reeve multi-agent collaboration topology replay screenshot (Light)" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deep-Dive Bento Matrix -->
+    <section class="section section-bordered">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">SIX PRODUCTION PILLARS</span>
+          <h2 class="section-title" data-i18n="har.pTitle">6 つのプロダクション Harness 基盤</h2>
+          <p class="section-desc" data-i18n-html="har.pDesc">バックエンドランタイムとローカル SQLite 永続化からデスクトップ UI まで一気通貫で結合され、<code>-race</code> 並行テストと決定論的リグレッションゲートで保護されています。</p>
+        </div>
+
+        
+
+        <div class="arch-bento reveal" data-active-lang-block="en">
+          <article class="bento-cell span-6">
+            <div class="cell-kicker">01 · INTERNAL/SANDBOX</div>
+            <h3 class="cell-title">Cross-Platform OS Sandboxes &amp; Defense in Depth</h3>
+            <p class="cell-desc">
+              Wired across <code>run_command</code>, <code>code_exec</code>, and <code>/api/system/sandbox-capabilities</code> with <code>off</code>, <code>workspace_write</code>, and <code>read_only</code> tiers plus an independent <code>allowNetwork</code> toggle.
+            </p>
+            <div class="doc-table-wrap" style="margin:6px 0 0;">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>Platform</th><th>Kernel Isolation</th><th>Boundary Guards</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>macOS</strong></td><td>Dynamic Seatbelt profile</td><td>Blocks out-of-workspace writes &amp; inbound sockets</td></tr>
+                  <tr><td><strong>Linux</strong></td><td><code>bwrap</code> + zero-dep <code>Landlock</code></td><td>Kernel ABI detection &amp; live runtime probes</td></tr>
+                  <tr><td><strong>Windows</strong></td><td>Managed policy + process-tree cleanup</td><td>Symlink-escape &amp; SSRF metadata guards</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="bento-cell span-6">
+            <div class="cell-kicker">02 · CONCURRENCY &amp; ASYNC LIFECYCLE</div>
+            <h3 class="cell-title">Multi-Session Concurrency, Background Ops &amp; Subagent Resume</h3>
+            <p class="cell-desc">
+              No single-threaded stalls or fragile orphan processes—long commands, subagents, and scheduled wakeups live in a bounded persistent state machine.
+            </p>
+            <ul class="spec-list">
+              <li><span class="spec-check">✓</span><span><strong><code>effectLock</code> scoped R/W lock</strong>: Parallelizes read-only tool batches (<code>maxToolConcurrency</code>) while serializing mutating operations cleanly.</span></li>
+              <li><span class="spec-check">✓</span><span><strong><code>Ctrl+B</code> lossless detach</strong>: Live SSE tail stays streamed, survives restarts with <code>interrupted</code> audit state, and auto-captures a Git checkpoint on exit.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Async subagent resume</strong>: <code>subagent_status</code>, <code>subagent_send</code>, and <code>subagent_cancel</code> keep full conversation history across follow-ups.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Scheduled self-wakeups</strong>: <code>schedule_wakeup</code> / <code>list_wakeups</code> / <code>cancel_wakeup</code> for long-running CI or deployment polling.</span></li>
+            </ul>
+          </article>
+
+          <article class="bento-cell span-6">
+            <div class="cell-kicker">03 · CONTEXT &amp; COST ENGINEERING</div>
+            <h3 class="cell-title">Cold-Start Slimming, Stable KV Prefix &amp; Smart Compression</h3>
+            <p class="cell-desc">
+              Prevents context blowouts and wasted tokens on long sessions without ever breaking exact-match code edits.
+            </p>
+            <ul class="spec-list">
+              <li><span class="spec-check">✓</span><span><strong>On-demand toolsets</strong>: Keeps the cold-start core toolset compact for high KV Cache hit rates; expands specialized tools via <code>activate_toolset(query)</code>.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Typed output compression</strong>: Summarizes verbose command logs while passing ≤16KB <code>read_file</code> verbatim for exact <code>edit_file</code> patches; full raw output remains accessible via <code>read_tool_result</code>.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Turn-aligned paging &amp; inline <code>/compact</code></strong>: Suggests compaction at high watermarks and inserts a clean boundary summary card.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Malformed tool-call recovery</strong>: Bounded automatic retries on <code>ErrMalformedToolCall</code> stabilize complex JSON streaming arguments.</span></li>
+            </ul>
+          </article>
+
+          <article class="bento-cell span-6">
+            <div class="cell-kicker">04 · PRODUCTION CODE INTELLIGENCE</div>
+            <h3 class="cell-title">Production LSP Client &amp; Cross-Language AST-Grep</h3>
+            <p class="cell-desc">
+              Gives agents real compiler symbol tables instead of fragile regex guesswork.
+            </p>
+            <ul class="spec-list">
+              <li><span class="spec-check">✓</span><span><strong>Complete LSP fidelity</strong>: Handles UTF-8/UTF-16 column mapping, 32-document <code>didClose</code> LRU eviction, and <code>workspace/configuration</code> negotiation.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Safe multi-file refactoring</strong>: Supports <code>documentChanges</code> (rename/create/delete) with overlap guards and sanitized environments (verified on <code>gopls</code>, <code>tsserver</code>, <code>clangd</code>).</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Built-in <code>ast_grep</code></strong>: Cross-language <code>$VAR</code> and <code>$$$ARGS</code> structural search with step-budgeted anti-backtracking.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Two-phase multi-file <code>apply_patch</code></strong>: Atomic rollback on any validation failure—never leaves a half-patched tree.</span></li>
+            </ul>
+          </article>
+
+          <article class="bento-cell span-6">
+            <div class="cell-kicker">05 · HOOKS &amp; BIDIRECTIONAL MCP</div>
+            <h3 class="cell-title">11 Lifecycle Hooks &amp; 18-Tool Exposed MCP Server</h3>
+            <p class="cell-desc">
+              Intercept every tool invocation or compaction with local scripts—and expose Reeve's own engineering tools to peer external agents.
+            </p>
+            <ul class="spec-list">
+              <li><span class="spec-check">✓</span><span><strong>11 Lifecycle Hooks</strong>: Covers <code>PreToolUse</code> (deep-merge <code>updatedInput</code>), <code>PostToolUse</code> (<code>updatedOutput</code> sanitization), <code>PreCompact</code>, <code>Notification</code>, and more.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Bidirectional MCP (Client + 18-Tool Server)</strong>: Exposes workspace search, atomic patching, native LSP, task Kanban, and shared blackboard tools.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Zero-trust secret redaction</strong>: Automatically scrubs tokens and credentials across env vars, MCP calls, plugin logs, and tool outputs.</span></li>
+            </ul>
+          </article>
+
+          <article class="bento-cell span-6">
+            <div class="cell-kicker">06 · W3C TRACING &amp; REEVE EVAL</div>
+            <h3 class="cell-title">W3C Telemetry Tracing &amp; Built-In <code>reeve eval</code></h3>
+            <p class="cell-desc">
+              Guard harness quality with reproducible benchmarks instead of guesswork.
+            </p>
+            <ul class="spec-list">
+              <li><span class="spec-check">✓</span><span><strong>In-process W3C Span tracing</strong>: Inspect end-to-end latencies via <code>GET /api/ops/traces</code> or export via standard OTLP/HTTP.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Built-in <code>reeve eval</code> CLI</strong>: Ships 7 deterministic harness regression cases with baseline JSON diffing.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Single-source usage telemetry</strong>: Accurately tracks cloud tokens, prompt cache savings, tool compression ratios, and local ACP CLI quotas.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section section-bordered">
+      <div class="container">
+        <div class="portal-grid reveal">
+          <a href="/ja/plugins" class="portal-card">
+            <span class="eyebrow" style="margin-bottom:4px;">NEXT · EXTENSIONS</span>
+            <h3 class="cell-title" data-i18n="har.n1Title">85 種の公式拡張と 7 つのネイティブスロットを見る</h3>
+            <p class="cell-desc" data-i18n="har.n1Desc">WebView オーバーヘッドなしでインフラツールやテーマをネイティブ統合する仕組みを確認できます。</p>
+            <span class="portal-link" data-i18n="har.n1Link">プラグインを見る →</span>
+          </a>
+          <a href="/ja/docs#sandbox" class="portal-card">
+            <span class="eyebrow" style="margin-bottom:4px;">NEXT · CONFIGURATION</span>
+            <h3 class="cell-title" data-i18n="har.n2Title">OS サンドボックス、承認ゲート &amp; Hooks を設定</h3>
+            <p class="cell-desc" data-i18n="har.n2Desc">サンドボックス階層、スラッシュコマンド、署名検証付きインストールの完全ガイドをご覧ください。</p>
+            <span class="portal-link" data-i18n="har.n2Link">ドキュメントを開く →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <a href="/ja/" class="brand">
+          <img class="brand-icon brand-mark-dark" src="/assets/reeve-mark-dark.png" alt="Reeve" width="20" height="20" />
+          <img class="brand-icon brand-mark-light" src="/assets/reeve-mark-light.png" alt="Reeve" width="20" height="20" />
+          <span>Reeve</span>
+        </a>
+        <span>·</span>
+        <a href="https://usereeve.si" class="mono">usereeve.si</a>
+        <span>·</span>
+        <span>© 2026 Reeve</span>
+      </div>
+      <div class="footer-links">
+        <a href="/ja/" data-i18n="nav.home">ホーム</a>
+        <a href="/ja/plugins" data-i18n="nav.plugins">プラグイン</a>
+        <a href="/ja/docs" data-i18n="nav.docs">ドキュメント</a>
+        <a href="/ja/download" data-i18n="nav.download">ダウンロード</a>
+        <a href="https://github.com/MokitaStark/reeve-releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">GitHub Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/locales/ja.js?v=20261202-3"></script>
+  <script src="/app.js?v=20261202-3"></script>
+</body>
+</html>

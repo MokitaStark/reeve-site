@@ -8,6 +8,15 @@
   <link rel="canonical" href="https://usereeve.si/zh/plugins" />
   <link rel="alternate" hreflang="en" href="https://usereeve.si/plugins" />
   <link rel="alternate" hreflang="zh-Hans" href="https://usereeve.si/zh/plugins" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://usereeve.si/zh-tw/plugins" />
+  <link rel="alternate" hreflang="ja" href="https://usereeve.si/ja/plugins" />
+  <link rel="alternate" hreflang="ko" href="https://usereeve.si/ko/plugins" />
+  <link rel="alternate" hreflang="de" href="https://usereeve.si/de/plugins" />
+  <link rel="alternate" hreflang="fr" href="https://usereeve.si/fr/plugins" />
+  <link rel="alternate" hreflang="es" href="https://usereeve.si/es/plugins" />
+  <link rel="alternate" hreflang="pt" href="https://usereeve.si/pt/plugins" />
+  <link rel="alternate" hreflang="it" href="https://usereeve.si/it/plugins" />
+  <link rel="alternate" hreflang="ru" href="https://usereeve.si/ru/plugins" />
   <link rel="alternate" hreflang="x-default" href="https://usereeve.si/plugins" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Reeve" />
@@ -16,13 +25,12 @@
   <meta property="og:description" content="探索 Reeve 原生声明式插件生态：85 款官方内置插件与主题、22 款统一 OAuth/CLI 授权、npm: 包兼容与构建审批、reeve plugin CLI、权限预审批与 SHA-256 校验、双语预览画廊与 7 大原生插槽。" />
   <meta property="og:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
   <meta property="og:locale" content="zh_CN" />
-  <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="插件生态与原生插槽 — Reeve" />
   <meta name="twitter:description" content="探索 Reeve 原生声明式插件生态：85 款官方内置插件与主题、22 款统一 OAuth/CLI 授权、npm: 包兼容与构建审批、reeve plugin CLI、权限预审批与 SHA-256 校验、双语预览画廊与 7 大原生插槽。" />
   <meta name="twitter:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261201-7" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-3" />
 </head>
 <body data-page="plugins">
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -53,12 +61,30 @@
           <a class="icon-btn" href="https://github.com/MokitaStark/reeve-plugins" target="_blank" rel="noopener noreferrer" aria-label="Official Plugins Repository" title="MokitaStark/reeve-plugins">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
           </a>
-          <button class="icon-btn" id="langToggle" type="button" aria-label="Switch to English">EN</button>
+          <div class="lang-menu-wrap" id="langMenuWrap">
+            <button class="icon-btn lang-trigger-btn" id="langToggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Language: 简体中文" title="简体中文">
+              <span>简体</span>
+              <svg class="lang-trigger-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+            </button>
+            <div class="lang-popover" id="langPopover" role="menu" hidden>
+              <a href="/plugins" class="lang-option" data-switch-locale="en" hreflang="en" lang="en" role="menuitem"><span>English</span><span class="lang-option-code">EN</span></a>
+              <a href="/zh/plugins" class="lang-option is-active" data-switch-locale="zh" hreflang="zh-Hans" lang="zh-Hans" role="menuitem"><span>简体中文</span><span class="lang-option-code">简体<span>✓</span></span></a>
+              <a href="/zh-tw/plugins" class="lang-option" data-switch-locale="zh-tw" hreflang="zh-Hant" lang="zh-Hant" role="menuitem"><span>繁體中文</span><span class="lang-option-code">繁體</span></a>
+              <a href="/ja/plugins" class="lang-option" data-switch-locale="ja" hreflang="ja" lang="ja" role="menuitem"><span>日本語</span><span class="lang-option-code">日本語</span></a>
+              <a href="/ko/plugins" class="lang-option" data-switch-locale="ko" hreflang="ko" lang="ko" role="menuitem"><span>한국어</span><span class="lang-option-code">한국어</span></a>
+              <a href="/de/plugins" class="lang-option" data-switch-locale="de" hreflang="de" lang="de" role="menuitem"><span>Deutsch</span><span class="lang-option-code">DE</span></a>
+              <a href="/fr/plugins" class="lang-option" data-switch-locale="fr" hreflang="fr" lang="fr" role="menuitem"><span>Français</span><span class="lang-option-code">FR</span></a>
+              <a href="/es/plugins" class="lang-option" data-switch-locale="es" hreflang="es" lang="es" role="menuitem"><span>Español</span><span class="lang-option-code">ES</span></a>
+              <a href="/pt/plugins" class="lang-option" data-switch-locale="pt" hreflang="pt" lang="pt" role="menuitem"><span>Português</span><span class="lang-option-code">PT</span></a>
+              <a href="/it/plugins" class="lang-option" data-switch-locale="it" hreflang="it" lang="it" role="menuitem"><span>Italiano</span><span class="lang-option-code">IT</span></a>
+              <a href="/ru/plugins" class="lang-option" data-switch-locale="ru" hreflang="ru" lang="ru" role="menuitem"><span>Русский</span><span class="lang-option-code">RU</span></a>
+            </div>
+          </div>
           <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Theme">
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <a class="btn btn-primary btn-sm" href="/zh/download" data-i18n="nav.cta">下载 v0.1.030</a>
+          <a class="btn btn-primary btn-sm" href="/zh/download" data-i18n="nav.cta">下载 v0.1.031</a>
           <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
@@ -410,7 +436,7 @@
 
                 <!-- Top-left Chronological Date & Version HUD -->
                 <div class="contrib-hud-tl">
-                  <div id="contribHudDate" class="contrib-hud-date tabular">2026年11月16日</div>
+                  <div id="contribHudDate" class="contrib-hud-date tabular">2026年12月1日</div>
                   <div id="contribHudVer" class="contrib-hud-ver mono">v0.1.030</div>
                 </div>
 
@@ -479,8 +505,8 @@
     </div>
   </footer>
 
-  <script src="/i18n-data.js?v=20261201-7"></script>
-  <script src="/plugins-data.js?v=20261201-7"></script>
-  <script src="/app.js?v=20261201-7"></script>
+  <script src="/locales/zh.js?v=20261202-3"></script>
+  <script src="/plugins-data.js?v=20261202-3"></script>
+  <script src="/app.js?v=20261202-3"></script>
 </body>
 </html>

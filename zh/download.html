@@ -4,25 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>下载与版本发布 — Reeve</title>
-  <meta name="description" content="下载 Reeve v0.1.030 官方 Ed25519 签名桌面客户端（macOS Apple Silicon、Windows x64/ARM64、Linux x86_64），获取一键验签安装脚本与近期版本更新日志。" />
+  <meta name="description" content="下载 Reeve v0.1.031 官方 Ed25519 签名桌面客户端（macOS Apple Silicon、Windows x64/ARM64、Linux x86_64），获取一键验签安装脚本与近期版本更新日志。" />
   <link rel="canonical" href="https://usereeve.si/zh/download" />
   <link rel="alternate" hreflang="en" href="https://usereeve.si/download" />
   <link rel="alternate" hreflang="zh-Hans" href="https://usereeve.si/zh/download" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://usereeve.si/zh-tw/download" />
+  <link rel="alternate" hreflang="ja" href="https://usereeve.si/ja/download" />
+  <link rel="alternate" hreflang="ko" href="https://usereeve.si/ko/download" />
+  <link rel="alternate" hreflang="de" href="https://usereeve.si/de/download" />
+  <link rel="alternate" hreflang="fr" href="https://usereeve.si/fr/download" />
+  <link rel="alternate" hreflang="es" href="https://usereeve.si/es/download" />
+  <link rel="alternate" hreflang="pt" href="https://usereeve.si/pt/download" />
+  <link rel="alternate" hreflang="it" href="https://usereeve.si/it/download" />
+  <link rel="alternate" hreflang="ru" href="https://usereeve.si/ru/download" />
   <link rel="alternate" hreflang="x-default" href="https://usereeve.si/download" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Reeve" />
   <meta property="og:url" content="https://usereeve.si/zh/download" />
   <meta property="og:title" content="下载与版本发布 — Reeve" />
-  <meta property="og:description" content="下载 Reeve v0.1.030 官方 Ed25519 签名桌面客户端（macOS Apple Silicon、Windows x64/ARM64、Linux x86_64），获取一键验签安装脚本与近期版本更新日志。" />
+  <meta property="og:description" content="下载 Reeve v0.1.031 官方 Ed25519 签名桌面客户端（macOS Apple Silicon、Windows x64/ARM64、Linux x86_64），获取一键验签安装脚本与近期版本更新日志。" />
   <meta property="og:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
   <meta property="og:locale" content="zh_CN" />
-  <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="下载与版本发布 — Reeve" />
-  <meta name="twitter:description" content="下载 Reeve v0.1.030 官方 Ed25519 签名桌面客户端（macOS Apple Silicon、Windows x64/ARM64、Linux x86_64），获取一键验签安装脚本与近期版本更新日志。" />
+  <meta name="twitter:description" content="下载 Reeve v0.1.031 官方 Ed25519 签名桌面客户端（macOS Apple Silicon、Windows x64/ARM64、Linux x86_64），获取一键验签安装脚本与近期版本更新日志。" />
   <meta name="twitter:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261201-7" />
+  <link rel="stylesheet" href="/styles.css?v=20261202-3" />
 </head>
 <body data-page="download">
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -53,7 +61,25 @@
           <a class="icon-btn" href="https://github.com/MokitaStark/reeve-releases/releases/latest" target="_blank" rel="noopener noreferrer" aria-label="GitHub Releases">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
           </a>
-          <button class="icon-btn" id="langToggle" type="button" aria-label="Switch to English">EN</button>
+          <div class="lang-menu-wrap" id="langMenuWrap">
+            <button class="icon-btn lang-trigger-btn" id="langToggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Language: 简体中文" title="简体中文">
+              <span>简体</span>
+              <svg class="lang-trigger-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+            </button>
+            <div class="lang-popover" id="langPopover" role="menu" hidden>
+              <a href="/download" class="lang-option" data-switch-locale="en" hreflang="en" lang="en" role="menuitem"><span>English</span><span class="lang-option-code">EN</span></a>
+              <a href="/zh/download" class="lang-option is-active" data-switch-locale="zh" hreflang="zh-Hans" lang="zh-Hans" role="menuitem"><span>简体中文</span><span class="lang-option-code">简体<span>✓</span></span></a>
+              <a href="/zh-tw/download" class="lang-option" data-switch-locale="zh-tw" hreflang="zh-Hant" lang="zh-Hant" role="menuitem"><span>繁體中文</span><span class="lang-option-code">繁體</span></a>
+              <a href="/ja/download" class="lang-option" data-switch-locale="ja" hreflang="ja" lang="ja" role="menuitem"><span>日本語</span><span class="lang-option-code">日本語</span></a>
+              <a href="/ko/download" class="lang-option" data-switch-locale="ko" hreflang="ko" lang="ko" role="menuitem"><span>한국어</span><span class="lang-option-code">한국어</span></a>
+              <a href="/de/download" class="lang-option" data-switch-locale="de" hreflang="de" lang="de" role="menuitem"><span>Deutsch</span><span class="lang-option-code">DE</span></a>
+              <a href="/fr/download" class="lang-option" data-switch-locale="fr" hreflang="fr" lang="fr" role="menuitem"><span>Français</span><span class="lang-option-code">FR</span></a>
+              <a href="/es/download" class="lang-option" data-switch-locale="es" hreflang="es" lang="es" role="menuitem"><span>Español</span><span class="lang-option-code">ES</span></a>
+              <a href="/pt/download" class="lang-option" data-switch-locale="pt" hreflang="pt" lang="pt" role="menuitem"><span>Português</span><span class="lang-option-code">PT</span></a>
+              <a href="/it/download" class="lang-option" data-switch-locale="it" hreflang="it" lang="it" role="menuitem"><span>Italiano</span><span class="lang-option-code">IT</span></a>
+              <a href="/ru/download" class="lang-option" data-switch-locale="ru" hreflang="ru" lang="ru" role="menuitem"><span>Русский</span><span class="lang-option-code">RU</span></a>
+            </div>
+          </div>
           <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Theme">
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -108,7 +134,7 @@
             </div>
 
             <div style="text-align:center; margin:36px 0 18px;">
-              <h2 class="section-title" style="font-size:24px;" data-i18n="dl.m2Title">方式二：直接下载官方签名安装包（v0.1.030）</h2>
+              <h2 class="section-title" style="font-size:24px;" data-i18n="dl.m2Title">方式二：直接下载官方签名安装包（v0.1.031）</h2>
             </div>
 
             <div class="platform-grid">
@@ -174,65 +200,28 @@
       </div>
     </section>
 
-    <!-- Recent Release Milestones -->
+    <!-- Release Highlights (Live Synced from GitHub MokitaStark/reeve-releases) -->
     <section class="section section-bordered">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">RELEASE HIGHLIGHTS</span>
-          <h2 class="section-title" data-i18n="dl.relTitle">近期核心版本演进</h2>
-          <p class="section-desc" data-i18n="dl.relDesc">摘录自官方仓库真实更新记录，点击下方可查阅完整版本日志。</p>
+        <div class="release-head-row reveal">
+          <div class="section-head" style="margin-bottom:0;">
+            <span class="eyebrow">RELEASE HIGHLIGHTS · LIVE FROM GITHUB</span>
+            <h2 class="section-title" data-i18n="dl.relTitle">近期核心版本演进</h2>
+            <p class="section-desc" data-i18n="dl.relDesc">摘录自官方仓库真实更新记录，点击下方可查阅完整版本日志。</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="https://github.com/MokitaStark/reeve-releases/releases" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="footer.releases">GitHub Releases</a>
+            <a href="https://github.com/MokitaStark/reeve-releases/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="footer.changelog">完整更新日志</a>
+          </div>
         </div>
 
-        <div class="release-list reveal" data-active-lang-block="zh">
-          <article class="release-entry">
-            <div>
-              <div class="release-ver">v0.1.027</div>
-            </div>
-            <div>
-              <h3>独立全屏「扩展」工作区、动态画布壁纸库与双向轮次分页加固</h3>
-              <ul>
-                <li>新增独立全屏「扩展」工作区（插件 / Skills / MCP 三段式管理与双栏详情），完全解耦独立「用量统计」弹窗。</li>
-                <li>完善「动态画布」壁纸皮肤、主题切换涟漪开关与 <code>wallpaper-engine</code> v1.1.0；解耦 macOS 状态栏快捕与主窗口全局快捷键。</li>
-                <li>后端消息分页新增 <code>after / around / align=turn</code> 双向轮次对齐窗口，全面接通运行期间「排队 / 引导」后续消息策略。</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="release-entry">
-            <div><div class="release-ver">v0.1.025</div></div>
-            <div>
-              <h3>插件检查更新与就地升级、对话流双层流式缓存</h3>
-              <ul>
-                <li>插件管理新增并发「检查更新」与就地升级入口，重构详情面板按卡片分组展示工具、只读徽章、托管 MCP 与中文权限。</li>
-                <li>对话流拆分为历史稳定基础层与尾部 live 增量修补层，消除流式输出期间的历史全量重建。</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="release-entry">
-            <div><div class="release-ver">v0.1.020</div></div>
-            <div>
-              <h3>渲染性能与流畅度优化、全局自由智能体与多会话并发调度引擎</h3>
-              <ul>
-                <li>无壁纸默认态关闭离屏 Backdrop Blur、引入无锁原子主题快槽与稳态布局缓存，实测帧构建耗时 <code>&lt; 1ms</code>。</li>
-                <li>后端升级为多会话并发调度（<code>workersWG</code> + <code>effectLock</code> 读写锁 + 单轮只读并行批处理 + 畸形工具调用自动纠偏）。</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="release-entry">
-            <div><div class="release-ver">v0.1.015</div></div>
-            <div>
-              <h3>Agent Harness 生产级十项补强、模型编排器、Grill Me 与 A2UI</h3>
-              <ul>
-                <li>全栈落地 OS 级执行沙箱（macOS Seatbelt / Linux <code>bwrap</code>+Landlock）、异步后台命令持久化、冷启动工具减负与按词激活、生产级 LSP 与跨语言 AST-Grep。</li>
-                <li>新增子智能体异步续接、11 事件 Hooks、18 工具对外 MCP Server、W3C Span 追踪、<code>reeve eval</code> 基准评测、<code>plan → execute → test</code> 模型编排器与 <code>/grill-me</code>。</li>
-              </ul>
-            </div>
-          </article>
+        <div class="release-list reveal" id="liveReleaseList" aria-live="polite">
+          <div class="release-loading" data-i18n="dl.relLoading">正在从 GitHub 实时同步最新更新日志（MokitaStark/reeve-releases）…</div>
         </div>
 
-        
+        <div class="release-more-wrap" id="liveReleaseMoreWrap" hidden>
+          <button type="button" class="btn btn-secondary btn-sm" id="liveReleaseToggleBtn"></button>
+        </div>
       </div>
     </section>
   </main>
@@ -260,7 +249,7 @@
     </div>
   </footer>
 
-  <script src="/i18n-data.js?v=20261201-7"></script>
-  <script src="/app.js?v=20261201-7"></script>
+  <script src="/locales/zh.js?v=20261202-3"></script>
+  <script src="/app.js?v=20261202-3"></script>
 </body>
 </html>

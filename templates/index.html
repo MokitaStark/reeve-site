@@ -218,20 +218,60 @@
       </div>
     </section>
 
-    <!-- Bring Your Own Agent / Model Strip -->
+    <!-- Bring Your Own Agent / Model Strip (usemagpie.ai-inspired icon wall) -->
     <section class="compat-strip" aria-label="Supported Models and Agent CLIs">
       <div class="container">
         <p class="compat-heading" data-i18n="compat.heading">自带模型 API Key 与本机 CLI 订阅，零厂商锁定 — 云端模型与本地 ACP 智能体在同一项目同权协同</p>
-        <div class="compat-groups">
-          <span class="compat-item"><strong>Anthropic</strong> Claude</span>
-          <span class="compat-item"><strong>OpenAI</strong> &amp; Codex</span>
-          <span class="compat-item"><strong>Google</strong> Gemini</span>
-          <span class="compat-item"><strong>DeepSeek</strong></span>
-          <span class="compat-item"><strong>Claude Code</strong> (ACP)</span>
-          <span class="compat-item"><strong>Gemini CLI</strong> (ACP)</span>
-          <span class="compat-item"><strong>Aider · OpenCode · Goose</strong></span>
-          <span class="compat-item"><strong>Bidirectional MCP</strong></span>
-          <span class="compat-item"><strong>Custom Gateway</strong></span>
+
+        <div class="compat-group-block">
+          <p class="compat-eyebrow" data-i18n="compat.modelsLabel">支持的模型提供商</p>
+          <ul class="compat-icon-list">
+            <li class="compat-brand"><img class="compat-icon" src="./assets/models/anthropic.svg" alt="Claude" width="22" height="22" loading="lazy" /><span>Claude</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="./assets/models/openai.svg" alt="OpenAI" width="22" height="22" loading="lazy" /><span>OpenAI</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="./assets/models/gemini.svg" alt="Gemini" width="22" height="22" loading="lazy" /><span>Gemini</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="./assets/models/deepseek.svg" alt="DeepSeek" width="22" height="22" loading="lazy" /><span>DeepSeek</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="./assets/models/qwen.svg" alt="Qwen" width="22" height="22" loading="lazy" /><span>Qwen</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="./assets/models/kimi.svg" alt="Kimi" width="22" height="22" loading="lazy" /><span>Kimi</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="./assets/models/zhipu.svg" alt="GLM / Z.AI" width="22" height="22" loading="lazy" /><span>GLM / Z.AI</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="./assets/models/minimax.svg" alt="MiniMax" width="22" height="22" loading="lazy" /><span>MiniMax</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="./assets/models/siliconflow.svg" alt="SiliconFlow" width="22" height="22" loading="lazy" /><span>SiliconFlow</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="./assets/models/openrouter.svg" alt="OpenRouter" width="22" height="22" loading="lazy" /><span>OpenRouter</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="./assets/models/ollama.svg" alt="Ollama" width="22" height="22" loading="lazy" /><span>Ollama</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="./assets/models/gateway.svg" alt="OpenAI-Compatible" width="22" height="22" loading="lazy" /><span data-i18n="compat.customGateway">OpenAI-Compatible</span></li>
+          </ul>
+        </div>
+
+        <div class="compat-group-block">
+          <p class="compat-eyebrow" data-i18n="compat.agentsLabel">纳管的本机 Agent CLI（ACP）</p>
+          <ul class="compat-icon-list">
+            <li class="compat-brand"><img class="compat-icon" src="./assets/agents/claudecode.svg" alt="Claude Code" width="22" height="22" loading="lazy" /><span>Claude Code</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="./assets/agents/codex.svg" alt="Codex" width="22" height="22" loading="lazy" /><span>Codex</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="./assets/agents/geminicli.svg" alt="Gemini CLI" width="22" height="22" loading="lazy" /><span>Gemini CLI</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="./assets/agents/antigravity.svg" alt="Antigravity" width="22" height="22" loading="lazy" /><span>Antigravity</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="./assets/agents/cursor.svg" alt="Cursor" width="22" height="22" loading="lazy" /><span>Cursor</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="./assets/agents/opencode.svg" alt="OpenCode" width="22" height="22" loading="lazy" /><span>OpenCode</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="./assets/agents/qwen.svg" alt="Qwen Code" width="22" height="22" loading="lazy" /><span>Qwen Code</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="./assets/agents/goose.svg" alt="Goose" width="22" height="22" loading="lazy" /><span>Goose</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="./assets/agents/aider.png" alt="Aider" width="22" height="22" loading="lazy" /><span>Aider</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="./assets/agents/copilot.svg" alt="Copilot" width="22" height="22" loading="lazy" /><span>Copilot</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="./assets/agents/cline.svg" alt="Cline" width="22" height="22" loading="lazy" /><span>Cline</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="./assets/agents/kimi.svg" alt="Kimi Code" width="22" height="22" loading="lazy" /><span>Kimi Code</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="./assets/agents/glm.svg" alt="GLM Agent" width="22" height="22" loading="lazy" /><span>GLM Agent</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="./assets/agents/minimax.svg" alt="MiniMax Code" width="22" height="22" loading="lazy" /><span>MiniMax Code</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="./assets/agents/codebuddy.svg" alt="CodeBuddy" width="22" height="22" loading="lazy" /><span>CodeBuddy</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="./assets/agents/qoder.svg" alt="Qoder CLI" width="22" height="22" loading="lazy" /><span>Qoder CLI</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="./assets/agents/iflow.png" alt="iFlow CLI" width="22" height="22" loading="lazy" /><span>iFlow CLI</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="./assets/agents/trae.svg" alt="Trae CLI" width="22" height="22" loading="lazy" /><span>Trae CLI</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="./assets/agents/dimcode.svg" alt="DimCode" width="22" height="22" loading="lazy" /><span>DimCode</span></li>
+          </ul>
+        </div>
+
+        <div class="compat-callout-wrap">
+          <a href="./docs.html#magpie" class="compat-callout">
+            <span class="compat-callout-tag">MAGPIE PLUGIN</span>
+            <span class="compat-callout-text" data-i18n="compat.magpieCallout">使用官方插件 magpie-agent-reeve，一条命令在 Magpie 本地网关中接管 Reeve 模型路由与用量</span>
+            <span class="compat-callout-cta" data-i18n="compat.magpieCta">快速接入指南 →</span>
+          </a>
         </div>
       </div>
     </section>
