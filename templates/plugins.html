@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>插件生态与原生插槽 — Reeve</title>
-  <meta name="description" content="探索 Reeve 原生声明式插件生态：85 款官方内置工具插件与液态玻璃主题、7 大原生界面插件槽协议、/create 对话创造模式与官方插件开发 AI 技能包（Skills）。" />
+  <meta name="description" content="探索 Reeve 原生声明式插件生态：86 款官方内置工具/连接器与 6 套 20 令牌液态玻璃主题、Worker OS 强沙箱、23 款统一 OAuth/CLI 授权、7 大原生界面插槽、/create 四类型生成与 reeve plugin CLI。" />
   <link rel="canonical" href="https://usereeve.si/plugins.html" />
   <link rel="icon" type="image/png" href="./assets/favicon.png" />
   <link rel="stylesheet" href="./styles.css?v=20261201-5" />
@@ -22,7 +22,7 @@
           <img class="brand-icon brand-mark-dark" src="./assets/reeve-mark-dark.png" alt="Reeve" width="24" height="24" />
           <img class="brand-icon brand-mark-light" src="./assets/reeve-mark-light.png" alt="Reeve" width="24" height="24" />
           <span>Reeve</span>
-          <span class="version-chip">v0.1.030</span>
+          <span class="version-chip">v0.1.050</span>
         </a>
 
         <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
@@ -43,7 +43,7 @@
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <a class="btn btn-primary btn-sm" href="./download.html" data-i18n="nav.cta">下载 v0.1.030</a>
+          <a class="btn btn-primary btn-sm" href="./download.html" data-i18n="nav.cta">下载 v0.1.050</a>
           <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
@@ -58,13 +58,13 @@
       <div class="container">
         <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap;">
           <div class="subpage-hero-inner">
-            <span class="eyebrow">OFFICIAL PLUGIN ECOSYSTEM · CONTRACT V1 · NPM COMPATIBLE</span>
+            <span class="eyebrow">OFFICIAL PLUGIN ECOSYSTEM · OS SANDBOX · CONTRACT V1</span>
             <h1 class="subpage-title">
               <span class="hero-title-main" data-i18n="plg.title1">零 WebView 原生插件生态，</span><br />
-              <span class="hero-title-muted" data-i18n="plg.title2">85 款官方扩展、统一授权与 npm 兼容。</span>
+              <span class="hero-title-muted" data-i18n="plg.title2">86 款官方扩展、OS 强沙箱与统一授权。</span>
             </h1>
             <p class="subpage-desc" data-i18n-html="plg.desc">
-              每个插件运行在独立的 JSON-Line 子进程中，返回声明式原生 UI 节点树直连 Reeve 桌面端。<strong>85 款官方插件保持零 <code>node_modules</code> 极速离线</strong>，同时第三方生态全面兼容 <strong><code>npm:</code> 包安装与构建脚本审批</strong>，配备统一 OAuth/CLI 授权保险箱、权限风险预审批与 SHA-256 验签、原子回滚、双语预览画廊与 <code>reeve plugin</code> 官方 CLI。
+              每个 Worker 插件运行在受 <strong>OS 级沙箱强制隔离</strong> 的 JSON-Line 子进程中，返回声明式原生 UI 节点树直连 Reeve 桌面端。<strong>86 款官方插件保持零 <code>node_modules</code> 极速离线</strong>，第三方全面兼容 <strong><code>npm:</code> 包安装与构建审批</strong>，配备统一 OAuth/CLI 授权保险箱、权限预审批与 SHA-256 防 TOCTOU 锁定、原子回滚及 <code>/create</code> 四类插件一键生成。
             </p>
           </div>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -75,7 +75,7 @@
       </div>
     </section>
 
-    <!-- Official 85 Extensions Searchable Catalog -->
+    <!-- Official 86 Extensions Searchable Catalog -->
     <section class="section">
       <div class="container">
         <div class="section-head" style="margin-bottom:24px;">
@@ -87,27 +87,27 @@
         </div>
 
         <div class="new-plugins-strip reveal">
-          <article class="new-plugin-spotlight" data-open-plugin="design-engineer-kit" tabindex="0" role="button" aria-label="Design Engineer Kit">
+          <article class="new-plugin-spotlight" data-open-plugin="aide-connectors" tabindex="0" role="button" aria-label="Aide Connectors">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
               <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-                <div class="plugin-icon-box"><img src="./assets/plugin-icons/design-engineer-kit.svg" alt="Design Engineer Kit" /></div>
-                <span class="mono" style="font-size:11px; color:var(--accent); overflow:hidden; text-overflow:ellipsis;">design-engineer-kit</span>
+                <div class="plugin-icon-box"><img src="./assets/plugin-icons/aide-connectors.svg" alt="Aide Connectors" /></div>
+                <span class="mono" style="font-size:11px; color:var(--accent); overflow:hidden; text-overflow:ellipsis;">aide-connectors</span>
               </div>
-              <span class="tag tag-green">config</span>
+              <span class="tag tag-green">NEW · M4</span>
             </div>
             <div data-lang-block="zh">
-              <h3>设计工程规范套件</h3>
-              <p>零进程开销纯声明式套件，内置 Design DNA 初始化、UI 质感打磨、WCAG 无障碍修复与多视角 UX 评审 4 套 Skills + 输入框快捷条。</p>
+              <h3>Aide 个人连接器套件</h3>
+              <p>原生解析 RSS/Atom 与 RFC 5545 日历 ICS、支持 Telegram 机器人推送及 GitHub/CI、Slack、飞书签名 Webhook 验签，让 Cloud Aide 主动串联外部信息流。</p>
             </div>
             <div data-lang-block="en" hidden>
-              <h3>Design Engineer Kit</h3>
-              <p>Zero-overhead declarative kit bundling 4 Skills (Design DNA, UI polish, WCAG a11y, UX critique) plus composer dock shortcuts.</p>
+              <h3>Aide Personal Connectors</h3>
+              <p>Native RSS/Atom &amp; RFC 5545 ICS parsers, encrypted Telegram Bot delivery, and HMAC webhook verification for GitHub/CI, Slack, and Feishu.</p>
             </div>
             <div class="plugin-card-footer">
-              <span class="mono">4 skills · 2 slots</span>
+              <span class="mono">4 tools · auth vault</span>
               <div class="plugin-card-actions">
                 <span class="plugin-card-more" data-i18n="plg.viewDetail">详情</span>
-                <button type="button" class="plugin-install-mini" data-install-plugin="design-engineer-kit" data-i18n="plg.install">安装</button>
+                <button type="button" class="plugin-install-mini" data-install-plugin="aide-connectors" data-i18n="plg.install">安装</button>
               </div>
             </div>
           </article>
@@ -190,19 +190,19 @@
 
         <div class="section-head" style="margin-bottom:28px;">
           <span class="eyebrow">OFFICIAL REGISTRY</span>
-          <h2 class="section-title" data-i18n="plg.catTitle">全部 85 款官方内置插件与主题</h2>
+          <h2 class="section-title" data-i18n="plg.catTitle">全部 86 款官方内置插件与主题</h2>
           <p class="section-desc" data-i18n="plg.catDesc">
-            数据同步自 Reeve 官方插件目录，涵盖 79 款自带原生右侧诊断面板、规范套件与矢量图标的官方插件及 6 套双模式液态玻璃渐变主题。点击任意应用卡片可查看完整详情。
+            数据同步自 Reeve 官方插件目录，涵盖 80 款自带原生右侧诊断面板、连接器与矢量图标的官方插件及 6 套双模式液态玻璃渐变主题。点击任意应用卡片可查看完整详情。
           </p>
         </div>
 
         <div class="catalog-toolbar">
           <div class="search-input-wrap">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input id="pluginSearchInput" class="search-input" type="search" data-i18n-placeholder="plg.searchPh" placeholder="搜索插件名称、ID、工具名、授权方式或能力（如 cloudflare、oauth、wrangler、arch-lens、a2ui）…" aria-label="Search plugins" />
+            <input id="pluginSearchInput" class="search-input" type="search" data-i18n-placeholder="plg.searchPh" placeholder="搜索插件名称、ID、工具名、授权方式或能力（如 aide-connectors、cloudflare、oauth、arch-lens）…" aria-label="Search plugins" />
           </div>
           <div class="plugin-quick-filters" id="pluginQuickFilters" aria-label="Capability Filters"></div>
-          <span class="catalog-count tabular" id="pluginMatchCount">85 / 85</span>
+          <span class="catalog-count tabular" id="pluginMatchCount">86 / 86</span>
         </div>
 
         <div class="plugin-filter-bar" id="pluginCategoryBar" role="tablist" aria-label="Plugin Categories"></div>
@@ -231,9 +231,9 @@
               </div>
               <h3 class="cell-title" style="font-size:16.5px;">安全契约、统一授权与原子回滚</h3>
               <ul class="spec-list" style="margin:0;">
-                <li><span class="spec-check">✓</span><span><strong>平台统一授权保险箱</strong>：22 款官方云/协作插件支持 OAuth 2.0 PKCE 浏览器一键登录、9 种受控 CLI 本机会话复用与加密凭据注入，零明文密钥落盘。</span></li>
-                <li><span class="spec-check">✓</span><span><strong>安装前权限预审批 &amp; SHA-256</strong>：按低/中/高三级风险弹窗审批权限，所有市场包强校验 UTF-8 确定性 <code>SHA-256</code> 摘要与 <code>contractVersion: 1</code> 门禁。</span></li>
-                <li><span class="spec-check">✓</span><span><strong>声明式表单配置与原子回滚</strong>：<code>configSchema</code> 自动渲染原生配置项；每次升级保留备份快照，支持一键原子回滚并复核权限变化。</span></li>
+                <li><span class="spec-check">✓</span><span><strong>Worker 插件 OS 级强沙箱</strong>：<code>spawnWorkerPlugin</code> 按声明权限映射 macOS Seatbelt / Linux <code>bwrap</code>+Landlock / Windows 受控隔离，运行时硬拦截越权文件与外联访问。</span></li>
+                <li><span class="spec-check">✓</span><span><strong>平台统一授权保险箱</strong>：23 款官方云/连接器插件支持 OAuth 2.0 PKCE 浏览器一键登录、9 种受控 CLI 本机会话复用与加密凭据注入，零明文密钥落盘。</span></li>
+                <li><span class="spec-check">✓</span><span><strong>安装前审批、防 TOCTOU &amp; 原子回滚</strong>：结构化风险审批卡校验 UTF-8 确定性 <code>SHA-256</code> 摘要并防安装期篡改，升级自动保留快照支持一键回滚。</span></li>
               </ul>
             </div>
           </div>
@@ -246,7 +246,7 @@
               </div>
               <h3 class="cell-title" style="font-size:16.5px;">npm 包兼容与官方 CLI 工程流</h3>
               <ul class="spec-list" style="margin:0;">
-                <li><span class="spec-check">✓</span><span><strong><code>npm:</code> 安装与供应链隔离</strong>：85 款官方插件坚持零 <code>node_modules</code> 离线极速启动；第三方插件兼容 <code>npm:</code> 安装，顶层 <code>preinstall/postinstall</code> 需显式审批，传递依赖默认 <code>--ignore-scripts</code>。</span></li>
+                <li><span class="spec-check">✓</span><span><strong><code>npm:</code> 安装与供应链隔离</strong>：86 款官方插件坚持零 <code>node_modules</code> 离线极速启动；第三方插件兼容 <code>npm:</code> 安装，顶层 <code>preinstall/postinstall</code> 需显式审批，传递依赖默认 <code>--ignore-scripts</code>。</span></li>
                 <li><span class="spec-check">✓</span><span><strong><code>reeve plugin</code> 官方 CLI</strong>：内置 <code>create</code>（5 套零依赖脚手架含 <code>config-starter</code>）、<code>dev</code>（DevLink 源码监听热重载）、<code>verify</code>、<code>logs --follow</code> 与 <code>pack</code>。</span></li>
                 <li><span class="spec-check">✓</span><span><strong>脱敏日志环 &amp; <code>@reeve/plugin-test</code></strong>：Worker 保留最近 200 条脱敏内存日志环，配套官方测试 SDK 支持 Mock 与真实子进程 IPC 离线单测。</span></li>
               </ul>
@@ -278,9 +278,9 @@
               </div>
               <h3 class="cell-title" style="font-size:16.5px;">Security Contract, Unified Auth &amp; Rollback</h3>
               <ul class="spec-list" style="margin:0;">
-                <li><span class="spec-check">✓</span><span><strong>Unified Credential Vault</strong>: 22 official cloud &amp; collaboration plugins support browser OAuth 2.0 PKCE, 9 allowlisted local CLI session probes, and encrypted token injection—zero plaintext secrets on disk.</span></li>
-                <li><span class="spec-check">✓</span><span><strong>Pre-Install Approval &amp; SHA-256</strong>: Low/Medium/High permission risk consent dialogs, deterministic UTF-8 <code>SHA-256</code> integrity checks, and strict <code>contractVersion: 1</code> gating.</span></li>
-                <li><span class="spec-check">✓</span><span><strong>Config Forms &amp; Atomic Rollback</strong>: Declarative <code>configSchema</code> renders native settings forms; upgrades snapshot the prior version for one-click atomic rollback with permission re-checks.</span></li>
+                <li><span class="spec-check">✓</span><span><strong>Worker Plugin OS Sandbox</strong>: <code>spawnWorkerPlugin</code> maps declared permissions directly into macOS Seatbelt, Linux <code>bwrap</code> + Landlock, and Windows isolation to block unauthorized disk/network access at runtime.</span></li>
+                <li><span class="spec-check">✓</span><span><strong>Unified Credential Vault</strong>: 23 official cloud &amp; connector plugins support browser OAuth 2.0 PKCE, 9 allowlisted local CLI probes, and encrypted token injection—zero plaintext secrets on disk.</span></li>
+                <li><span class="spec-check">✓</span><span><strong>Anti-TOCTOU Approval &amp; Atomic Rollback</strong>: Structured approval cards lock deterministic UTF-8 <code>SHA-256</code> digests before install; upgrades snapshot the prior version for one-click atomic rollback.</span></li>
               </ul>
             </div>
           </div>
@@ -293,7 +293,7 @@
               </div>
               <h3 class="cell-title" style="font-size:16.5px;">npm Compatibility &amp; Official CLI Workflow</h3>
               <ul class="spec-list" style="margin:0;">
-                <li><span class="spec-check">✓</span><span><strong><code>npm:</code> Packages &amp; Supply-Chain Isolation</strong>: All 85 official built-ins stay zero-<code>node_modules</code> offline; third-party plugins support <code>npm:</code> installs with explicit build-script approval and transitive <code>--ignore-scripts</code>.</span></li>
+                <li><span class="spec-check">✓</span><span><strong><code>npm:</code> Packages &amp; Supply-Chain Isolation</strong>: All 86 official built-ins stay zero-<code>node_modules</code> offline; third-party plugins support <code>npm:</code> installs with explicit build-script approval and transitive <code>--ignore-scripts</code>.</span></li>
                 <li><span class="spec-check">✓</span><span><strong><code>reeve plugin</code> Official CLI</strong>: Ships <code>create</code> (5 starter templates including zero-code <code>config-starter</code>), <code>dev</code> (DevLink watch hot-reload), <code>verify</code>, <code>logs --follow</code>, and <code>pack</code>.</span></li>
                 <li><span class="spec-check">✓</span><span><strong>Redacted Log Ring &amp; <code>@reeve/plugin-test</code></strong>: Each worker keeps a 200-entry redacted log ring; the official test SDK supports both mock contexts and real child-process IPC tests.</span></li>
               </ul>
@@ -392,7 +392,7 @@
                 <div class="slot-item">
                   <div>
                     <div class="slot-id">"theme" · 液态玻璃渐变主题</div>
-                    <div class="slot-desc">纯声明式 JSON 定义 <code>themes[].light / dark</code> 共 19 个色彩与氛围光晕令牌，在「设置 → 外观」一键导入热切换。</div>
+                    <div class="slot-desc">纯声明式 JSON 定义 <code>themes[].light / dark</code> 共 20 个色彩与氛围光晕令牌，在「设置 → 主题」一键导入热切换并同步至移动端。</div>
                   </div>
                 </div>
                 <div class="slot-item">
@@ -404,7 +404,7 @@
               </div>
 
               <div style="margin-top:auto; padding-top:12px; border-top:1px solid var(--hairline); font-size:13px; color:var(--text-secondary);">
-                <strong>零代码 <code>/create</code> 创造模式：</strong>在对话输入框输入 <code>/create</code>，直接描述你想要的插件，智能体会自动调用 <code>inspect_plugin_slots</code> 编写代码并通过 <code>slotVerification</code> 逐槽自检热挂载。
+                <strong>零代码 <code>/create</code> 四类创造模式：</strong>在对话输入框输入 <code>/create</code>，直接描述想要的工具、配置套件、主题或 GenUI 风格包，智能体自动调用 <code>scaffold_plugin</code> 生成并通过结构化审批卡与 SHA-256 锁定一键热挂载。
               </div>
             </div>
           </div>
@@ -473,7 +473,7 @@
                 <div class="slot-item">
                   <div>
                     <div class="slot-id">"theme" · Liquid Glass Gradient Theme</div>
-                    <div class="slot-desc">Declarative JSON defining 19 light/dark palette and ambient glow tokens under <code>themes[].light / dark</code> for instant hot-swapping.</div>
+                    <div class="slot-desc">Declarative JSON defining 20 light/dark palette and ambient glow tokens under <code>themes[].light / dark</code> for instant desktop + mobile hot-swapping.</div>
                   </div>
                 </div>
                 <div class="slot-item">
@@ -485,7 +485,7 @@
               </div>
 
               <div style="margin-top:auto; padding-top:12px; border-top:1px solid var(--hairline); font-size:13px; color:var(--text-secondary);">
-                <strong>Zero-code <code>/create</code> builder:</strong> Type <code>/create</code> and describe your plugin—the agent invokes <code>inspect_plugin_slots</code>, writes the code, runs <code>slotVerification</code>, and hot-mounts it immediately.
+                <strong>Zero-code <code>/create</code> 4-kind builder:</strong> Type <code>/create</code> to scaffold any <code>worker</code>, <code>config</code>, <code>theme</code>, or <code>genui-style</code> plugin via <code>scaffold_plugin</code>, verified through structured approval cards with SHA-256 anti-TOCTOU locking.
               </div>
             </div>
           </div>
@@ -547,15 +547,15 @@
 
                 <!-- Top-left Chronological Date & Version HUD -->
                 <div class="contrib-hud-tl">
-                  <div id="contribHudDate" class="contrib-hud-date tabular">2026年11月16日</div>
-                  <div id="contribHudVer" class="contrib-hud-ver mono">v0.1.030</div>
+                  <div id="contribHudDate" class="contrib-hud-date tabular">2026年12月6日</div>
+                  <div id="contribHudVer" class="contrib-hud-ver mono">v0.1.050</div>
                 </div>
 
                 <!-- Top-right Accumulated Count HUD -->
                 <div class="contrib-hud-tr tabular">
                   <span id="contribHudPeople">1 人</span>
                   <span class="contrib-hud-dot">·</span>
-                  <span id="contribHudPlugins">85 款插件</span>
+                  <span id="contribHudPlugins">86 款插件</span>
                 </div>
 
                 <!-- Bottom-left Live Chronological Contributor + Plugin Feed -->

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Reeve — 原生多代理工程工作台與 Agent Harness</title>
-  <meta name="description" content="Reeve 是內建於 Go 原生桌面應用程式中的生產級 Multi-Agent Harness 與個人工作台。支援 /orchestrator、/swarm Git Worktree 沙箱併發、即時協作黑板、OS 級執行隔離、ACP 納管本機 Agent CLI、Design Board 與 85 款官方原生外掛。" />
+  <meta name="description" content="Reeve 是橫跨 Go 原生桌面端、純 Go 原生行動端（iPhone Duo / iPadOS）與旗艦 CLI 的生產級 Multi-Agent Harness 與個人工作台。支援 Local × Cloud 雙態執行、分層 E2EE 同步、OS 級命令與 Worker 外掛強沙箱、20 款 ACP CLI、全螢幕 Design Studio 與 86 款官方擴充。" />
   <link rel="canonical" href="https://usereeve.si/zh-tw/" />
   <link rel="alternate" hreflang="en" href="https://usereeve.si/" />
   <link rel="alternate" hreflang="zh-Hans" href="https://usereeve.si/zh/" />
@@ -22,15 +22,15 @@
   <meta property="og:site_name" content="Reeve" />
   <meta property="og:url" content="https://usereeve.si/zh-tw/" />
   <meta property="og:title" content="Reeve — 原生多代理工程工作台與 Agent Harness" />
-  <meta property="og:description" content="Reeve 是內建於 Go 原生桌面應用程式中的生產級 Multi-Agent Harness 與個人工作台。支援 /orchestrator、/swarm Git Worktree 沙箱併發、即時協作黑板、OS 級執行隔離、ACP 納管本機 Agent CLI、Design Board 與 85 款官方原生外掛。" />
+  <meta property="og:description" content="Reeve 是橫跨 Go 原生桌面端、純 Go 原生行動端（iPhone Duo / iPadOS）與旗艦 CLI 的生產級 Multi-Agent Harness 與個人工作台。支援 Local × Cloud 雙態執行、分層 E2EE 同步、OS 級命令與 Worker 外掛強沙箱、20 款 ACP CLI、全螢幕 Design Studio 與 86 款官方擴充。" />
   <meta property="og:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
   <meta property="og:locale" content="zh_TW" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Reeve — 原生多代理工程工作台與 Agent Harness" />
-  <meta name="twitter:description" content="Reeve 是內建於 Go 原生桌面應用程式中的生產級 Multi-Agent Harness 與個人工作台。支援 /orchestrator、/swarm Git Worktree 沙箱併發、即時協作黑板、OS 級執行隔離、ACP 納管本機 Agent CLI、Design Board 與 85 款官方原生外掛。" />
+  <meta name="twitter:description" content="Reeve 是橫跨 Go 原生桌面端、純 Go 原生行動端（iPhone Duo / iPadOS）與旗艦 CLI 的生產級 Multi-Agent Harness 與個人工作台。支援 Local × Cloud 雙態執行、分層 E2EE 同步、OS 級命令與 Worker 外掛強沙箱、20 款 ACP CLI、全螢幕 Design Studio 與 86 款官方擴充。" />
   <meta name="twitter:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261202-3" />
+  <link rel="stylesheet" href="/styles.css?v=20261206-1" />
 </head>
 <body data-page="home">
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -45,7 +45,7 @@
           <img class="brand-icon brand-mark-dark" src="/assets/reeve-mark-dark.png" alt="Reeve" width="24" height="24" />
           <img class="brand-icon brand-mark-light" src="/assets/reeve-mark-light.png" alt="Reeve" width="24" height="24" />
           <span>Reeve</span>
-          <span class="version-chip">v0.1.030</span>
+          <span class="version-chip">v0.1.050</span>
         </a>
 
         <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
@@ -84,7 +84,7 @@
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <a class="btn btn-primary btn-sm" href="/zh-tw/download" data-i18n="nav.cta">下載 v0.1.031</a>
+          <a class="btn btn-primary btn-sm" href="/zh-tw/download" data-i18n="nav.cta">下載 v0.1.050</a>
           <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
@@ -100,7 +100,7 @@
         <div class="hero-header">
           <a href="/zh-tw/download" class="release-pill">
             <span class="release-pill-tag">NEW</span>
-            <span data-i18n="hero.badge">v0.1.031 · 全螢幕 Design Studio · 85 款官方擴充套件 · Production Agent Harness</span>
+            <span data-i18n="hero.badge">v0.1.050 · 桌面 / 原生行動 / 旗艦 CLI 三端協同 · Personal Cloud Node · 86 款官方擴充</span>
             <span aria-hidden="true">→</span>
           </a>
 
@@ -109,10 +109,10 @@
             <span class="hero-title-muted" data-i18n="hero.title2">工程與執行工作台。</span>
           </h1>
 
-          <p class="hero-subtitle" data-i18n="hero.subtitle">不只是簡單的多模型聊天外殼，而是內建在 Go 原生桌面環境中的生產級 Agent Harness。在同一工作區編排雲端模型與本機 Agent CLI，讓多個代理在隔離的 Git Worktree 與 OS 級沙箱中平行編碼、透過共享黑板協作並安全交付。</p>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">不是多模型聊天套殼，而是橫跨原生桌面、純 Go 行動端（iPhone Duo / iPadOS）與旗艦 CLI 的生產級 Agent Harness。在同一工作區編排雲端模型與 20 款本機 Agent CLI，讓多智能體在隔離 Git Worktree、OS 強沙箱與個人雲節點之間無縫協同、安全交付。</p>
 
           <div class="hero-cta-row">
-            <a id="heroPrimaryDownload" href="https://github.com/MokitaStark/reeve-releases/releases/download/desktop-v0.1.030/reeve-0.1.030-arm64.dmg" class="btn btn-primary">
+            <a id="heroPrimaryDownload" href="https://github.com/MokitaStark/reeve-releases/releases/download/desktop-v0.1.050/reeve-0.1.050-arm64.dmg" class="btn btn-primary">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span id="heroDownloadLabel" data-i18n="hero.downloadMac">下載 macOS 版 (Apple Silicon)</span>
             </a>
@@ -127,10 +127,10 @@
           </div>
 
           <div class="hero-metrics">
-            <span><span class="dot"></span><span data-i18n="hero.m1">Go / MyGo 原生用戶端（零 Electron）</span></span>
-            <span><span class="dot"></span><span data-i18n="hero.m2">實測幀建置 &lt; 1ms · 原生流暢互動</span></span>
-            <span><span class="dot"></span><span data-i18n="hero.m3">OS 級沙箱 + 每輪自動檢查點</span></span>
-            <span><span class="dot"></span><span data-i18n="hero.m4">內嵌 SQLite · 零外部相依性</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m1">Go / MyGo 桌面 + 純 Go 原生行動 + 旗艦 CLI</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m2">Local × Cloud 雙態執行 · 分層 E2EE 同步</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m3">命令 &amp; Worker 外掛 OS 強沙箱 + 自動檢查點</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m4">內嵌 SQLite v6 · 零外部相依 · 雙源驗簽更新</span></span>
           </div>
         </div>
 
@@ -172,7 +172,7 @@
             <div class="shot-frame-bar">
               <div class="shot-fig-label">
                 <span class="shot-fig-code" id="heroFigCode">[ fig.01 · /swarm &amp; git-worktree ]</span>
-                <span data-i18n="hero.figMeta">Reeve Desktop v0.1.031 · Go/MyGo Native 2x Retina（隨網站主題自動切換深／淺色實機外觀）</span>
+                <span data-i18n="hero.figMeta">Reeve Desktop v0.1.050 · Go/MyGo Native 2x Retina（隨網站主題自動切換深／淺色實機外觀）</span>
               </div>
               <button type="button" id="heroShotZoom" class="shot-zoom-btn" data-i18n="common.zoom">放大原圖 ↗</button>
             </div>
@@ -180,38 +180,38 @@
             <div class="shot-stage" data-lightbox-group>
               <!-- Slide 1: Swarm Panel -->
               <div class="shot-slide active" data-shot-slide="swarm" data-lightbox-caption="[ fig.01 ] /swarm 蜂群并发与 Git Worktree 沙箱面板" data-lightbox-caption-en="[ fig.01 ] /swarm Parallel Roster & Git Worktree Sandbox Panel">
-                <img class="shot-dark" src="/assets/shots/zh-tw/swarm-panel-dark.webp?v=20261202-3" alt="Reeve Swarm 蜂群并发与 Git Worktree 隔离沙箱实机截图（深色模式）" loading="eager" />
-                <img class="shot-light" src="/assets/shots/zh-tw/swarm-panel-light.webp?v=20261202-3" alt="Reeve Swarm 蜂群并发与 Git Worktree 隔离沙箱实机截图（浅色模式）" loading="eager" />
+                <img class="shot-dark" src="/assets/shots/zh-tw/swarm-panel-dark.webp?v=20261206-1" alt="Reeve Swarm 蜂群并发与 Git Worktree 隔离沙箱实机截图（深色模式）" loading="eager" />
+                <img class="shot-light" src="/assets/shots/zh-tw/swarm-panel-light.webp?v=20261206-1" alt="Reeve Swarm 蜂群并发与 Git Worktree 隔离沙箱实机截图（浅色模式）" loading="eager" />
               </div>
 
               <!-- Slide 2: AI Design Board -->
               <div class="shot-slide" data-shot-slide="design" data-lightbox-caption="[ fig.02 ] /design AI Design Engineer 多方案沙箱设计画板" data-lightbox-caption-en="[ fig.02 ] /design AI Design Engineer Multi-Variant Sandbox Board">
-                <img class="shot-dark" src="/assets/shots/zh-tw/design-board-dark.webp?v=20261202-3" alt="Reeve AI Design Board 多方案设计画板实机截图（深色模式）" loading="lazy" />
-                <img class="shot-light" src="/assets/shots/zh-tw/design-board-light.webp?v=20261202-3" alt="Reeve AI Design Board 多方案设计画板实机截图（浅色模式）" loading="lazy" />
+                <img class="shot-dark" src="/assets/shots/zh-tw/design-board-dark.webp?v=20261206-1" alt="Reeve AI Design Board 多方案设计画板实机截图（深色模式）" loading="lazy" />
+                <img class="shot-light" src="/assets/shots/zh-tw/design-board-light.webp?v=20261206-1" alt="Reeve AI Design Board 多方案设计画板实机截图（浅色模式）" loading="lazy" />
               </div>
 
               <!-- Slide 3: Shared Blackboard -->
               <div class="shot-slide" data-shot-slide="board" data-lightbox-caption="[ fig.03 ] /board 跨智能体实时共享黑板" data-lightbox-caption-en="[ fig.03 ] /board Cross-Agent Live Shared Blackboard">
-                <img class="shot-dark" src="/assets/shots/zh-tw/swarm-board-dark.webp?v=20261202-3" alt="Reeve 跨智能体实时共享黑板实机截图（深色模式）" loading="lazy" />
-                <img class="shot-light" src="/assets/shots/zh-tw/swarm-board-light.webp?v=20261202-3" alt="Reeve 跨智能体实时共享黑板实机截图（浅色模式）" loading="lazy" />
+                <img class="shot-dark" src="/assets/shots/zh-tw/swarm-board-dark.webp?v=20261206-1" alt="Reeve 跨智能体实时共享黑板实机截图（深色模式）" loading="lazy" />
+                <img class="shot-light" src="/assets/shots/zh-tw/swarm-board-light.webp?v=20261206-1" alt="Reeve 跨智能体实时共享黑板实机截图（浅色模式）" loading="lazy" />
               </div>
 
               <!-- Slide 4: LoopForge 2D Canvas -->
               <div class="shot-slide" data-shot-slide="loopforge" data-lightbox-caption="[ fig.04 ] LoopForge 2D 自动化流程画布与失败返工闭环" data-lightbox-caption-en="[ fig.04 ] LoopForge 2D Automation Canvas & Auto-Rework Loops">
-                <img class="shot-dark" src="/assets/shots/zh-tw/loopforge-dark.webp?v=20261202-3" alt="Reeve LoopForge 2D 自动化流程画布实机截图（深色模式）" loading="lazy" />
-                <img class="shot-light" src="/assets/shots/zh-tw/loopforge-light.webp?v=20261202-3" alt="Reeve LoopForge 2D 自动化流程画布实机截图（浅色模式）" loading="lazy" />
+                <img class="shot-dark" src="/assets/shots/zh-tw/loopforge-dark.webp?v=20261206-1" alt="Reeve LoopForge 2D 自动化流程画布实机截图（深色模式）" loading="lazy" />
+                <img class="shot-light" src="/assets/shots/zh-tw/loopforge-light.webp?v=20261206-1" alt="Reeve LoopForge 2D 自动化流程画布实机截图（浅色模式）" loading="lazy" />
               </div>
 
               <!-- Slide 5: OS Sandbox & Approvals Settings -->
               <div class="shot-slide" data-shot-slide="sandbox" data-lightbox-caption="[ fig.05 ] 命令执行 OS 沙箱、两级工具权限与桌面伴侣设置" data-lightbox-caption-en="[ fig.05 ] OS Execution Sandbox, Two-Tier Approvals & Companion Settings">
-                <img class="shot-dark" src="/assets/shots/zh-tw/sandbox-settings-dark.webp?v=20261202-3" alt="Reeve OS 级沙箱与权限审批设置实机截图（深色模式）" loading="lazy" />
-                <img class="shot-light" src="/assets/shots/zh-tw/sandbox-settings-light.webp?v=20261202-3" alt="Reeve OS 级沙箱与权限审批设置实机截图（浅色模式）" loading="lazy" />
+                <img class="shot-dark" src="/assets/shots/zh-tw/sandbox-settings-dark.webp?v=20261206-1" alt="Reeve OS 级沙箱与权限审批设置实机截图（深色模式）" loading="lazy" />
+                <img class="shot-light" src="/assets/shots/zh-tw/sandbox-settings-light.webp?v=20261206-1" alt="Reeve OS 级沙箱与权限审批设置实机截图（浅色模式）" loading="lazy" />
               </div>
 
               <!-- Slide 6: Native GenUI -->
               <div class="shot-slide" data-shot-slide="genui" data-lightbox-caption="[ fig.06 ] render_ui 零 WebView 对话内原生生成式 UI" data-lightbox-caption-en="[ fig.06 ] render_ui Zero-WebView Native Generative UI">
-                <img class="shot-dark" src="/assets/shots/zh-tw/genui-dark.webp?v=20261202-3" alt="Reeve 对话内原生生成式 UI 图表实机截图（深色模式）" loading="lazy" />
-                <img class="shot-light" src="/assets/shots/zh-tw/genui-light.webp?v=20261202-3" alt="Reeve 对话内原生生成式 UI 仪表板实机截图（浅色模式）" loading="lazy" />
+                <img class="shot-dark" src="/assets/shots/zh-tw/genui-dark.webp?v=20261206-1" alt="Reeve 对话内原生生成式 UI 图表实机截图（深色模式）" loading="lazy" />
+                <img class="shot-light" src="/assets/shots/zh-tw/genui-light.webp?v=20261206-1" alt="Reeve 对话内原生生成式 UI 仪表板实机截图（浅色模式）" loading="lazy" />
               </div>
             </div>
 
@@ -236,7 +236,7 @@
           <div class="spec-stat">
             <div class="spec-stat-val">3 Tiers</div>
             <div class="spec-stat-label" data-i18n="stat.s2Label">OS 級執行沙箱策略</div>
-            <div class="spec-stat-sub" data-i18n="stat.s2Sub">macOS Seatbelt · Linux bwrap + Landlock</div>
+            <div class="spec-stat-sub" data-i18n="stat.s2Sub">Seatbelt · bwrap+Landlock · Win Job · 外掛沙箱</div>
           </div>
           <div class="spec-stat">
             <div class="spec-stat-val">18 Tools</div>
@@ -244,9 +244,9 @@
             <div class="spec-stat-sub" data-i18n="stat.s3Sub">雙向 MCP · 含工作區修補與原生 LSP</div>
           </div>
           <div class="spec-stat">
-            <div class="spec-stat-val" data-i18n="stat.s4Val">85 Built-in</div>
+            <div class="spec-stat-val" data-i18n="stat.s4Val">86 Built-in</div>
             <div class="spec-stat-label" data-i18n="stat.s4Label">官方內建外掛與主題</div>
-            <div class="spec-stat-sub" data-i18n="stat.s4Sub">79 款官方工具與套件 + 6 套漸層主題</div>
+            <div class="spec-stat-sub" data-i18n="stat.s4Sub">80 款官方工具/連接器 + 6 套 20 令牌主題</div>
           </div>
         </div>
       </div>
@@ -260,43 +260,43 @@
         <div class="compat-group-block">
           <p class="compat-eyebrow" data-i18n="compat.modelsLabel">支援的模型供應商</p>
           <ul class="compat-icon-list">
-            <li class="compat-brand"><img class="compat-icon" src="/assets/models/anthropic.svg?v=20261202-3" alt="Claude" width="22" height="22" loading="lazy" /><span>Claude</span></li>
-            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/openai.svg?v=20261202-3" alt="OpenAI" width="22" height="22" loading="lazy" /><span>OpenAI</span></li>
-            <li class="compat-brand"><img class="compat-icon" src="/assets/models/gemini.svg?v=20261202-3" alt="Gemini" width="22" height="22" loading="lazy" /><span>Gemini</span></li>
-            <li class="compat-brand"><img class="compat-icon" src="/assets/models/deepseek.svg?v=20261202-3" alt="DeepSeek" width="22" height="22" loading="lazy" /><span>DeepSeek</span></li>
-            <li class="compat-brand"><img class="compat-icon" src="/assets/models/qwen.svg?v=20261202-3" alt="Qwen" width="22" height="22" loading="lazy" /><span>Qwen</span></li>
-            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/kimi.svg?v=20261202-3" alt="Kimi" width="22" height="22" loading="lazy" /><span>Kimi</span></li>
-            <li class="compat-brand"><img class="compat-icon" src="/assets/models/zhipu.svg?v=20261202-3" alt="GLM / Z.AI" width="22" height="22" loading="lazy" /><span>GLM / Z.AI</span></li>
-            <li class="compat-brand"><img class="compat-icon" src="/assets/models/minimax.svg?v=20261202-3" alt="MiniMax" width="22" height="22" loading="lazy" /><span>MiniMax</span></li>
-            <li class="compat-brand"><img class="compat-icon" src="/assets/models/siliconflow.svg?v=20261202-3" alt="SiliconFlow" width="22" height="22" loading="lazy" /><span>SiliconFlow</span></li>
-            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/openrouter.svg?v=20261202-3" alt="OpenRouter" width="22" height="22" loading="lazy" /><span>OpenRouter</span></li>
-            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/ollama.svg?v=20261202-3" alt="Ollama" width="22" height="22" loading="lazy" /><span>Ollama</span></li>
-            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/gateway.svg?v=20261202-3" alt="OpenAI-Compatible" width="22" height="22" loading="lazy" /><span data-i18n="compat.customGateway">自訂相容閘道</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/models/anthropic.svg?v=20261206-1" alt="Claude" width="22" height="22" loading="lazy" /><span>Claude</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/openai.svg?v=20261206-1" alt="OpenAI" width="22" height="22" loading="lazy" /><span>OpenAI</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/models/gemini.svg?v=20261206-1" alt="Gemini" width="22" height="22" loading="lazy" /><span>Gemini</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/models/deepseek.svg?v=20261206-1" alt="DeepSeek" width="22" height="22" loading="lazy" /><span>DeepSeek</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/models/qwen.svg?v=20261206-1" alt="Qwen" width="22" height="22" loading="lazy" /><span>Qwen</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/kimi.svg?v=20261206-1" alt="Kimi" width="22" height="22" loading="lazy" /><span>Kimi</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/models/zhipu.svg?v=20261206-1" alt="GLM / Z.AI" width="22" height="22" loading="lazy" /><span>GLM / Z.AI</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/models/minimax.svg?v=20261206-1" alt="MiniMax" width="22" height="22" loading="lazy" /><span>MiniMax</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/models/siliconflow.svg?v=20261206-1" alt="SiliconFlow" width="22" height="22" loading="lazy" /><span>SiliconFlow</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/openrouter.svg?v=20261206-1" alt="OpenRouter" width="22" height="22" loading="lazy" /><span>OpenRouter</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/ollama.svg?v=20261206-1" alt="Ollama" width="22" height="22" loading="lazy" /><span>Ollama</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/gateway.svg?v=20261206-1" alt="OpenAI-Compatible" width="22" height="22" loading="lazy" /><span data-i18n="compat.customGateway">自訂相容閘道</span></li>
           </ul>
         </div>
 
         <div class="compat-group-block">
           <p class="compat-eyebrow" data-i18n="compat.agentsLabel">納管的本機 Agent CLI（ACP）</p>
           <ul class="compat-icon-list">
-            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/claudecode.svg?v=20261202-3" alt="Claude Code" width="22" height="22" loading="lazy" /><span>Claude Code</span></li>
-            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/codex.svg?v=20261202-3" alt="Codex" width="22" height="22" loading="lazy" /><span>Codex</span></li>
-            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/geminicli.svg?v=20261202-3" alt="Gemini CLI" width="22" height="22" loading="lazy" /><span>Gemini CLI</span></li>
-            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/antigravity.svg?v=20261202-3" alt="Antigravity" width="22" height="22" loading="lazy" /><span>Antigravity</span></li>
-            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/agents/cursor.svg?v=20261202-3" alt="Cursor" width="22" height="22" loading="lazy" /><span>Cursor</span></li>
-            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/agents/opencode.svg?v=20261202-3" alt="OpenCode" width="22" height="22" loading="lazy" /><span>OpenCode</span></li>
-            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/qwen.svg?v=20261202-3" alt="Qwen Code" width="22" height="22" loading="lazy" /><span>Qwen Code</span></li>
-            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/agents/goose.svg?v=20261202-3" alt="Goose" width="22" height="22" loading="lazy" /><span>Goose</span></li>
-            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/aider.png?v=20261202-3" alt="Aider" width="22" height="22" loading="lazy" /><span>Aider</span></li>
-            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/agents/copilot.svg?v=20261202-3" alt="Copilot" width="22" height="22" loading="lazy" /><span>Copilot</span></li>
-            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/agents/cline.svg?v=20261202-3" alt="Cline" width="22" height="22" loading="lazy" /><span>Cline</span></li>
-            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/agents/kimi.svg?v=20261202-3" alt="Kimi Code" width="22" height="22" loading="lazy" /><span>Kimi Code</span></li>
-            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/glm.svg?v=20261202-3" alt="GLM Agent" width="22" height="22" loading="lazy" /><span>GLM Agent</span></li>
-            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/minimax.svg?v=20261202-3" alt="MiniMax Code" width="22" height="22" loading="lazy" /><span>MiniMax Code</span></li>
-            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/codebuddy.svg?v=20261202-3" alt="CodeBuddy" width="22" height="22" loading="lazy" /><span>CodeBuddy</span></li>
-            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/agents/qoder.svg?v=20261202-3" alt="Qoder CLI" width="22" height="22" loading="lazy" /><span>Qoder CLI</span></li>
-            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/iflow.png?v=20261202-3" alt="iFlow CLI" width="22" height="22" loading="lazy" /><span>iFlow CLI</span></li>
-            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/trae.svg?v=20261202-3" alt="Trae CLI" width="22" height="22" loading="lazy" /><span>Trae CLI</span></li>
-            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/agents/dimcode.svg?v=20261202-3" alt="DimCode" width="22" height="22" loading="lazy" /><span>DimCode</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/claudecode.svg?v=20261206-1" alt="Claude Code" width="22" height="22" loading="lazy" /><span>Claude Code</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/codex.svg?v=20261206-1" alt="Codex" width="22" height="22" loading="lazy" /><span>Codex</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/geminicli.svg?v=20261206-1" alt="Gemini CLI" width="22" height="22" loading="lazy" /><span>Gemini CLI</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/antigravity.svg?v=20261206-1" alt="Antigravity" width="22" height="22" loading="lazy" /><span>Antigravity</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/agents/cursor.svg?v=20261206-1" alt="Cursor" width="22" height="22" loading="lazy" /><span>Cursor</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/agents/opencode.svg?v=20261206-1" alt="OpenCode" width="22" height="22" loading="lazy" /><span>OpenCode</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/qwen.svg?v=20261206-1" alt="Qwen Code" width="22" height="22" loading="lazy" /><span>Qwen Code</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/agents/goose.svg?v=20261206-1" alt="Goose" width="22" height="22" loading="lazy" /><span>Goose</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/aider.png?v=20261206-1" alt="Aider" width="22" height="22" loading="lazy" /><span>Aider</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/agents/copilot.svg?v=20261206-1" alt="Copilot" width="22" height="22" loading="lazy" /><span>Copilot</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/agents/cline.svg?v=20261206-1" alt="Cline" width="22" height="22" loading="lazy" /><span>Cline</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/agents/kimi.svg?v=20261206-1" alt="Kimi Code" width="22" height="22" loading="lazy" /><span>Kimi Code</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/glm.svg?v=20261206-1" alt="GLM Agent" width="22" height="22" loading="lazy" /><span>GLM Agent</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/minimax.svg?v=20261206-1" alt="MiniMax Code" width="22" height="22" loading="lazy" /><span>MiniMax Code</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/codebuddy.svg?v=20261206-1" alt="CodeBuddy" width="22" height="22" loading="lazy" /><span>CodeBuddy</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/agents/qoder.svg?v=20261206-1" alt="Qoder CLI" width="22" height="22" loading="lazy" /><span>Qoder CLI</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/iflow.png?v=20261206-1" alt="iFlow CLI" width="22" height="22" loading="lazy" /><span>iFlow CLI</span></li>
+            <li class="compat-brand"><img class="compat-icon" src="/assets/agents/trae.svg?v=20261206-1" alt="Trae CLI" width="22" height="22" loading="lazy" /><span>Trae CLI</span></li>
+            <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/agents/dimcode.svg?v=20261206-1" alt="DimCode" width="22" height="22" loading="lazy" /><span>DimCode</span></li>
           </ul>
         </div>
 
@@ -327,8 +327,8 @@
           <article class="shot-bento-card is-wide">
             <div class="shot-thumb" data-lightbox-group data-lightbox-caption="多角色阶段流水线 + 双 CLI 终端并行响应" data-lightbox-caption-en="Multi-role stage pipeline + parallel local CLI terminals">
               <span class="shot-thumb-badge">01 · WORKSPACE &amp; ACP</span>
-              <img class="shot-dark" src="/assets/shots/zh-tw/workspace-dark.webp?v=20261202-3" alt="Reeve 多角色阶段流水线与双 CLI 并行实机截图" loading="lazy" />
-              <img class="shot-light" src="/assets/shots/zh-tw/workspace-light.webp?v=20261202-3" alt="Reeve 多角色阶段流水线与双 CLI 并行实机截图（浅色）" loading="lazy" />
+              <img class="shot-dark" src="/assets/shots/zh-tw/workspace-dark.webp?v=20261206-1" alt="Reeve 多角色阶段流水线与双 CLI 并行实机截图" loading="lazy" />
+              <img class="shot-light" src="/assets/shots/zh-tw/workspace-light.webp?v=20261206-1" alt="Reeve 多角色阶段流水线与双 CLI 并行实机截图（浅色）" loading="lazy" />
             </div>
             <div class="shot-card-body">
               <h3 data-i18n="bento.c1Title">多角色階段流水線與雲端 + 本機 CLI 混編</h3>
@@ -340,12 +340,12 @@
           <article class="shot-bento-card">
             <div class="shot-thumb" data-lightbox-group data-lightbox-caption="OS 级执行沙箱、两级审批与灵动岛/伴宠球设置" data-lightbox-caption-en="OS execution sandbox, two-tier approvals & Dynamic Island / Pet Orb">
               <span class="shot-thumb-badge">02 · OS SANDBOX</span>
-              <img class="shot-dark" src="/assets/shots/zh-tw/sandbox-settings-dark.webp?v=20261202-3" alt="Reeve OS 沙箱与工具权限设置实机截图" loading="lazy" />
-              <img class="shot-light" src="/assets/shots/zh-tw/sandbox-settings-light.webp?v=20261202-3" alt="Reeve OS 沙箱与工具权限设置实机截图（浅色）" loading="lazy" />
+              <img class="shot-dark" src="/assets/shots/zh-tw/sandbox-settings-dark.webp?v=20261206-1" alt="Reeve OS 沙箱与工具权限设置实机截图" loading="lazy" />
+              <img class="shot-light" src="/assets/shots/zh-tw/sandbox-settings-light.webp?v=20261206-1" alt="Reeve OS 沙箱与工具权限设置实机截图（浅色）" loading="lazy" />
             </div>
             <div class="shot-card-body">
               <h3 data-i18n="bento.c2Title">OS 級執行沙箱與桌面伴侶模式</h3>
-              <p data-i18n-html="bento.c2Desc">macOS 系統設定風格置中毛玻璃彈窗，一鍵設定 <code>關閉 / 工作區可寫 / 唯讀隔離</code> OS 沙箱、兩級工具審核以及選單列 / 動態島 / 伴寵球。</p>
+              <p data-i18n-html="bento.c2Desc">全工作區嵌入式全域設定頁（保留左側應用圖示欄），一鍵設定 <code>關閉 / 工作區可寫 / 唯讀隔離</code> 命令與 Worker 外掛 OS 強沙箱、兩級工具審批及含雲端告警的選單列 / 動態島 / 伴寵球。</p>
             </div>
           </article>
 
@@ -353,8 +353,8 @@
           <article class="shot-bento-card">
             <div class="shot-thumb" data-lightbox-group data-lightbox-caption="项目四列任务 DAG 看板与实时运行状态" data-lightbox-caption-en="Four-column task DAG Kanban board with live agent states">
               <span class="shot-thumb-badge">03 · KANBAN DAG</span>
-              <img class="shot-dark" src="/assets/shots/zh-tw/kanban-dark.webp?v=20261202-3" alt="Reeve 四列任务 DAG 看板实机截图" loading="lazy" />
-              <img class="shot-light" src="/assets/shots/zh-tw/kanban-light.webp?v=20261202-3" alt="Reeve 四列任务 DAG 看板实机截图（浅色）" loading="lazy" />
+              <img class="shot-dark" src="/assets/shots/zh-tw/kanban-dark.webp?v=20261206-1" alt="Reeve 四列任务 DAG 看板实机截图" loading="lazy" />
+              <img class="shot-light" src="/assets/shots/zh-tw/kanban-light.webp?v=20261206-1" alt="Reeve 四列任务 DAG 看板实机截图（浅色）" loading="lazy" />
             </div>
             <div class="shot-card-body">
               <h3 data-i18n="bento.c3Title">四欄式任務 DAG 看板與客觀驗收</h3>
@@ -366,12 +366,12 @@
           <article class="shot-bento-card is-wide">
             <div class="shot-thumb" data-lightbox-group data-lightbox-caption="LoopForge 2D 自动化流程画布与失败自动返工闭环" data-lightbox-caption-en="LoopForge 2D automation canvas with auto-rework return loops">
               <span class="shot-thumb-badge">04 · LOOPFORGE 2D</span>
-              <img class="shot-dark" src="/assets/shots/zh-tw/loopforge-dark.webp?v=20261202-3" alt="Reeve LoopForge 2D 自动化画布实机截图" loading="lazy" />
-              <img class="shot-light" src="/assets/shots/zh-tw/loopforge-light.webp?v=20261202-3" alt="Reeve LoopForge 2D 自动化画布实机截图（浅色）" loading="lazy" />
+              <img class="shot-dark" src="/assets/shots/zh-tw/loopforge-dark.webp?v=20261206-1" alt="Reeve LoopForge 2D 自动化画布实机截图" loading="lazy" />
+              <img class="shot-light" src="/assets/shots/zh-tw/loopforge-light.webp?v=20261206-1" alt="Reeve LoopForge 2D 自动化画布实机截图（浅色）" loading="lazy" />
             </div>
             <div class="shot-card-body">
               <h3 data-i18n="bento.c4Title">LoopForge 2D 自動化畫布與失敗重做閉環</h3>
-              <p data-i18n="bento.c4Desc">支援透過自然語言生成流程圖、節點單步試跑、測試未通過時自動沿虛線回邊重做，以及人工核准閘門與 5 欄位 Cron 排程巡檢。</p>
+              <p data-i18n="bento.c4Desc">支援 AI 自然語言產生流程圖、Local/Cloud 節點混調與零副作用 Dry-Run 試跑、測試未通過自動沿虛線回邊返工，以及人工審批門與 5 段 Cron 排程巡檢。</p>
             </div>
           </article>
 
@@ -379,8 +379,8 @@
           <article class="shot-bento-card is-wide">
             <div class="shot-thumb" data-lightbox-group data-lightbox-caption="实时协作黑板：契约、交接、发现与竞态风险同步" data-lightbox-caption-en="Live shared blackboard: contracts, handoffs, findings & risks">
               <span class="shot-thumb-badge">05 · SHARED BLACKBOARD</span>
-              <img class="shot-dark" src="/assets/shots/zh-tw/swarm-board-dark.webp?v=20261202-3" alt="Reeve 跨智能体实时共享黑板实机截图" loading="lazy" />
-              <img class="shot-light" src="/assets/shots/zh-tw/swarm-board-light.webp?v=20261202-3" alt="Reeve 跨智能体实时共享黑板实机截图（浅色）" loading="lazy" />
+              <img class="shot-dark" src="/assets/shots/zh-tw/swarm-board-dark.webp?v=20261206-1" alt="Reeve 跨智能体实时共享黑板实机截图" loading="lazy" />
+              <img class="shot-light" src="/assets/shots/zh-tw/swarm-board-light.webp?v=20261206-1" alt="Reeve 跨智能体实时共享黑板实机截图（浅色）" loading="lazy" />
             </div>
             <div class="shot-card-body">
               <h3 data-i18n-html="bento.c5Title">即時共享黑板（<code>/board</code>）與併發競態止損</h3>
@@ -392,8 +392,8 @@
           <article class="shot-bento-card">
             <div class="shot-thumb" data-lightbox-group data-lightbox-caption="Aide 知识库、交付产出与置顶避坑经验记忆" data-lightbox-caption-en="Aide knowledge base, deliverables & pinned lessons learned">
               <span class="shot-thumb-badge">06 · AIDE KNOWLEDGE</span>
-              <img class="shot-dark" src="/assets/shots/zh-tw/knowledge-dark.webp?v=20261202-3" alt="Reeve 知识库与长期记忆实机截图" loading="lazy" />
-              <img class="shot-light" src="/assets/shots/zh-tw/knowledge-light.webp?v=20261202-3" alt="Reeve 知识库与长期记忆实机截图（浅色）" loading="lazy" />
+              <img class="shot-dark" src="/assets/shots/zh-tw/knowledge-dark.webp?v=20261206-1" alt="Reeve 知识库与长期记忆实机截图" loading="lazy" />
+              <img class="shot-light" src="/assets/shots/zh-tw/knowledge-light.webp?v=20261206-1" alt="Reeve 知识库与长期记忆实机截图（浅色）" loading="lazy" />
             </div>
             <div class="shot-card-body">
               <h3 data-i18n="bento.c6Title">Aide 知識庫、圖譜與經驗記憶複利</h3>
@@ -427,8 +427,8 @@
               <span data-i18n="common.clickZoom">點擊放大 ↗</span>
             </div>
             <div class="shot-stage" data-lightbox-group data-lightbox-caption="[ fig.07 ] Design Board 多方案沙箱并行探索与自动 UI 体检评分" data-lightbox-caption-en="[ fig.07 ] Design Board Parallel Sandbox Variants & Automated UI Audit Scores">
-              <img class="shot-dark" src="/assets/shots/zh-tw/design-board-dark.webp?v=20261202-3" alt="Reeve Design Board 多方案设计画板实机界面（深色）" loading="lazy" />
-              <img class="shot-light" src="/assets/shots/zh-tw/design-board-light.webp?v=20261202-3" alt="Reeve Design Board 多方案设计画板实机界面（浅色）" loading="lazy" />
+              <img class="shot-dark" src="/assets/shots/zh-tw/design-board-dark.webp?v=20261206-1" alt="Reeve Design Board 多方案设计画板实机界面（深色）" loading="lazy" />
+              <img class="shot-light" src="/assets/shots/zh-tw/design-board-light.webp?v=20261206-1" alt="Reeve Design Board 多方案设计画板实机界面（浅色）" loading="lazy" />
             </div>
             <div class="shot-caption-row" style="margin-top:10px; font-size:12.5px;">
               <span data-i18n-html="de.cap">獨立全螢幕 Design Studio：左側專案畫布切換、中間無限點陣多視口畫板與自動 UI 評分、底部寬幅懸浮對話框支援多選畫板原地重構。</span>
@@ -465,36 +465,61 @@
                 <span data-i18n="de.s4Title">自動 UI/UX 健檢、樣式熵分析 &amp; 程式碼直出圖</span>
                 <span class="tag tag-amber">render_code_image</span>
               </div>
-              <p data-i18n-html="de.s4Desc">自動偵測 WCAG 對比度、版面溢位、觸控目標與樣式離散度（色彩／字級／圓角熵），並支援透過無頭 <code>render_code_image</code> 將 HTML/SVG/CSS 直接算繪為高畫質 PNG 交付物。</p>
+              <p data-i18n-html="de.s4Desc">自動執行跨平台 WCAG 2.1 一致性審計（對比度、版面溢位、觸控目標與樣式熵）並提供修復建議，同時支援將 HTML/SVG/CSS 程式碼直接無頭算繪為高畫質 PNG 交付物。</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 03: Reeve Mobile Coming Soon (Restrained Teaser Banner) -->
+    <!-- 03: Three-Surface Ecosystem — Native Mobile, Flagship CLI & Personal Cloud Node -->
     <section class="section section-bordered" id="mobile-companion">
       <div class="container">
-        <div class="bezel-shell reveal">
-          <div style="padding:36px 34px; border-radius:calc(var(--r-xl) - 7px); background:var(--bg-surface); border:1px solid var(--hairline); display:flex; align-items:center; justify-content:space-between; gap:28px; flex-wrap:wrap;">
-            <div style="max-width:640px;">
-              <div class="section-kicker-row" style="margin-bottom:10px;">
-                <span class="section-index-pill">03</span>
-                <span>REEVE MOBILE · iOS &amp; ANDROID</span>
-                <span class="tag tag-amber" data-i18n="mob.badge">COMING SOON · 敬請期待</span>
-              </div>
-              <h2 class="section-title" style="font-size:clamp(1.45rem, 2.5vw, 1.95rem); margin-bottom:10px;" data-i18n="mob.title">行動端原生伴侶正在精雕細琢，敬請期待</h2>
-              <p class="section-desc" style="font-size:14.5px;" data-i18n-html="mob.desc">我們正在打磨 iOS 與 Android 原生行動端應用程式（支援區域網路 mDNS 自動探索、遠端審核與緊急停止、桌面焦點同步與生物辨識鎖定），直到達到與桌面版同等的 Liquid Glass 品質標準後正式發佈。目前版本已可透過桌面端開啟 <code>/mobile</code>，經由區域網路與 Tailscale 進行遠端存取。</p>
+        <div class="section-head reveal" style="display:flex; align-items:flex-end; justify-content:space-between; max-width:none; gap:24px; flex-wrap:wrap;">
+          <div style="max-width:740px;">
+            <div class="section-kicker-row">
+              <span class="section-index-pill">03</span>
+              <span>TRI-CLIENT × LOCAL &amp; CLOUD DUAL-RUNTIME</span>
+              <span class="tag tag-green" data-i18n="mob.badge">SHIPPED · M0–M4 全端就緒</span>
             </div>
+            <h2 class="section-title" data-i18n="mob.title">桌面端、純 Go 行動端、旗艦 CLI 與個人雲節點全棧閉環</h2>
+            <p class="section-desc" data-i18n-html="mob.desc">一套共享 Go 協議底座（<code>packages/protocol</code> + <code>packages/client</code> + <code>packages/ui</code>）同時驅動三端原生用戶端與 Local × Cloud 雙態執行——闔上筆電，手機與雲端節點仍 7×24 延續你的 Aide 與工程交付。</p>
+          </div>
+          <a href="/zh-tw/docs#aide-mobile" class="btn btn-secondary" data-i18n="mob.cta">檢視三端與雲節點手冊 →</a>
+        </div>
 
-            <div style="display:flex; flex-direction:column; align-items:flex-start; gap:10px; min-width:220px;">
-              <div style="display:flex; flex-wrap:wrap; gap:6px;">
-                <span class="tag">iOS / Android Native</span>
-                <span class="tag">LAN Auto-Discovery</span>
-                <span class="tag">Remote Approval</span>
+        <div class="plugin-pillars-grid reveal">
+          <div class="bezel-shell">
+            <article class="eco-panel" style="height:100%;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <span class="mono" style="font-size:11px; color:var(--accent);">01 · PURE-GO NATIVE MOBILE</span>
+                <span class="tag tag-blue">iOS · Duo · iPadOS</span>
               </div>
-              <a href="/zh-tw/docs#aide-mobile" class="btn btn-secondary btn-sm" data-i18n="mob.cta">檢視現有 /mobile 遠端協作指南 →</a>
-            </div>
+              <h3 class="cell-title" style="font-size:17px;" data-i18n="mob.c1Title">純 Go 原生行動端與準即時遠端桌面</h3>
+              <p class="cell-desc" style="font-size:13.5px;" data-i18n-html="mob.c1Desc">LAN / Tailscale 與個人 Cloud Node <strong>雙上游無感切換</strong>；內建低延遲遠端桌面操控（直觸/虛擬觸控板、快速鍵列、多螢幕與剪貼簿同步、急停紅線），全面適配 <strong>iPhone Duo 摺疊機</strong>（開合連續性與 45°–120° 懸停迷你筆電）與 <strong>iPadOS 三欄分欄/外接鍵鼠/多窗</strong>，支援語音轉寫、Share Sheet 投餵、AES-256-GCM 離線閱讀與桌面小工具。</p>
+            </article>
+          </div>
+
+          <div class="bezel-shell">
+            <article class="eco-panel" style="height:100%;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <span class="mono" style="font-size:11px; color:var(--accent);">02 · FLAGSHIP CLI</span>
+                <span class="tag tag-green">Bubble Tea · Zero CGO</span>
+              </div>
+              <h3 class="cell-title" style="font-size:17px;" data-i18n-html="mob.c2Title">旗艦純 Go 終端 Coding Agent（<code>reeve</code>）</h3>
+              <p class="cell-desc" style="font-size:13.5px;" data-i18n-html="mob.c2Desc">透過 <code>0600</code> 權限 <code>runtime.token</code> 毫秒級免密附著本機桌面後台或直連雲端節點：60fps 串流 TUI、<code>@</code> 檔案/角色引用、鍵盤流內審批（<code>y/a/n/e</code>）、內聯 Diff 行內批註返工、<code>--worktree</code> 沙箱與多 Agent 泳道；支援 <code>reeve run --json --cloud</code> 無頭 CI、<code>attach</code>、<code>sync</code>、<code>schedule</code> 及 SHA-256 驗簽自更新 <code>reeve upgrade</code>（Homebrew / Scoop / Winget）。</p>
+            </article>
+          </div>
+
+          <div class="bezel-shell">
+            <article class="eco-panel" style="height:100%;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <span class="mono" style="font-size:11px; color:var(--accent);">03 · PERSONAL CLOUD NODE</span>
+                <span class="tag tag-amber">E2EE · 7×24</span>
+              </div>
+              <h3 class="cell-title" style="font-size:17px;" data-i18n="mob.c3Title">個人 Cloud Agent Node、分層同步與連接器</h3>
+              <p class="cell-desc" style="font-size:13.5px;" data-i18n-html="mob.c3Desc">Docker / VPS 三分鐘一鍵部署（並預備 Fly.io / K8s / Render 託管探針、配額與休眠喚醒）；支援 PBKDF2 + AES-256-GCM <strong>分層雙向 E2EE 同步</strong>（<code>local_only</code> 隱私記憶三重隔離絕不上雲）、電腦關機時行動端排隊執行<strong>離線指令佇列</strong>、APNs/FCM 離線推播中繼，以及郵件/行事曆 ICS/RSS/飛書/Slack/Telegram/GitHub 簽章 Webhook 個人連接器。</p>
+            </article>
           </div>
         </div>
       </div>
@@ -520,7 +545,7 @@
             <button type="button" class="harness-tab active" data-harness-tab="sandbox">
               <span class="harness-tab-idx">01 · OS SANDBOX</span>
               <span class="harness-tab-name" data-i18n="hp.t1Name">OS 級執行沙箱與縱深邊界</span>
-              <span class="harness-tab-brief" data-i18n="hp.t1Brief">Seatbelt · bwrap + Landlock · 符號連結與 SSRF 防護</span>
+              <span class="harness-tab-brief" data-i18n="hp.t1Brief">Seatbelt · bwrap+Landlock · Win Job · 外掛沙箱</span>
             </button>
             <button type="button" class="harness-tab" data-harness-tab="concurrency">
               <span class="harness-tab-idx">02 · CONCURRENCY &amp; BG</span>
@@ -555,7 +580,7 @@
                 <div>
                   <span class="tag tag-green">internal/sandbox</span>
                   <h3 class="cell-title" style="margin-top:12px;" data-i18n="hp.p1Title">由作業系統核心強制執行的隔離邊界</h3>
-                  <p class="cell-desc" style="margin-top:8px;" data-i18n-html="hp.p1Desc">針對 <code>run_command</code> 與 <code>code_exec</code> 提供 <code>off</code> / <code>workspace_write</code> / <code>read_only</code> 三檔策略與獨立 <code>allowNetwork</code> 開關。macOS 動態產生 Seatbelt 設定檔並阻斷連入網路；Linux 自動偵測 <code>bwrap</code> 與零相依核心 <code>Landlock</code>，搭配符號連結逃逸攔截與 SSRF 檢驗，全面收斂執行風險。</p>
+                  <p class="cell-desc" style="margin-top:8px;" data-i18n-html="hp.p1Desc">針對 <code>run_command</code>、<code>code_exec</code> 與 <strong>Worker 外掛子程序</strong>提供 <code>off</code> / <code>workspace_write</code> / <code>read_only</code> 三檔策略與獨立 <code>allowNetwork</code> 開關。macOS 產生動態 Seatbelt 策略並阻斷入站網路；Linux 自動偵測 <code>bwrap</code> 與零相依核心 <code>Landlock</code>；Windows 自動啟用 Job Object + Restricted Token 降權與併發限額，配合符號連結越界攔截、抗 TOCTOU 校驗與 SSRF 防護全面閉合執行風險。</p>
                 </div>
                 <pre class="harness-code-block"><span class="hl-muted"># GET /api/system/sandbox-capabilities</span>
 {
@@ -660,12 +685,12 @@ MCP Server (18 Tools): <span class="hl-green">workspace_search · apply_patch ·
               </tr>
               <tr>
                 <td data-i18n="cmp.r3k">OS 級沙箱</td>
-                <td class="col-reeve" data-i18n-html="cmp.r3v"><span class="cmp-check">✓</span>macOS Seatbelt / Linux bwrap + Landlock 三級核心隔離</td>
+                <td class="col-reeve" data-i18n-html="cmp.r3v"><span class="cmp-check">✓</span>macOS Seatbelt / Linux bwrap+Landlock / Windows Job Object，同時約束命令與 Worker 外掛</td>
                 <td class="col-other" data-i18n="cmp.r3o">僅靠提示詞護欄或簡易黑名單</td>
               </tr>
               <tr>
                 <td data-i18n="cmp.r4k">模型與 CLI 池</td>
-                <td class="col-reeve" data-i18n-html="cmp.r4v"><span class="cmp-check">✓</span>雲端 API + 6 大本機 ACP CLI + <code>plan → execute → test</code></td>
+                <td class="col-reeve" data-i18n-html="cmp.r4v"><span class="cmp-check">✓</span>雲端原生協議 + ACP 納管 20 款本機 CLI，支援 <code>plan → execute → test</code></td>
                 <td class="col-other" data-i18n="cmp.r4o">綁定單一供應商或散落於多個終端機視窗</td>
               </tr>
               <tr>
@@ -675,8 +700,13 @@ MCP Server (18 Tools): <span class="hl-green">workspace_search · apply_patch ·
               </tr>
               <tr>
                 <td data-i18n="cmp.r6k">UI 擴充性</td>
-                <td class="col-reeve" data-i18n-html="cmp.r6v"><span class="cmp-check">✓</span>7 大原生 UI 插槽（零 WebView），85 款官方外掛 + <code>npm:</code> 支援 + 統一授權 + <code>reeve plugin</code> CLI</td>
+                <td class="col-reeve" data-i18n-html="cmp.r6v"><span class="cmp-check">✓</span>7 大宣告式原生插槽（零 WebView），86 款官方擴充 + Worker OS 沙箱 + 統一授權 + <code>/create</code> 四類型產生</td>
                 <td class="col-other" data-i18n="cmp.r6o">僅限純文字工具呼叫或需維護獨立前端專案</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r7k">跨端與 7×24 雲端連續性</td>
+                <td class="col-reeve" data-i18n-html="cmp.r7v"><span class="cmp-check">✓</span>Go 原生桌面 + 純 Go 行動端（iPhone Duo / iPadOS）+ 旗艦 CLI + 個人 Cloud Node E2EE 分層同步與離線佇列</td>
+                <td class="col-other" data-i18n="cmp.r7o">僅限單機桌面或瀏覽器分頁，關機即中斷任務與記憶</td>
               </tr>
             </tbody>
           </table>
@@ -701,7 +731,7 @@ MCP Server (18 Tools): <span class="hl-green">workspace_search · apply_patch ·
               <span data-i18n="faq.q1">需要額外購買訂閱嗎？可以使用我現有的 Claude / OpenAI / Codex 帳號嗎？</span>
               <span class="faq-marker">[-]</span>
             </button>
-            <div class="faq-a" data-i18n="faq.a1">Reeve 零廠商鎖定。請自備 API 金鑰（Anthropic、OpenAI、Gemini、DeepSeek 或任意自訂閘道），亦可透過 ACP 直接管理你本機已登入的 Claude Code、Codex、Gemini CLI、Aider、OpenCode 或 Goose 訂閱。</div>
+            <div class="faq-a" data-i18n="faq.a1">Reeve 零廠商鎖定，支援自備任意模型 API Key（Anthropic、OpenAI Responses、Gemini、DeepSeek 及自訂閘道），也支援透過 ACP 協議直接納管你本機已登入的 20 款本機 Agent CLI（含 Claude Code、Codex、Gemini CLI、Aider、OpenCode、Goose、Copilot、Cline 等）。</div>
           </div>
 
           <div class="faq-item">
@@ -709,7 +739,7 @@ MCP Server (18 Tools): <span class="hl-green">workspace_search · apply_patch ·
               <span data-i18n="faq.q2">我的程式碼、對話紀錄與 API 金鑰儲存在哪裡？會上傳到第三方雲端嗎？</span>
               <span class="faq-marker">[+]</span>
             </button>
-            <div class="faq-a" data-i18n="faq.a2">Reeve 嚴格遵循 Local-First 架構。專案資料、對話歷史、知識圖譜、檢查點與加密憑證全數儲存在你本機的 SQLite 資料庫中，模型請求直接發往你設定的端點，不經過任何中間雲端伺服器。</div>
+            <div class="faq-a" data-i18n="faq.a2">Reeve 堅持 Local-First 優先：專案資料、對話歷史、知識圖譜、檢查點與加密憑證預設全部儲存在本機 SQLite v6 資料庫中。若希望手機或外出時 7×24 延續任務，可按需啟用自託管個人 Cloud Agent Node，透過 PBKDF2 + AES-256-GCM 端到端加密分層同步，且標記為 &lt;code&gt;local_only&lt;/code&gt; 的隱私記憶三重隔離絕不上雲。</div>
           </div>
 
           <div class="faq-item">
@@ -717,7 +747,7 @@ MCP Server (18 Tools): <span class="hl-green">workspace_search · apply_patch ·
               <span data-i18n="faq.q3">Reeve 如何防止平行代理改壞檔案或執行不安全的指令？</span>
               <span class="faq-marker">[+]</span>
             </button>
-            <div class="faq-a" data-i18n-html="faq.a3">三層縱深防禦：① <code>/swarm</code> 自動為每個編碼 Worker 隔離獨立的 Git Worktree 分支；② 核心強制執行的 OS 沙箱（Seatbelt / bwrap + Landlock）限制磁碟與網路存取；③ 每輪自動建立快照，隨時支援衝突感知的 <code>/rollback</code> 回滾。</div>
+            <div class="faq-a" data-i18n-html="faq.a3">Reeve 透過三道防線兜底：① <code>/swarm</code> 自動為每個編碼 Worker 分配獨立 Git Worktree 沙箱分支；② 核心級 OS 沙箱（macOS Seatbelt / Linux bwrap + Landlock / Windows Job Object + Restricted Token）同時強制限制命令與 Worker 外掛的讀寫和網路邊界；③ 每輪修改自動建立檔案檢查點，支援隨時 <code>/rollback</code> 衝突感知回滾。</div>
           </div>
 
           <div class="faq-item">
@@ -725,7 +755,7 @@ MCP Server (18 Tools): <span class="hl-green">workspace_search · apply_patch ·
               <span data-i18n="faq.q4">版本如何驗證安全性並進行更新？</span>
               <span class="faq-marker">[+]</span>
             </button>
-            <div class="faq-a" data-i18n-html="faq.a4">所有安裝程式、差異更新包（<code>.delta</code>）與 <code>SHA256SUMS</code> 檔案皆以離線 Ed25519 私鑰簽章，對應公開於 <code>MokitaStark/reeve-releases/update.pub</code> 的固定公鑰。應用程式內更新前會自動備份你的 SQLite 資料庫。</div>
+            <div class="faq-a" data-i18n-html="faq.a4">所有平台的安裝包、差分包（<code>.delta</code>）、旗艦 CLI 產物與 <code>SHA256SUMS</code> 均由離線 Ed25519 私鑰簽章，公鑰公開於 <code>MokitaStark/reeve-releases/update.pub</code>。應用內與 CLI 均支援 Auto / GitHub / Gitee 三檔下載與更新源切換，每次更新前自動備份本地資料庫。</div>
           </div>
         </div>
       </div>
@@ -738,14 +768,14 @@ MCP Server (18 Tools): <span class="hl-green">workspace_search · apply_patch ·
           <a href="/zh-tw/plugins" class="portal-card">
             <span class="eyebrow" style="margin-bottom:4px;">PLUGINS &amp; SLOTS</span>
             <h3 class="cell-title" data-i18n="p1.title">原生外掛生態系與 7 大 UI 插槽</h3>
-            <p class="cell-desc" data-i18n="p1.desc">零 WebView 隔離工作程序——85 款零相依性官方內建外掛，加上支援建置指令碼審核的 npm: 套件相容性、統一 OAuth/CLI 憑證保險箱、SHA-256 驗證、原子回滾、雙語預覽與 reeve plugin CLI。</p>
+            <p class="cell-desc" data-i18n="p1.desc">零 WebView、Worker OS 強沙箱程序隔離，官方 86 款零相依內建（含 Aide 個人連接器、23 款統一授權與 7 款設定表單），第三方相容 npm: 套件與建置審批，支援 /create 四類型產生與 reeve plugin CLI。</p>
             <span class="portal-link" data-i18n="p1.link">探索外掛生態頁 →</span>
           </a>
 
           <a href="/zh-tw/docs" class="portal-card">
             <span class="eyebrow" style="margin-bottom:4px;">DOCUMENTATION &amp; INSTALL</span>
             <h3 class="cell-title" data-i18n="p2.title">使用文件與簽章驗證安裝程式</h3>
-            <p class="cell-desc" data-i18n="p2.desc">從 3 步驟快速上手、完整斜線指令參考、OS 沙箱與 Hooks 設定，到 Ed25519 簽章驗證與已簽章安裝檔下載。</p>
+            <p class="cell-desc" data-i18n="p2.desc">從 GitHub/Gitee 雙源一鍵驗簽安裝、旗艦 CLI、20 款 ACP CLI、全量斜線指令、命令與外掛 OS 強沙箱，到三端協同與 Personal Cloud Node 部署，查閱最完整的 Reeve 工程手冊。</p>
             <span class="portal-link" data-i18n="p2.link">閱讀使用文件 →</span>
           </a>
         </div>
@@ -778,7 +808,7 @@ MCP Server (18 Tools): <span class="hl-green">workspace_search · apply_patch ·
     </div>
   </footer>
 
-  <script src="/locales/zh-tw.js?v=20261202-3"></script>
-  <script src="/app.js?v=20261202-3"></script>
+  <script src="/locales/zh-tw.js?v=20261206-1"></script>
+  <script src="/app.js?v=20261206-1"></script>
 </body>
 </html>

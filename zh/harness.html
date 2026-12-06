@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Agent Harness 架构 — Reeve</title>
-  <meta name="description" content="深入拆解 Reeve 生产级 Agent Harness 四层架构：OS 级执行沙箱（Seatbelt / bwrap + Landlock）、多会话并发与异步后台托管、冷启动减负与 LSP/AST-Grep、11 事件 Hooks、双向 MCP 与 reeve eval 评测闭环。" />
+  <meta name="description" content="深入拆解 Reeve 生产级 Agent Harness 四层架构与八大支柱：跨平台 OS 级命令与 Worker 插件强沙箱、Local × Cloud 双态执行、PBKDF2+AES-256-GCM 分层 E2EE 同步、离线队列、多会话并发、LSP/AST-Grep、11 事件 Hooks、双向 MCP 与 reeve eval 评测闭环。" />
   <link rel="canonical" href="https://usereeve.si/zh/harness" />
   <link rel="alternate" hreflang="en" href="https://usereeve.si/harness" />
   <link rel="alternate" hreflang="zh-Hans" href="https://usereeve.si/zh/harness" />
@@ -22,15 +22,15 @@
   <meta property="og:site_name" content="Reeve" />
   <meta property="og:url" content="https://usereeve.si/zh/harness" />
   <meta property="og:title" content="Agent Harness 架构 — Reeve" />
-  <meta property="og:description" content="深入拆解 Reeve 生产级 Agent Harness 四层架构：OS 级执行沙箱（Seatbelt / bwrap + Landlock）、多会话并发与异步后台托管、冷启动减负与 LSP/AST-Grep、11 事件 Hooks、双向 MCP 与 reeve eval 评测闭环。" />
+  <meta property="og:description" content="深入拆解 Reeve 生产级 Agent Harness 四层架构与八大支柱：跨平台 OS 级命令与 Worker 插件强沙箱、Local × Cloud 双态执行、PBKDF2+AES-256-GCM 分层 E2EE 同步、离线队列、多会话并发、LSP/AST-Grep、11 事件 Hooks、双向 MCP 与 reeve eval 评测闭环。" />
   <meta property="og:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
   <meta property="og:locale" content="zh_CN" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Agent Harness 架构 — Reeve" />
-  <meta name="twitter:description" content="深入拆解 Reeve 生产级 Agent Harness 四层架构：OS 级执行沙箱（Seatbelt / bwrap + Landlock）、多会话并发与异步后台托管、冷启动减负与 LSP/AST-Grep、11 事件 Hooks、双向 MCP 与 reeve eval 评测闭环。" />
+  <meta name="twitter:description" content="深入拆解 Reeve 生产级 Agent Harness 四层架构与八大支柱：跨平台 OS 级命令与 Worker 插件强沙箱、Local × Cloud 双态执行、PBKDF2+AES-256-GCM 分层 E2EE 同步、离线队列、多会话并发、LSP/AST-Grep、11 事件 Hooks、双向 MCP 与 reeve eval 评测闭环。" />
   <meta name="twitter:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261202-3" />
+  <link rel="stylesheet" href="/styles.css?v=20261206-1" />
 </head>
 <body data-page="harness">
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -45,7 +45,7 @@
           <img class="brand-icon brand-mark-dark" src="/assets/reeve-mark-dark.png" alt="Reeve" width="24" height="24" />
           <img class="brand-icon brand-mark-light" src="/assets/reeve-mark-light.png" alt="Reeve" width="24" height="24" />
           <span>Reeve</span>
-          <span class="version-chip">v0.1.030</span>
+          <span class="version-chip">v0.1.050</span>
         </a>
 
         <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
@@ -84,7 +84,7 @@
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <a class="btn btn-primary btn-sm" href="/zh/download" data-i18n="nav.cta">下载 v0.1.031</a>
+          <a class="btn btn-primary btn-sm" href="/zh/download" data-i18n="nav.cta">下载 v0.1.050</a>
           <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
@@ -103,7 +103,7 @@
             <span class="hero-title-main" data-i18n="har.title1">以项目为边界的</span>
             <span class="hero-title-muted" data-i18n="har.title2">生产级 Multi-Agent Harness。</span>
           </h1>
-          <p class="subpage-desc" data-i18n="har.desc">Reeve 自身就是内置执行平面：模型调用、工具循环、OS 级沙箱、Git Worktree 隔离、上下文压缩、权限审批、检查点回滚、双向 MCP、W3C 追踪与回归评测全部运行在本地 Go 守护引擎中——让每一个 Agent 的行为可边界化、可审计、可回滚。</p>
+          <p class="subpage-desc" data-i18n="har.desc">Reeve 自身就是可本地也可云端部署的统一执行平面：模型调用、工具循环、命令与 Worker 插件 OS 强沙箱、Git Worktree 隔离、Local × Cloud 分层 E2EE 同步、离线队列、双向 MCP、W3C 追踪与回归评测全部跑在共享 Go 引擎中——让三端每一个 Agent 行为都可边界化、可审计、可回滚。</p>
         </div>
       </div>
     </section>
@@ -127,9 +127,10 @@
                 </div>
                 <div class="layer-pills">
                   <span class="layer-pill"><strong>Go/MyGo 原生桌面</strong> (Liquid Glass)</span>
-                  <span class="layer-pill"><strong>REST + SSE 流式批处理</strong></span>
+                  <span class="layer-pill"><strong>纯 Go 原生移动端</strong> (iPhone / Duo / iPadOS / Android)</span>
+                  <span class="layer-pill"><strong>旗舰 CLI</strong> (Bubble Tea TUI + Headless CI)</span>
+                  <span class="layer-pill"><strong>共享 Go SDK</strong> (<code>packages/client</code> · REST/SSE/WS)</span>
                   <span class="layer-pill"><strong>对外 MCP Server</strong> (18 Tools)</span>
-                  <span class="layer-pill"><strong>/mobile 远程访问</strong> (LAN / Tailscale)</span>
                 </div>
               </div>
 
@@ -139,11 +140,11 @@
                   <span class="layer-name">控制平面</span>
                 </div>
                 <div class="layer-pills">
-                  <span class="layer-pill"><strong>项目边界 &amp; 角色模型</strong></span>
-                  <span class="layer-pill"><strong>四列任务 DAG 状态机</strong></span>
-                  <span class="layer-pill"><strong>两级权限审批门禁</strong></span>
-                  <span class="layer-pill"><strong>共享黑板 (/board) &amp; 多话题直聊</strong></span>
-                  <span class="layer-pill"><strong>每轮自动文件检查点 (/checkpoints)</strong></span>
+                  <span class="layer-pill"><strong>项目边界 &amp; 能力路由器</strong> (Local / Cloud / Hybrid)</span>
+                  <span class="layer-pill"><strong>分层 E2EE 双向同步</strong> (<code>local_only</code> 三重隔离)</span>
+                  <span class="layer-pill"><strong>离线指令队列 &amp; APNs/FCM 推送中继</strong></span>
+                  <span class="layer-pill"><strong>四列任务 DAG 状态机 &amp; 两级审批门禁</strong></span>
+                  <span class="layer-pill"><strong>共享黑板 (/board) &amp; 自动检查点 (/checkpoints)</strong></span>
                 </div>
               </div>
 
@@ -153,13 +154,11 @@
                   <span class="layer-name">执行平面（Core Harness）</span>
                 </div>
                 <div class="layer-pills">
-                  <span class="layer-pill"><strong>多会话并发调度</strong> (workersWG)</span>
-                  <span class="layer-pill"><strong>作用域读写锁</strong> (effectLock)</span>
-                  <span class="layer-pill"><strong>OS 级沙箱</strong> (Seatbelt / bwrap+Landlock)</span>
-                  <span class="layer-pill"><strong>Git Worktree 并发分支隔离</strong></span>
-                  <span class="layer-pill"><strong>异步后台命令托管</strong> (Ctrl+B)</span>
-                  <span class="layer-pill"><strong>畸形工具调用自动纠偏</strong></span>
-                  <span class="layer-pill"><strong>W3C Span 遥测 &amp; reeve eval</strong></span>
+                  <span class="layer-pill"><strong>多会话并发调度</strong> (workersWG + effectLock)</span>
+                  <span class="layer-pill"><strong>OS 级命令 + Worker 插件强沙箱</strong> (Seatbelt / bwrap+Landlock / Win Job)</span>
+                  <span class="layer-pill"><strong>Cloud Node 容器沙箱 &amp; 托管探针/配额/休眠唤醒</strong></span>
+                  <span class="layer-pill"><strong>Git Worktree 隔离 &amp; 云端 Patch 安全回流</strong></span>
+                  <span class="layer-pill"><strong>异步后台命令 (Ctrl+B) &amp; W3C 遥测 / <code>reeve eval</code></strong></span>
                 </div>
               </div>
 
@@ -169,11 +168,11 @@
                   <span class="layer-name">能力平面</span>
                 </div>
                 <div class="layer-pills">
-                  <span class="layer-pill"><strong>云端模型协议</strong> (Claude / OpenAI / Gemini / DeepSeek)</span>
-                  <span class="layer-pill"><strong>ACP 会话池</strong> (6 大本机 Agent CLI)</span>
-                  <span class="layer-pill"><strong>生产级 LSP + AST-Grep</strong></span>
-                  <span class="layer-pill"><strong>Browser Use (CDP) &amp; Computer Use</strong></span>
-                  <span class="layer-pill"><strong>11 事件 Hooks &amp; <span data-plugin-count="total">85</span> 官方扩展</strong></span>
+                  <span class="layer-pill"><strong>多协议云端模型</strong> (Claude / OpenAI Responses / Gemini / DeepSeek)</span>
+                  <span class="layer-pill"><strong>ACP 会话池</strong> (20 款本机 Agent CLI)</span>
+                  <span class="layer-pill"><strong>生产级 LSP + AST-Grep + Design WCAG 2.1 审计</strong></span>
+                  <span class="layer-pill"><strong>Browser Use (CDP) &amp; 准实时 Computer Use 帧流</strong></span>
+                  <span class="layer-pill"><strong>11 事件 Hooks、Aide 个人连接器 &amp; <span data-plugin-count="total">86</span> 官方扩展</strong></span>
                 </div>
               </div>
             </div>
@@ -194,8 +193,8 @@
               <span data-i18n="common.clickZoom">点击放大 ↗</span>
             </div>
             <div class="shot-stage" data-lightbox-group data-lightbox-caption="[ fig.01 ] OS 级命令执行沙箱与两级工具权限配置界面" data-lightbox-caption-en="[ fig.01 ] OS Execution Sandbox & Two-Tier Tool Approval Settings">
-              <img class="shot-dark" src="/assets/shots/sandbox-settings-dark.webp?v=20261202-3" alt="Reeve OS 沙箱与工具权限实机界面（深色）" loading="lazy" />
-              <img class="shot-light" src="/assets/shots/sandbox-settings-light.webp?v=20261202-3" alt="Reeve OS 沙箱与工具权限实机界面（浅色）" loading="lazy" />
+              <img class="shot-dark" src="/assets/shots/sandbox-settings-dark.webp?v=20261206-1" alt="Reeve OS 沙箱与工具权限实机界面（深色）" loading="lazy" />
+              <img class="shot-light" src="/assets/shots/sandbox-settings-light.webp?v=20261206-1" alt="Reeve OS 沙箱与工具权限实机界面（浅色）" loading="lazy" />
             </div>
           </div>
 
@@ -209,8 +208,8 @@
               <span data-i18n="common.clickZoom">点击放大 ↗</span>
             </div>
             <div class="shot-stage" data-lightbox-group data-lightbox-caption="[ fig.02 ] 多智能体并发协同拓扑与步骤回放界面" data-lightbox-caption-en="[ fig.02 ] Multi-Agent Parallel Topology & Step Replay Inspector">
-              <img class="shot-dark" src="/assets/shots/swarm-graph-dark.webp?v=20261202-3" alt="Reeve 多智能体协同拓扑回放实机界面（深色）" loading="lazy" />
-              <img class="shot-light" src="/assets/shots/swarm-graph-light.webp?v=20261202-3" alt="Reeve 多智能体协同拓扑回放实机界面（浅色）" loading="lazy" />
+              <img class="shot-dark" src="/assets/shots/swarm-graph-dark.webp?v=20261206-1" alt="Reeve 多智能体协同拓扑回放实机界面（深色）" loading="lazy" />
+              <img class="shot-light" src="/assets/shots/swarm-graph-light.webp?v=20261206-1" alt="Reeve 多智能体协同拓扑回放实机界面（浅色）" loading="lazy" />
             </div>
           </div>
         </div>
@@ -221,8 +220,8 @@
     <section class="section section-bordered">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">SIX PRODUCTION PILLARS</span>
-          <h2 class="section-title" data-i18n="har.pTitle">面向真实研发的六大 Harness 核心支柱</h2>
+          <span class="eyebrow">EIGHT PRODUCTION PILLARS</span>
+          <h2 class="section-title" data-i18n="har.pTitle">面向真实研发的八大 Harness 核心支柱</h2>
           <p class="section-desc" data-i18n-html="har.pDesc">每一项能力均从后端执行引擎、本地数据库持久化到桌面/移动端 UI 全栈贯通，并经过 <code>-race</code> 并发测试与确定性回归门禁验证。</p>
         </div>
 
@@ -231,17 +230,17 @@
             <div class="cell-kicker">01 · INTERNAL/SANDBOX</div>
             <h3 class="cell-title">跨平台 OS 级执行沙箱与纵深边界防御</h3>
             <p class="cell-desc">
-              贯通 <code>run_command</code>、<code>code_exec</code> 与 <code>/api/system/sandbox-capabilities</code> 探针，提供 <code>off</code> / <code>workspace_write</code> / <code>read_only</code> 三档策略与 <code>allowNetwork</code> 独立开关。
+              贯通 <code>run_command</code>、<code>code_exec</code>、<strong>Worker 插件子进程（<code>plugin_sandbox</code>）</strong>与 <code>/api/system/sandbox-capabilities</code> 探针，提供 <code>off</code> / <code>workspace_write</code> / <code>read_only</code> 三档策略与 <code>allowNetwork</code> 独立开关。
             </p>
             <div class="doc-table-wrap" style="margin:6px 0 0;">
               <table class="doc-table">
                 <thead>
-                  <tr><th>平台</th><th>内核隔离机制</th><th>边界防护</th></tr>
+                  <tr><th scope="col">平台</th><th scope="col">内核隔离机制</th><th scope="col">边界防护</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td><strong>macOS</strong></td><td>动态生成 Seatbelt 策略</td><td>阻断工作区外写与入站网络</td></tr>
-                  <tr><td><strong>Linux</strong></td><td><code>bwrap</code> + 零依赖 <code>Landlock</code></td><td>ABI 探测与运行时探针</td></tr>
-                  <tr><td><strong>Windows</strong></td><td>受控策略降级 + 进程树清理</td><td>符号链接逃逸与 SSRF 拦截</td></tr>
+                  <tr><td><strong>macOS</strong></td><td>动态生成 Seatbelt 策略</td><td>阻断工作区外写、未授权插件外联与入站网络</td></tr>
+                  <tr><td><strong>Linux</strong></td><td><code>bwrap</code> + 零依赖 <code>Landlock</code></td><td>ABI 探测、<code>--unshare-net</code> 代理桥接与探针</td></tr>
+                  <tr><td><strong>Windows</strong></td><td>Job Object + Restricted Token</td><td>进程树回收、Low Integrity 降权与 SSRF 拦截</td></tr>
                 </tbody>
               </table>
             </div>
@@ -314,6 +313,32 @@
               <li><span class="spec-check">✓</span><span><strong>单一计费真源与用量可观测</strong>：精确核算云端模型、Prompt Cache、工具压缩节省与本地 ACP CLI 用量配额。</span></li>
             </ul>
           </article>
+
+          <article class="bento-cell span-6">
+            <div class="cell-kicker">07 · LOCAL × CLOUD &amp; E2EE SYNC</div>
+            <h3 class="cell-title">双态能力路由、分层 E2EE 同步与个人云托管就绪</h3>
+            <p class="cell-desc">
+              以本机 SQLite（Schema v6）为隐私主库，按工具域自动在 Local 与 Cloud Node 之间热切换，兼顾隐私底线与 7×24 离机在线。
+            </p>
+            <ul class="spec-list">
+              <li><span class="spec-check">✓</span><span><strong>Capability Router</strong>：按 <code>local_only</code> / <code>cloud_capable</code> / <code>sandboxed_code</code> 标签与本机在线态智能路由，支持会话级一键锁定载体与云端 Git Patch 审计回流。</span></li>
+              <li><span class="spec-check">✓</span><span><strong>分层 E2EE 同步（PBKDF2 + AES-256-GCM）</strong>：Aide 个人空间双向增量同步，标记 <code>local_only</code> 的隐私记忆在写库、同步日志与拉取层三重拦截绝不上云；冲突保留双版本人工裁决。</span></li>
+              <li><span class="spec-check">✓</span><span><strong>离线指令队列 &amp; 个人云托管控制器</strong>：支持手机离线排队、宿主机上线认领审批、APNs/FCM 推送中继，以及 <code>/healthz</code> / <code>/readyz</code> 无唤醒探针、并发/RPM/存储配额与空闲休眠毫秒级唤醒。</span></li>
+            </ul>
+          </article>
+
+          <article class="bento-cell span-6">
+            <div class="cell-kicker">08 · SHARED CORE &amp; TRI-CLIENT PROTOCOL</div>
+            <h3 class="cell-title">三端共享 Go 底座、旗舰 CLI 与全形态原生移动端</h3>
+            <p class="cell-desc">
+              桌面端、移动端与旗舰终端完全复用同一套 <code>packages/protocol</code>、<code>packages/client</code> 与 <code>packages/ui</code>，彻底杜绝影子 DTO 与端间割裂。
+            </p>
+            <ul class="spec-list">
+              <li><span class="spec-check">✓</span><span><strong><code>packages/client</code> 统一 SDK</strong>：封装幂等头、SSE 断点续传、RFC 6455 WS 退避重连与 <code>EndpointResolver</code> 双上游自动切换。</span></li>
+              <li><span class="spec-check">✓</span><span><strong>旗舰 CLI（<code>apps/cli</code>）</strong>：Bubble Tea 60fps TUI、<code>0600</code> 权限 <code>runtime.token</code> 秒连本机后台、内联 Diff 批注、<code>reeve run --json --cloud</code> 无头 CI 与 SHA-256 验签自更新 <code>reeve upgrade</code>。</span></li>
+              <li><span class="spec-check">✓</span><span><strong>纯 Go 移动端（<code>apps/mobile-native</code>）</strong>：准实时远程桌面帧流、iPhone Duo 折叠屏与 iPadOS 三栏/外接键鼠/多窗、离线 AES-256-GCM 缓存、Share Sheet 与桌面小组件桥接。</span></li>
+            </ul>
+          </article>
         </div>
 
         
@@ -326,7 +351,7 @@
         <div class="portal-grid reveal">
           <a href="/zh/plugins" class="portal-card">
             <span class="eyebrow" style="margin-bottom:4px;">NEXT · EXTENSIONS</span>
-            <h3 class="cell-title" data-i18n="har.n1Title">浏览 85 款官方扩展与 7 大原生插槽</h3>
+            <h3 class="cell-title" data-i18n="har.n1Title">浏览 86 款官方扩展与 7 大原生插槽</h3>
             <p class="cell-desc" data-i18n="har.n1Desc">了解 Reeve 如何用零 WebView、进程隔离的声明式协议将外部基础设施接入同一个 Harness。</p>
             <span class="portal-link" data-i18n="har.n1Link">进入插件生态 →</span>
           </a>
@@ -364,7 +389,7 @@
     </div>
   </footer>
 
-  <script src="/locales/zh.js?v=20261202-3"></script>
-  <script src="/app.js?v=20261202-3"></script>
+  <script src="/locales/zh.js?v=20261206-1"></script>
+  <script src="/app.js?v=20261206-1"></script>
 </body>
 </html>

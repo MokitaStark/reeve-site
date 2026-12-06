@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>使用文档 — Reeve</title>
-  <meta name="description" content="Reeve 官方使用文档：一键验签安装、3 步快速上手、模型与 ACP CLI 配置、斜杠指令速查、OS 沙箱与 Hooks、Design Studio 及插件 CLI / 安全契约开发指南。" />
+  <meta name="description" content="Reeve 官方使用文档：GitHub/Gitee 双源一键验签安装、旗舰 CLI、20 款 ACP CLI 与原生模型协议、斜杠指令速查、命令与插件 OS 强沙箱、三端协同与 Personal Cloud Node、Design WCAG 2.1 审计、插件开发规范与 Ed25519 双源更新。" />
   <link rel="canonical" href="https://usereeve.si/zh/docs" />
   <link rel="alternate" hreflang="en" href="https://usereeve.si/docs" />
   <link rel="alternate" hreflang="zh-Hans" href="https://usereeve.si/zh/docs" />
@@ -22,15 +22,15 @@
   <meta property="og:site_name" content="Reeve" />
   <meta property="og:url" content="https://usereeve.si/zh/docs" />
   <meta property="og:title" content="使用文档 — Reeve" />
-  <meta property="og:description" content="Reeve 官方使用文档：一键验签安装、3 步快速上手、模型与 ACP CLI 配置、斜杠指令速查、OS 沙箱与 Hooks、Design Studio 及插件 CLI / 安全契约开发指南。" />
+  <meta property="og:description" content="Reeve 官方使用文档：GitHub/Gitee 双源一键验签安装、旗舰 CLI、20 款 ACP CLI 与原生模型协议、斜杠指令速查、命令与插件 OS 强沙箱、三端协同与 Personal Cloud Node、Design WCAG 2.1 审计、插件开发规范与 Ed25519 双源更新。" />
   <meta property="og:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
   <meta property="og:locale" content="zh_CN" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="使用文档 — Reeve" />
-  <meta name="twitter:description" content="Reeve 官方使用文档：一键验签安装、3 步快速上手、模型与 ACP CLI 配置、斜杠指令速查、OS 沙箱与 Hooks、Design Studio 及插件 CLI / 安全契约开发指南。" />
+  <meta name="twitter:description" content="Reeve 官方使用文档：GitHub/Gitee 双源一键验签安装、旗舰 CLI、20 款 ACP CLI 与原生模型协议、斜杠指令速查、命令与插件 OS 强沙箱、三端协同与 Personal Cloud Node、Design WCAG 2.1 审计、插件开发规范与 Ed25519 双源更新。" />
   <meta name="twitter:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261202-3" />
+  <link rel="stylesheet" href="/styles.css?v=20261206-1" />
 </head>
 <body data-page="docs">
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -45,7 +45,7 @@
           <img class="brand-icon brand-mark-dark" src="/assets/reeve-mark-dark.png" alt="Reeve" width="24" height="24" />
           <img class="brand-icon brand-mark-light" src="/assets/reeve-mark-light.png" alt="Reeve" width="24" height="24" />
           <span>Reeve</span>
-          <span class="version-chip">v0.1.030</span>
+          <span class="version-chip">v0.1.050</span>
         </a>
 
         <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
@@ -84,7 +84,7 @@
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <a class="btn btn-primary btn-sm" href="/zh/download" data-i18n="nav.cta">下载 v0.1.031</a>
+          <a class="btn btn-primary btn-sm" href="/zh/download" data-i18n="nav.cta">下载 v0.1.050</a>
           <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
@@ -98,11 +98,11 @@
     <section class="subpage-hero">
       <div class="container">
         <div class="subpage-hero-inner">
-          <span class="eyebrow">DOCUMENTATION · <span data-reeve-version>v0.1.030</span></span>
+          <span class="eyebrow">DOCUMENTATION · <span data-reeve-version>v0.1.050</span></span>
           <h1 class="subpage-title">
             <span class="hero-title-main" data-i18n="doc.title">Reeve 使用文档</span>
           </h1>
-          <p class="subpage-desc" data-i18n="doc.desc">面向个人开发者与工程团队的完整操作指南：涵盖一键验签安装、模型与 ACP CLI 配置、多智能体斜杠指令、OS 级安全沙箱与 Hooks、Design Studio 与原生插件开发规范。</p>
+          <p class="subpage-desc" data-i18n="doc.desc">面向个人开发者与工程团队的完整操作指南：涵盖 GitHub/Gitee 双源安装、旗舰 CLI、20 款 ACP CLI、全量斜杠指令、命令与插件 OS 强沙箱、三端协同与 Personal Cloud Node、Design WCAG 2.1 审计与原生插件开发规范。</p>
         </div>
       </div>
     </section>
@@ -121,7 +121,7 @@
           <div class="docs-nav-group">
             <div class="docs-nav-heading" data-i18n="doc.g2">Harness 与协同</div>
             <a href="#sandbox" class="docs-nav-link" data-i18n="doc.n4">5. OS 沙箱、审批与 Hooks</a>
-            <a href="#aide-mobile" class="docs-nav-link" data-i18n="doc.n5">6. Design Studio、Aide 与远程</a>
+            <a href="#aide-mobile" class="docs-nav-link" data-i18n="doc.n5">6. 三端、云节点、Design 与 Aide</a>
           </div>
           <div class="docs-nav-group">
             <div class="docs-nav-heading" data-i18n="doc.g3">扩展与发布</div>
@@ -142,18 +142,32 @@
 
               <div class="doc-code-card">
                 <div class="doc-code-head">
-                  <span>macOS (Apple Silicon) / Linux (x86_64)</span>
+                  <span>macOS (Apple Silicon) / Linux (x86_64) · GitHub 官方源 / Gitee 国内镜像</span>
                   <button type="button" class="copy-mini-btn" data-copy-target="docUnixInstall" data-i18n="common.copy">复制</button>
                 </div>
-                <pre id="docUnixInstall">curl -fsSL https://github.com/MokitaStark/reeve-releases/releases/latest/download/install.sh | sh</pre>
+                <pre id="docUnixInstall">curl -fsSL https://github.com/MokitaStark/reeve-releases/releases/latest/download/install.sh | sh
+# 国内网络可使用 Gitee 镜像（同样强制 Ed25519 验签）
+curl -fsSL https://gitee.com/mokitaCheng/reeve-releases/raw/main/install.sh | REEVE_SOURCE=gitee sh</pre>
               </div>
 
               <div class="doc-code-card">
                 <div class="doc-code-head">
-                  <span>Windows (x64 / ARM64 PowerShell)</span>
+                  <span>Windows (x64 / ARM64 PowerShell) · GitHub / Gitee 双源</span>
                   <button type="button" class="copy-mini-btn" data-copy-target="docWinInstall" data-i18n="common.copy">复制</button>
                 </div>
-                <pre id="docWinInstall">irm https://github.com/MokitaStark/reeve-releases/releases/latest/download/install.ps1 | iex</pre>
+                <pre id="docWinInstall">irm https://github.com/MokitaStark/reeve-releases/releases/latest/download/install.ps1 | iex
+# 国内镜像：
+$env:REEVE_SOURCE="gitee"; irm https://gitee.com/mokitaCheng/reeve-releases/raw/main/install.ps1 | iex</pre>
+              </div>
+
+              <div class="doc-code-card">
+                <div class="doc-code-head">
+                  <span>旗舰终端 CLI（独立包管理器安装与自更新）</span>
+                  <button type="button" class="copy-mini-btn" data-copy-target="docCliPkgInstall" data-i18n="common.copy">复制</button>
+                </div>
+                <pre id="docCliPkgInstall">brew install MokitaStark/tap/reeve      # macOS / Linux
+winget install MokitaStark.Reeve        # Windows (或 scoop install reeve)
+reeve upgrade                           # SHA-256 强制验签与原子回滚自更新</pre>
               </div>
 
               <h3>3 步开启多智能体工程协作</h3>
@@ -175,21 +189,21 @@
                 Reeve 支持云端模型协议与本机 ACP（Agent Client Protocol）命令行智能体在同一项目内同权混编，不绑定任何单一供应商。
               </p>
               <ul class="doc-provider-strip" aria-label="Supported Model Providers">
-                <li class="compat-brand"><img class="compat-icon" src="/assets/models/anthropic.svg?v=20261202-3" alt="Claude" width="20" height="20" loading="lazy" /><span>Claude</span></li>
-                <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/openai.svg?v=20261202-3" alt="OpenAI" width="20" height="20" loading="lazy" /><span>OpenAI</span></li>
-                <li class="compat-brand"><img class="compat-icon" src="/assets/models/gemini.svg?v=20261202-3" alt="Gemini" width="20" height="20" loading="lazy" /><span>Gemini</span></li>
-                <li class="compat-brand"><img class="compat-icon" src="/assets/models/deepseek.svg?v=20261202-3" alt="DeepSeek" width="20" height="20" loading="lazy" /><span>DeepSeek</span></li>
-                <li class="compat-brand"><img class="compat-icon" src="/assets/models/qwen.svg?v=20261202-3" alt="Qwen" width="20" height="20" loading="lazy" /><span>Qwen</span></li>
-                <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/kimi.svg?v=20261202-3" alt="Kimi" width="20" height="20" loading="lazy" /><span>Kimi</span></li>
-                <li class="compat-brand"><img class="compat-icon" src="/assets/models/zhipu.svg?v=20261202-3" alt="GLM / Z.AI" width="20" height="20" loading="lazy" /><span>GLM / Z.AI</span></li>
-                <li class="compat-brand"><img class="compat-icon" src="/assets/models/minimax.svg?v=20261202-3" alt="MiniMax" width="20" height="20" loading="lazy" /><span>MiniMax</span></li>
-                <li class="compat-brand"><img class="compat-icon" src="/assets/models/siliconflow.svg?v=20261202-3" alt="SiliconFlow" width="20" height="20" loading="lazy" /><span>SiliconFlow</span></li>
-                <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/openrouter.svg?v=20261202-3" alt="OpenRouter" width="20" height="20" loading="lazy" /><span>OpenRouter</span></li>
-                <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/ollama.svg?v=20261202-3" alt="Ollama" width="20" height="20" loading="lazy" /><span>Ollama</span></li>
+                <li class="compat-brand"><img class="compat-icon" src="/assets/models/anthropic.svg?v=20261206-1" alt="Claude" width="20" height="20" loading="lazy" /><span>Claude</span></li>
+                <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/openai.svg?v=20261206-1" alt="OpenAI" width="20" height="20" loading="lazy" /><span>OpenAI</span></li>
+                <li class="compat-brand"><img class="compat-icon" src="/assets/models/gemini.svg?v=20261206-1" alt="Gemini" width="20" height="20" loading="lazy" /><span>Gemini</span></li>
+                <li class="compat-brand"><img class="compat-icon" src="/assets/models/deepseek.svg?v=20261206-1" alt="DeepSeek" width="20" height="20" loading="lazy" /><span>DeepSeek</span></li>
+                <li class="compat-brand"><img class="compat-icon" src="/assets/models/qwen.svg?v=20261206-1" alt="Qwen" width="20" height="20" loading="lazy" /><span>Qwen</span></li>
+                <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/kimi.svg?v=20261206-1" alt="Kimi" width="20" height="20" loading="lazy" /><span>Kimi</span></li>
+                <li class="compat-brand"><img class="compat-icon" src="/assets/models/zhipu.svg?v=20261206-1" alt="GLM / Z.AI" width="20" height="20" loading="lazy" /><span>GLM / Z.AI</span></li>
+                <li class="compat-brand"><img class="compat-icon" src="/assets/models/minimax.svg?v=20261206-1" alt="MiniMax" width="20" height="20" loading="lazy" /><span>MiniMax</span></li>
+                <li class="compat-brand"><img class="compat-icon" src="/assets/models/siliconflow.svg?v=20261206-1" alt="SiliconFlow" width="20" height="20" loading="lazy" /><span>SiliconFlow</span></li>
+                <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/openrouter.svg?v=20261206-1" alt="OpenRouter" width="20" height="20" loading="lazy" /><span>OpenRouter</span></li>
+                <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/ollama.svg?v=20261206-1" alt="Ollama" width="20" height="20" loading="lazy" /><span>Ollama</span></li>
               </ul>
               <ul class="spec-list">
-                <li><span class="spec-check">✓</span><span><strong>云端协议</strong>：原生兼容 Anthropic Claude、OpenAI、Google Gemini、DeepSeek 及任意 OpenAI-Compatible 自定义网关；支持全局对话参数配置（Temperature、Top P、最大输出 Token、默认推理强度、历史条数与自定义系统指令）。</span></li>
-                <li><span class="spec-check">✓</span><span><strong>ACP 本机 CLI 纳管</strong>：统一纳管本机已安装的 <strong>Claude Code、Codex、Gemini CLI、Aider、OpenCode、Goose</strong>，应用内支持实时扫描 ACP 日志并监控今日用量与速率配额窗口（<code>/api/metrics/acp-usage</code> 与 <code>/api/metrics/acp-limits</code>）。</span></li>
+                <li><span class="spec-check">✓</span><span><strong>多协议云端模型</strong>：原生兼容 Anthropic Claude、OpenAI（含 <code>openai-responses</code> 推理密文透传）、Google Gemini 原生流式协议、DeepSeek、通义千问、Kimi、GLM、MiniMax、SiliconFlow、OpenRouter、Ollama 及任意自定义网关。</span></li>
+                <li><span class="spec-check">✓</span><span><strong>ACP 本机 CLI 纳管（20 款官方品牌图标）</strong>：统一纳管本机已安装的 <strong>Claude Code、Codex、Gemini CLI、Antigravity、Cursor、OpenCode、Qwen Code、Aider、Goose</strong> 等 20 款 Agent CLI，支持实时扫描用量与速率配额窗口（<code>/api/metrics/acp-usage</code> 与 <code>/api/metrics/acp-limits</code>）。</span></li>
                 <li><span class="spec-check">✓</span><span><strong>多阶段模型编排器（Model Orchestrator）</strong>：在设置中可为 <code>plan</code>（规划）、<code>execute</code>（实现）与 <code>test</code>（测试验收）三个阶段分别指派最合适的模型，简单问答直答、复杂任务自动跨阶段切换。</span></li>
                 <li><span class="spec-check">✓</span><span><strong>全局自由智能体预设</strong>：在「设置 → 智能体」自由创建、编辑与随时删除全局角色（存储于 <code>@reeve</code>），任意项目或个人对话中直接 <code>@角色名</code> 呼出。</span></li>
               </ul>
@@ -295,8 +309,9 @@
                     <tr><td><code>/grill-me</code></td><td>访谈</td><td>只读深度访谈模式：写代码前通过结构化追问对齐需求与架构决策</td></tr>
                     <tr><td><code>/checkpoints</code> · <code>/rollback</code></td><td>回滚</td><td>查阅每轮自动保存的文件变更快照，执行冲突感知差异预览与安全回滚</td></tr>
                     <tr><td><code>/compact</code></td><td>上下文</td><td>手动或在高水位提示下压缩长对话上下文，生成历史分界摘要卡</td></tr>
-                    <tr><td><code>/create</code></td><td>扩展</td><td>创造模式：用自然语言生成原生插件或主题，经 <code>slotVerification</code> 自检后热挂载</td></tr>
+                    <tr><td><code>/create</code></td><td>扩展</td><td>创造模式：用自然语言一键脚手架生成 4 类插件（<code>worker</code> / <code>config</code> / <code>theme</code> / <code>genui-style</code>），经结构化审批卡与 SHA-256 防 TOCTOU 锁定热挂载</td></tr>
                     <tr><td><code>/plugins</code> · <code>/usage</code></td><td>管理</td><td>直达独立全屏「扩展」工作区（插件 / Skills / MCP）或独立「用量统计」弹窗</td></tr>
+                    <tr><td><code>/mobile</code> · <code>/bill</code></td><td>协同</td><td>生成移动端局域网/Tailscale 扫码配对码 / 导出 2x Retina 三联冲孔算力票据海报</td></tr>
                     <tr><td><code>/screenshot</code> · <code>⌘⇧S</code></td><td>捕获</td><td>发起原生区域截屏、自动避让主窗全屏快照或指定应用窗口离屏快照</td></tr>
                     <tr><td><code>/perm-approve</code> · <code>/perm-full</code></td><td>权限</td><td>在「请求批准」与「完全访问」两级工具权限模式间快速切换</td></tr>
                     <tr><td><code>Ctrl+B</code></td><td>终端</td><td>将运行中的 <code>run_command</code> 无损转为后台持久化托管命令，结束后自动抓检查点</td></tr>
@@ -316,12 +331,12 @@
               <p>
                 Reeve 的 Harness 层默认按最小权限与纵深防御设计，确保 Agent 在本机执行命令、修改文件或访问网络时全程可控。
               </p>
-              <h3>OS 级执行沙箱（设置 → 通用）</h3>
+              <h3>OS 级执行沙箱（命令执行 + Worker 插件强隔离）</h3>
               <ul class="spec-list">
-                <li><span class="spec-check">•</span><span><code>workspace_write</code>（推荐）：仅允许在当前项目工作区与安全临时目录内写入，工作区外路径与越界符号链接一律拦截。</span></li>
+                <li><span class="spec-check">•</span><span><code>workspace_write</code>（推荐）：仅允许在当前项目工作区与安全临时目录内写入，工作区外路径与越界符号链接一律拦截；Windows 端使用零 CGO Win32 Job Object + <code>CreateRestrictedToken</code> 降权防护。</span></li>
                 <li><span class="spec-check">•</span><span><code>read_only</code>：纯只读隔离模式，适用于代码审查、安全排查与只读测试验证。</span></li>
-                <li><span class="spec-check">•</span><span><code>off</code>：关闭 OS 级进程沙箱（仍保留工作区路径校验、危险命令分类审批与 SSRF 防护）。</span></li>
-                <li><span class="spec-check">•</span><span><code>allowNetwork</code> 独立开关：控制沙箱内子进程是否允许外联网络（macOS Seatbelt 默认阻断入站监听）。</span></li>
+                <li><span class="spec-check">•</span><span><strong>Worker 插件运行时沙箱（<code>plugin_sandbox</code>）</strong>：<code>spawnWorkerPlugin</code> 根据插件清单声明权限自动下发 macOS Seatbelt / Linux <code>bwrap</code>+Landlock / Windows 隔离边界，运行时硬拦截越权读写与网络请求。</span></li>
+                <li><span class="spec-check">•</span><span><code>allowNetwork</code> 独立开关：控制沙箱内子进程是否允许外联网络（macOS Seatbelt 默认阻断入站监听，Linux <code>bwrap</code> 支持 <code>--unshare-net</code> 命名空间代理桥接）。</span></li>
               </ul>
 
               <h3>11 事件生命周期 Hooks</h3>
@@ -336,14 +351,26 @@
           <!-- 6. Design Studio, Aide, LoopForge & Mobile -->
           <section class="doc-section" id="aide-mobile">
             <div data-active-lang-block="zh">
-              <h2>6. 全屏 Design Studio、Aide、LoopForge、多语言与远程协同</h2>
+              <h2>6. 全端协同：纯 Go 移动端、旗舰 CLI、Cloud Node、Design Studio 与 Aide</h2>
               <ul class="spec-list">
-                <li><span class="spec-check">✓</span><span><strong>独立全屏 Design Studio（<code>Work / Aide / Design</code> 三空间切换）</strong>：基于 <code>.reeve/DESIGN.md</code> 与 <code>.reeve/design-tokens.json</code> 固化项目 Design DNA；在 100% 铺满的无限点阵画布中并发探索桌面端与移动端多套方案，支持 React / Vue / SVG / HTML 代码流实时预览、AI 实时操控轨迹（diff 增量提示）、多选画板一键卷帘对比 / 融合 / 横向对齐，以及携带选中画板上下文直接转交 Work 空间继续工程实现。</span></li>
-                <li><span class="spec-check">✓</span><span><strong>Aide 个人空间</strong>：包含每日简报（Briefing）、灵感火花（Sparks）、多模态知识库、力导向交互式知识图谱与媒体图库（含视频支持）。讨论成熟后点击「以此新建工作项目…」即可携带上下文直接落地代码仓。</span></li>
-                <li><span class="spec-check">✓</span><span><strong>LoopForge 2D 自动化流程画布</strong>：支持四端口贝塞尔连线（含失败自动返工回边）、自然语言 AI 自动生成流程图、节点单步试跑、人工审批门与标准 5 段 Cron 表达式定时巡检。</span></li>
-                <li><span class="spec-check">✓</span><span><strong>11 国语言即时热切换</strong>：在「设置 → 通用 → 语言与地区」支持「自动（系统默认）」及简体中文、繁體中文、English、日本語、한국어、Deutsch、Français、Español、Português、Italiano、Русский 共 11 种界面语言无重启即时切换（不影响 AI 对话语言）。</span></li>
-                <li><span class="spec-check">✓</span><span><strong>移动端远程协同（<code>/mobile</code> 已可用 · 原生 App 敬请期待）</strong>：在「设置 → 移动端与远程」开启局域网或 Tailscale 安全监听，即可通过 5 分钟单次 6 位配对码或二维码接入内置 <code>/mobile</code> 浏览器远程控制台进行状态同步、工具审批与紧急暂停；iOS 与 Android 原生伴侣客户端正在深度打磨中，敬请期待。</span></li>
+                <li><span class="spec-check">✓</span><span><strong>纯 Go 原生移动端（iOS / iPhone Duo / iPadOS / Android）</strong>：共享 <code>packages/client</code> 实现 LAN/Tailscale 与个人 Cloud Node <strong>双上游自动切换</strong>；提供低延迟远程桌面操控（虚拟触控板、修饰键条、窗口/显示器切换、剪贴板与急停红线），深度适配 <strong>iPhone Duo 折叠屏</strong>（外屏/内屏开合零断流、45°–120° 悬停迷你笔记本与中缝铰链避让）与 <strong>iPadOS</strong>（三栏主从分栏、外接键鼠透传与独立远控/终端多窗），并内置语音 ASR/Live、Share Sheet 投喂、AES-256-GCM 离线加密阅读、桌面小组件桥接与 App Store <code>PrivacyInfo.xcprivacy</code> 合规清单。</span></li>
+                <li><span class="spec-check">✓</span><span><strong>旗舰终端 CLI（<code>apps/cli</code> · 纯 Go Bubble Tea）</strong>：通过 <code>0600</code> 权限 <code>runtime.token</code> 毫秒级免密附着本机后台，提供 60fps TUI、<code>@</code> 文件/角色引用、内联 Diff 批注返工、<code>--worktree</code> 沙箱、<code>reeve run --json --cloud</code> 无头 CI、<code>attach</code>、<code>sync</code>、<code>schedule</code>、<code>node</code> 运维与 SHA-256 验签自更新 <code>reeve upgrade</code>。</span></li>
+                <li><span class="spec-check">✓</span><span><strong>个人 Cloud Agent Node、分层 E2EE 同步与 Aide 个人连接器</strong>：通过 <code>reeve node init &amp;&amp; reeve node up</code> 或 <code>docker compose up -d</code> 三分钟部署个人云节点（预备 Fly.io / K8s / Render 托管探针、配额与休眠唤醒）；PBKDF2 + AES-256-GCM 分层同步保障 <code>local_only</code> 隐私记忆三重隔离绝不上云；支持离线指令队列、APNs/FCM 推送中继，以及邮件/日历 ICS/RSS/飞书/Slack/Telegram/GitHub 签名入站 Webhook（<code>/api/webhooks/aide/{connectorId}</code>）。</span></li>
+                <li><span class="spec-check">✓</span><span><strong>Design Studio WCAG 2.1 审计 &amp; LoopForge 混编调试</strong>：Design Studio 新增 WCAG 2.1 对比度/字阶/多端预览一致性审计（<code>POST /design/audit</code>）；LoopForge 支持单节点本机/云端混编与零副作用 Dry-Run 调试；桌面全局设置（<code>⌘,</code>）升级为保留左侧图标栏的满幅嵌入工作区视图。</span></li>
+                <li><span class="spec-check">✓</span><span><strong>11 国语言即时热切换</strong>：在「设置 → 通用 → 语言与地区」支持「自动（系统默认）」及简体中文、繁體中文、English、日本語、한국어、Deutsch、Français、Español、Português、Italiano、Русский 共 11 种界面语言无重启即时切换。</span></li>
               </ul>
+
+              <div class="doc-code-card">
+                <div class="doc-code-head">
+                  <span>常用旗舰 CLI、云节点与分层同步命令速查</span>
+                  <button type="button" class="copy-mini-btn" data-copy-target="docCloudCliCmd" data-i18n="common.copy">复制</button>
+                </div>
+                <pre id="docCloudCliCmd">reeve                                     # 启动 60fps 旗舰 TUI（自动秒连本机后台）
+reeve run "修复 CI 失败测试" --json --cloud  # 无头 CI 模式（支持 --worktree / --node）
+reeve node init &amp;&amp; reeve node up          # 3 分钟初始化并拉起个人 Cloud Agent Node
+reeve sync status &amp;&amp; reeve sync now       # 查看 E2EE 同步水位、local_only 策略与冲突审计
+reeve schedule list                       # 管理云端 Cron 巡检与定时任务</pre>
+              </div>
             </div>
 
             
@@ -415,8 +442,8 @@ reeve plugin reload my-plugin                     # 立即重同步开发态源�
   "downloadUrl": "https://github.com/your-github-handle/reeve-my-awesome-plugin/archive/refs/tags/v1.0.0.tar.gz",
   "sha256": "&lt;64位SHA256&gt;",
   "kind": "worker",
-  "reeveVersion": "&gt;=0.1.031",
-  "updatedAt": "2026-12-01"
+  "reeveVersion": "&gt;=0.1.050",
+  "updatedAt": "2026-12-06"
 }</pre>
               </div>
               <div class="doc-code-card">
@@ -433,7 +460,7 @@ reeve plugin reload my-plugin                     # 立即重同步开发态源�
               <h3>插件开发四条黄金守则与运行时契约</h3>
               <ul class="spec-list">
                 <li><span class="spec-check">01</span><span><strong>严禁污染 <code>stdout</code>，善用 <code>ctx.effect</code> 自动回收</strong>：Worker 通过 <code>stdin/stdout</code> 单行 JSON-Line 通信，禁止调用 <code>console.log</code>（诊断请用 <code>console.error</code> 进入脱敏日志环）；在 <code>activate(ctx)</code> 中注册定时器、连接或监听器时使用 <code>ctx.effect</code> / <code>ctx.onDispose</code>，停用、重载或激活失败时宿主按 LIFO 逆序自动清理。</span></li>
-                <li><span class="spec-check">02</span><span><strong>官方插件零 <code>node_modules</code>，第三方支持独立仓库分发</strong>：85 款官方内置插件坚持纯标准库零依赖极速离线（20 MB 上限）；社区与团队插件支持通过外部 GitHub 仓库或私有 <code>registry.json</code> 压缩包分发，安装前经权限风险分级弹窗审批与 <code>SHA-256</code> 完整性校验。</span></li>
+                <li><span class="spec-check">02</span><span><strong>官方插件零 <code>node_modules</code>，运行时受 OS 强沙箱约束</strong>：86 款官方内置插件坚持纯标准库零依赖极速离线（20 MB 上限）；所有 Worker 插件均按清单权限注入 OS 级沙箱边界，社区外部仓库分发经权限审批卡与 <code>SHA-256</code> 防 TOCTOU 锁定。</span></li>
                 <li><span class="spec-check">03</span><span><strong>完整声明式契约（权限 / 授权 / 配置 / 依赖）</strong>：纯查询工具如实标记 <code>"readOnly": true</code>；接入云服务或 SaaS 优先声明 <code>manifest.auth</code>（复用平台 OAuth 2.0 PKCE、CLI 会话或加密凭据保险箱）；可调参数通过 <code>configSchema</code> 声明自动生成设置表单；跨插件依赖通过 <code>manifest.dependencies</code> 声明，由宿主执行 SemVer 校验、环路拦截（<code>409</code>）与反向 <code>DependedBy</code> 保护。</span></li>
                 <li><span class="spec-check">04</span><span><strong>路径防穿越、凭据脱敏与静态媒体安全</strong>：文件操作严格限定在 <code>context.project.rootPath</code> 且防符号链接逃逸；外部鉴权请求设置 <code>redirect: 'error'</code>；双语 <code>locale/*.json</code>（最多 8 种 BCP-47 语言）、<code>docs/DETAIL.md</code>（≤128 KiB）与 <code>previews</code>（≤4 项，SVG 白名单净化且禁空壳、位图限 4096×4096 防解压炸弹）均为零代码静态加载。</span></li>
               </ul>
@@ -457,7 +484,7 @@ reeve plugin reload my-plugin                     # 立即重同步开发态源�
                 <a href="https://github.com/MokitaStark/reeve-releases/blob/main/update.pub" target="_blank" rel="noopener noreferrer" style="color:var(--accent); text-decoration:underline;">MokitaStark/reeve-releases/update.pub</a>。
               </p>
               <p>
-                桌面端内置自研更新管理器（「设置 → 应用更新」及侧栏底栏悬浮更新卡片），直连静态签名资产规避 GitHub API 速率限制，支持稳定版与 Beta 通道增量升级，并在每次升级替换前自动执行本地 SQLite 数据库热备份。
+                桌面端内置自研更新管理器（「设置 → 应用更新」及侧栏底栏悬浮更新卡片），支持 <strong>自动 / GitHub / Gitee</strong> 三路更新源切换（默认优先 GitHub，12 秒受阻自动无缝回退至 Gitee 国内镜像），直连静态签名资产规避 API 限流，并在每次升级替换前自动执行本地 SQLite 数据库热备份。CLI 端同步提供 <code>reeve upgrade</code> 强制校验 <code>checksums.txt</code> SHA-256 与原子回滚自更新。
               </p>
             </div>
 
@@ -491,7 +518,7 @@ reeve plugin reload my-plugin                     # 立即重同步开发态源�
     </div>
   </footer>
 
-  <script src="/locales/zh.js?v=20261202-3"></script>
-  <script src="/app.js?v=20261202-3"></script>
+  <script src="/locales/zh.js?v=20261206-1"></script>
+  <script src="/app.js?v=20261206-1"></script>
 </body>
 </html>

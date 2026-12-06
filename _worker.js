@@ -24,7 +24,7 @@ const FALLBACK_CONTRIBUTORS = [
     contributions: 12,
     maintainer: true,
     firstCommitAt: "2026-11-16T03:17:49Z",
-    lastCommitAt: "2026-12-01T05:02:03Z"
+    lastCommitAt: "2026-12-06T13:40:47Z"
   }
 ];
 
@@ -34,7 +34,8 @@ const FALLBACK_TIMELINE = [
   { date: "2026-11-28T15:52:11Z", version: "0.1.025", login: "MokitaStark", message: "chore: sync official plugins from reeve v0.1.025" },
   { date: "2026-11-30T05:10:49Z", version: "0.1.027", login: "MokitaStark", message: "chore: sync official plugins from reeve v0.1.027" },
   { date: "2026-11-30T12:17:17Z", version: "0.1.028", login: "MokitaStark", message: "chore: sync official plugins from reeve v0.1.028" },
-  { date: "2026-12-01T05:02:03Z", version: "0.1.030", login: "MokitaStark", message: "chore: sync official plugins from reeve v0.1.030" }
+  { date: "2026-12-01T05:02:03Z", version: "0.1.030", login: "MokitaStark", message: "chore: sync official plugins from reeve v0.1.030" },
+  { date: "2026-12-06T13:40:47Z", version: "0.1.050", login: "MokitaStark", message: "chore: sync official plugins from reeve v0.1.050" }
 ];
 
 function jsonResponse(payload, status = 200, cacheControl = "public, max-age=300, stale-while-revalidate=600") {
@@ -123,6 +124,7 @@ async function handleLatestRelease() {
     tag,
     publishedAt,
     releaseUrl: `https://github.com/${RELEASE_REPO}/releases/tag/${tag}`,
+    giteeReleaseUrl: `https://gitee.com/mokitaCheng/reeve-releases/releases/tag/${tag}`,
     files,
     downloads: {
       mac: `${base}/${files.mac}`,

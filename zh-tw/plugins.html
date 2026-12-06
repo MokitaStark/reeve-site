@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>外掛生態系與原生插槽 — Reeve</title>
-  <meta name="description" content="探索 Reeve 原生宣告式外掛生態系：85 款官方內建外掛與主題、22 款統一 OAuth/CLI 授權、npm: 套件相容與建置指令碼審核、reeve plugin CLI、權限預先核准與 SHA-256 驗證、雙語預覽畫廊與 7 大原生插槽。" />
+  <meta name="description" content="探索 Reeve 原生宣告式外掛生態：86 款官方內建工具/連接器與 6 套 20 令牌液態玻璃主題、Worker OS 強沙箱、23 款統一 OAuth/CLI 授權、7 款設定表單、npm: 套件相容與建置審批、/create 四類型產生、reeve plugin CLI 與 7 大原生插槽。" />
   <link rel="canonical" href="https://usereeve.si/zh-tw/plugins" />
   <link rel="alternate" hreflang="en" href="https://usereeve.si/plugins" />
   <link rel="alternate" hreflang="zh-Hans" href="https://usereeve.si/zh/plugins" />
@@ -22,15 +22,15 @@
   <meta property="og:site_name" content="Reeve" />
   <meta property="og:url" content="https://usereeve.si/zh-tw/plugins" />
   <meta property="og:title" content="外掛生態系與原生插槽 — Reeve" />
-  <meta property="og:description" content="探索 Reeve 原生宣告式外掛生態系：85 款官方內建外掛與主題、22 款統一 OAuth/CLI 授權、npm: 套件相容與建置指令碼審核、reeve plugin CLI、權限預先核准與 SHA-256 驗證、雙語預覽畫廊與 7 大原生插槽。" />
+  <meta property="og:description" content="探索 Reeve 原生宣告式外掛生態：86 款官方內建工具/連接器與 6 套 20 令牌液態玻璃主題、Worker OS 強沙箱、23 款統一 OAuth/CLI 授權、7 款設定表單、npm: 套件相容與建置審批、/create 四類型產生、reeve plugin CLI 與 7 大原生插槽。" />
   <meta property="og:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
   <meta property="og:locale" content="zh_TW" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="外掛生態系與原生插槽 — Reeve" />
-  <meta name="twitter:description" content="探索 Reeve 原生宣告式外掛生態系：85 款官方內建外掛與主題、22 款統一 OAuth/CLI 授權、npm: 套件相容與建置指令碼審核、reeve plugin CLI、權限預先核准與 SHA-256 驗證、雙語預覽畫廊與 7 大原生插槽。" />
+  <meta name="twitter:description" content="探索 Reeve 原生宣告式外掛生態：86 款官方內建工具/連接器與 6 套 20 令牌液態玻璃主題、Worker OS 強沙箱、23 款統一 OAuth/CLI 授權、7 款設定表單、npm: 套件相容與建置審批、/create 四類型產生、reeve plugin CLI 與 7 大原生插槽。" />
   <meta name="twitter:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261202-3" />
+  <link rel="stylesheet" href="/styles.css?v=20261206-1" />
 </head>
 <body data-page="plugins">
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -45,7 +45,7 @@
           <img class="brand-icon brand-mark-dark" src="/assets/reeve-mark-dark.png" alt="Reeve" width="24" height="24" />
           <img class="brand-icon brand-mark-light" src="/assets/reeve-mark-light.png" alt="Reeve" width="24" height="24" />
           <span>Reeve</span>
-          <span class="version-chip">v0.1.030</span>
+          <span class="version-chip">v0.1.050</span>
         </a>
 
         <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
@@ -84,7 +84,7 @@
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <a class="btn btn-primary btn-sm" href="/zh-tw/download" data-i18n="nav.cta">下載 v0.1.031</a>
+          <a class="btn btn-primary btn-sm" href="/zh-tw/download" data-i18n="nav.cta">下載 v0.1.050</a>
           <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
@@ -99,12 +99,12 @@
       <div class="container">
         <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap;">
           <div class="subpage-hero-inner">
-            <span class="eyebrow">OFFICIAL PLUGIN ECOSYSTEM · CONTRACT V1 · NPM COMPATIBLE</span>
+            <span class="eyebrow">OFFICIAL PLUGIN ECOSYSTEM · OS SANDBOX · CONTRACT V1</span>
             <h1 class="subpage-title">
               <span class="hero-title-main" data-i18n="plg.title1">零 WebView 原生外掛生態系，</span><br />
-              <span class="hero-title-muted" data-i18n="plg.title2">85 款官方擴充套件、統一授權與 npm 支援。</span>
+              <span class="hero-title-muted" data-i18n="plg.title2">86 款官方擴充、OS 強沙箱與統一授權。</span>
             </h1>
-            <p class="subpage-desc" data-i18n-html="plg.desc">每個外掛皆在隔離的 JSON-Line 子程序中執行，將宣告式原生 UI 樹直接算繪於 Reeve 內部。<strong>全數 85 款官方內建外掛皆維持零 <code>node_modules</code> 且支援離線執行</strong>，同時社群外掛支援 <strong>具備明確建置指令碼審核的 <code>npm:</code> 套件</strong>、統一 OAuth/CLI 授權、安裝前權限與 SHA-256 驗證、原子回滾、雙語預覽與 <code>reeve plugin</code> CLI。</p>
+            <p class="subpage-desc" data-i18n-html="plg.desc">每個 Worker 外掛運行於受 <strong>OS 級沙箱強制隔離</strong> 的 JSON-Line 子程序中，回傳宣告式原生 UI 節點樹直連 Reeve 桌面端。<strong>86 款官方外掛維持零 <code>node_modules</code> 極速離線</strong>，同時第三方生態全面相容 <strong><code>npm:</code> 套件安裝與建置指令碼審批</strong>，配備統一 OAuth/CLI 授權保險箱、權限風險預審批、抗 TOCTOU <code>SHA-256</code> 鎖定、原子回滾、<code>/create</code> 四類型產生與 <code>reeve plugin</code> 官方 CLI。</p>
           </div>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <a href="https://github.com/MokitaStark/reeve-plugins" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="plg.repoBtn">官方外掛儲存庫 →</a>
@@ -114,34 +114,34 @@
       </div>
     </section>
 
-    <!-- Official 85 Extensions Searchable Catalog -->
+    <!-- Official 86 Extensions Searchable Catalog -->
     <section class="section">
       <div class="container">
         <div class="section-head" style="margin-bottom:24px;">
           <span class="eyebrow">NEWLY SHIPPED · DESIGN &amp; ENGINEERING GOVERNANCE</span>
-          <h2 class="section-title" data-i18n="plg.newTitle">旗艦精選：設計、架構與雲端治理</h2>
-          <p class="section-desc" data-i18n="plg.newDesc">具代表性的零相依工具套件，具備宣告式設定表單、靜態向量 UI 預覽與雙語中繼資料。點擊任一卡片即可檢視完整面板。</p>
+          <h2 class="section-title" data-i18n="plg.newTitle">旗艦精選：個人連接器、設計工程、架構治理與雲端維運</h2>
+          <p class="section-desc" data-i18n="plg.newDesc">涵蓋全新 &lt;code&gt;aide-connectors&lt;/code&gt; 個人連接器（郵件 / 行事曆 ICS / RSS / 飛書 / Slack / Telegram / GitHub 簽章 Webhook）、設計系統治理與雲端維運——點擊卡片即可體驗完整預覽與詳情面板。</p>
         </div>
 
         <div class="new-plugins-strip reveal">
-          <article class="new-plugin-spotlight" data-open-plugin="design-engineer-kit" tabindex="0" role="button" aria-label="Design Engineer Kit">
+          <article class="new-plugin-spotlight" data-open-plugin="aide-connectors" tabindex="0" role="button" aria-label="Aide Connectors">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
               <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-                <div class="plugin-icon-box"><img src="/assets/plugin-icons/design-engineer-kit.svg" alt="Design Engineer Kit" /></div>
-                <span class="mono" style="font-size:11px; color:var(--accent); overflow:hidden; text-overflow:ellipsis;">design-engineer-kit</span>
+                <div class="plugin-icon-box"><img src="/assets/plugin-icons/aide-connectors.svg" alt="Aide Connectors" /></div>
+                <span class="mono" style="font-size:11px; color:var(--accent); overflow:hidden; text-overflow:ellipsis;">aide-connectors</span>
               </div>
-              <span class="tag tag-green">config</span>
+              <span class="tag tag-green">NEW · M4</span>
             </div>
             <div data-active-lang-block="zh">
-              <h3>设计工程规范套件</h3>
-              <p>零进程开销纯声明式套件，内置 Design DNA 初始化、UI 质感打磨、WCAG 无障碍修复与多视角 UX 评审 4 套 Skills + 输入框快捷条。</p>
+              <h3>Aide 个人连接器套件</h3>
+              <p>原生解析 RSS/Atom 与 RFC 5545 日历 ICS、支持 Telegram 机器人推送及 GitHub/CI、Slack、飞书签名 Webhook 验签，让 Cloud Aide 主动串联外部信息流。</p>
             </div>
             
             <div class="plugin-card-footer">
-              <span class="mono">4 skills · 2 slots</span>
+              <span class="mono">4 tools · auth vault</span>
               <div class="plugin-card-actions">
                 <span class="plugin-card-more" data-i18n="plg.viewDetail">詳情</span>
-                <button type="button" class="plugin-install-mini" data-install-plugin="design-engineer-kit" data-i18n="plg.install">安裝</button>
+                <button type="button" class="plugin-install-mini" data-install-plugin="aide-connectors" data-i18n="plg.install">安裝</button>
               </div>
             </div>
           </article>
@@ -215,17 +215,17 @@
 
         <div class="section-head" style="margin-bottom:28px;">
           <span class="eyebrow">OFFICIAL REGISTRY</span>
-          <h2 class="section-title" data-i18n="plg.catTitle">全部 85 款官方內建外掛與主題</h2>
-          <p class="section-desc" data-i18n="plg.catDesc">即時同步自 Reeve 官方登錄檔——包含 79 款附帶原生診斷面板與官方品牌向量圖示的工具與治理外掛（其中 22 款支援統一 OAuth/CLI 授權、6 款具備設定結構描述、10 款支援雙語），以及 6 款雙模式 Liquid Glass 主題。點擊卡片即可檢視預覽、授權、工具與 SHA-256 完整性資訊。</p>
+          <h2 class="section-title" data-i18n="plg.catTitle">全部 86 款官方內建外掛與主題</h2>
+          <p class="section-desc" data-i18n="plg.catDesc">資料即時同步自 Reeve 官方外掛倉庫，涵蓋 80 款自帶原生診斷面板、規範套件、個人連接器與官方品牌向量圖示的外掛（其中 23 款支援統一 OAuth/CLI 授權、7 款帶宣告式設定表單、10 款已雙語化）及 6 套 20 令牌雙模式液態玻璃漸層主題。點擊任意卡片檢視預覽圖、授權方式、工具與 SHA-256 摘要。</p>
         </div>
 
         <div class="catalog-toolbar">
           <div class="search-input-wrap">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input id="pluginSearchInput" class="search-input" type="search" data-i18n-placeholder="plg.searchPh" placeholder="依外掛名稱、ID、工具、授權方式或能力搜尋（如 cloudflare、oauth、wrangler、arch-lens、a2ui）…" aria-label="Search plugins" />
+            <input id="pluginSearchInput" class="search-input" type="search" data-i18n-placeholder="plg.searchPh" placeholder="搜尋外掛名稱、ID、工具名、授權方式或能力（如 aide-connectors、cloudflare、oauth、wrangler、arch-lens、a2ui）…" aria-label="Search plugins" />
           </div>
           <div class="plugin-quick-filters" id="pluginQuickFilters" aria-label="Capability Filters"></div>
-          <span class="catalog-count tabular" id="pluginMatchCount">85 / 85</span>
+          <span class="catalog-count tabular" id="pluginMatchCount">86 / 86</span>
         </div>
 
         <div class="plugin-filter-bar" id="pluginCategoryBar" role="tablist" aria-label="Plugin Categories"></div>
@@ -240,7 +240,7 @@
         <div class="section-head reveal">
           <span class="eyebrow">SECURITY · NPM COMPATIBILITY · LIFECYCLE</span>
           <h2 class="section-title" data-i18n="plg.archTitle">Reeve 外掛平台的三大生產級支柱</h2>
-          <p class="section-desc" data-i18n="plg.archDesc">端到端工程保障：從安裝前權限與 SHA-256 閘門，到 npm 相容性、DevLink 熱重載、自動化測試、ctx.effect 自動清理與相依性治理。</p>
+          <p class="section-desc" data-i18n="plg.archDesc">從安裝前的權限與抗 TOCTOU 雜湊門禁、執行期 Worker OS 強沙箱，到開發期的 npm 相容、DevLink 熱重載、/create 四類型產生與 ctx.effect 自動回收，全面打通企業級外掛生態閉環。</p>
         </div>
 
         <div class="plugin-pillars-grid reveal" data-active-lang-block="zh">
@@ -252,9 +252,9 @@
               </div>
               <h3 class="cell-title" style="font-size:16.5px;">安全契约、统一授权与原子回滚</h3>
               <ul class="spec-list" style="margin:0;">
-                <li><span class="spec-check">✓</span><span><strong>平台统一授权保险箱</strong>：22 款官方云/协作插件支持 OAuth 2.0 PKCE 浏览器一键登录、9 种受控 CLI 本机会话复用与加密凭据注入，零明文密钥落盘。</span></li>
-                <li><span class="spec-check">✓</span><span><strong>安装前权限预审批 &amp; SHA-256</strong>：按低/中/高三级风险弹窗审批权限，所有市场包强校验 UTF-8 确定性 <code>SHA-256</code> 摘要与 <code>contractVersion: 1</code> 门禁。</span></li>
-                <li><span class="spec-check">✓</span><span><strong>声明式表单配置与原子回滚</strong>：<code>configSchema</code> 自动渲染原生配置项；每次升级保留备份快照，支持一键原子回滚并复核权限变化。</span></li>
+                <li><span class="spec-check">✓</span><span><strong>Worker 插件 OS 级强沙箱</strong>：<code>spawnWorkerPlugin</code> 按声明权限映射 macOS Seatbelt / Linux <code>bwrap</code>+Landlock / Windows 受控隔离，运行时硬拦截越权文件与外联访问。</span></li>
+                <li><span class="spec-check">✓</span><span><strong>平台统一授权保险箱</strong>：23 款官方云/连接器插件支持 OAuth 2.0 PKCE 浏览器一键登录、9 种受控 CLI 本机会话复用与加密凭据注入，零明文密钥落盘。</span></li>
+                <li><span class="spec-check">✓</span><span><strong>安装前审批、防 TOCTOU &amp; 原子回滚</strong>：结构化风险审批卡校验 UTF-8 确定性 <code>SHA-256</code> 摘要并防安装期篡改，升级自动保留快照支持一键回滚。</span></li>
               </ul>
             </div>
           </div>
@@ -267,7 +267,7 @@
               </div>
               <h3 class="cell-title" style="font-size:16.5px;">npm 包兼容与官方 CLI 工程流</h3>
               <ul class="spec-list" style="margin:0;">
-                <li><span class="spec-check">✓</span><span><strong><code>npm:</code> 安装与供应链隔离</strong>：85 款官方插件坚持零 <code>node_modules</code> 离线极速启动；第三方插件兼容 <code>npm:</code> 安装，顶层 <code>preinstall/postinstall</code> 需显式审批，传递依赖默认 <code>--ignore-scripts</code>。</span></li>
+                <li><span class="spec-check">✓</span><span><strong><code>npm:</code> 安装与供应链隔离</strong>：86 款官方插件坚持零 <code>node_modules</code> 离线极速启动；第三方插件兼容 <code>npm:</code> 安装，顶层 <code>preinstall/postinstall</code> 需显式审批，传递依赖默认 <code>--ignore-scripts</code>。</span></li>
                 <li><span class="spec-check">✓</span><span><strong><code>reeve plugin</code> 官方 CLI</strong>：内置 <code>create</code>（5 套零依赖脚手架含 <code>config-starter</code>）、<code>dev</code>（DevLink 源码监听热重载）、<code>verify</code>、<code>logs --follow</code> 与 <code>pack</code>。</span></li>
                 <li><span class="spec-check">✓</span><span><strong>脱敏日志环 &amp; <code>@reeve/plugin-test</code></strong>：Worker 保留最近 200 条脱敏内存日志环，配套官方测试 SDK 支持 Mock 与真实子进程 IPC 离线单测。</span></li>
               </ul>
@@ -366,7 +366,7 @@
                 <div class="slot-item">
                   <div>
                     <div class="slot-id">"theme" · 液态玻璃渐变主题</div>
-                    <div class="slot-desc">纯声明式 JSON 定义 <code>themes[].light / dark</code> 共 19 个色彩与氛围光晕令牌，在「设置 → 外观」一键导入热切换。</div>
+                    <div class="slot-desc">纯声明式 JSON 定义 <code>themes[].light / dark</code> 共 20 个色彩与氛围光晕令牌，在「设置 → 主题」一键导入热切换并同步至移动端。</div>
                   </div>
                 </div>
                 <div class="slot-item">
@@ -378,7 +378,7 @@
               </div>
 
               <div style="margin-top:auto; padding-top:12px; border-top:1px solid var(--hairline); font-size:13px; color:var(--text-secondary);">
-                <strong>零代码 <code>/create</code> 创造模式：</strong>在对话输入框输入 <code>/create</code>，直接描述你想要的插件，智能体会自动调用 <code>inspect_plugin_slots</code> 编写代码并通过 <code>slotVerification</code> 逐槽自检热挂载。
+                <strong>零代码 <code>/create</code> 四类创造模式：</strong>在对话输入框输入 <code>/create</code>，直接描述想要的工具、配置套件、主题或 GenUI 风格包，智能体自动调用 <code>scaffold_plugin</code> 生成并通过结构化审批卡与 SHA-256 锁定一键热挂载。
               </div>
             </div>
           </div>
@@ -436,15 +436,15 @@
 
                 <!-- Top-left Chronological Date & Version HUD -->
                 <div class="contrib-hud-tl">
-                  <div id="contribHudDate" class="contrib-hud-date tabular">2026年12月1日</div>
-                  <div id="contribHudVer" class="contrib-hud-ver mono">v0.1.030</div>
+                  <div id="contribHudDate" class="contrib-hud-date tabular">2026年12月6日</div>
+                  <div id="contribHudVer" class="contrib-hud-ver mono">v0.1.050</div>
                 </div>
 
                 <!-- Top-right Accumulated Count HUD -->
                 <div class="contrib-hud-tr tabular">
                   <span id="contribHudPeople">1 位貢獻者</span>
                   <span class="contrib-hud-dot">·</span>
-                  <span id="contribHudPlugins">85 款外掛</span>
+                  <span id="contribHudPlugins">86 款外掛</span>
                 </div>
 
                 <!-- Bottom-left Live Chronological Contributor + Plugin Feed -->
@@ -505,8 +505,8 @@
     </div>
   </footer>
 
-  <script src="/locales/zh-tw.js?v=20261202-3"></script>
-  <script src="/plugins-data.js?v=20261202-3"></script>
-  <script src="/app.js?v=20261202-3"></script>
+  <script src="/locales/zh-tw.js?v=20261206-1"></script>
+  <script src="/plugins-data.js?v=20261206-1"></script>
+  <script src="/app.js?v=20261206-1"></script>
 </body>
 </html>

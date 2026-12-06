@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Документация — Reeve</title>
-  <meta name="description" content="Официальная документация Reeve: установка с проверкой подписи Ed25519, быстрый старт за 3 шага, настройка провайдеров моделей и ACP CLI, slash-команды, песочницы ОС и хуки, Design Studio, а также CLI плагинов и контракт безопасности." />
+  <meta name="description" content="Официальная документация Reeve: установка с проверкой GitHub/Gitee, флагманский CLI, 20 ACP CLI, slash-команды, ОС-песочницы команд и плагинов, Tri-Client и Personal Cloud Node, аудит Design WCAG 2.1 и обновления Ed25519." />
   <link rel="canonical" href="https://usereeve.si/ru/docs" />
   <link rel="alternate" hreflang="en" href="https://usereeve.si/docs" />
   <link rel="alternate" hreflang="zh-Hans" href="https://usereeve.si/zh/docs" />
@@ -22,15 +22,15 @@
   <meta property="og:site_name" content="Reeve" />
   <meta property="og:url" content="https://usereeve.si/ru/docs" />
   <meta property="og:title" content="Документация — Reeve" />
-  <meta property="og:description" content="Официальная документация Reeve: установка с проверкой подписи Ed25519, быстрый старт за 3 шага, настройка провайдеров моделей и ACP CLI, slash-команды, песочницы ОС и хуки, Design Studio, а также CLI плагинов и контракт безопасности." />
+  <meta property="og:description" content="Официальная документация Reeve: установка с проверкой GitHub/Gitee, флагманский CLI, 20 ACP CLI, slash-команды, ОС-песочницы команд и плагинов, Tri-Client и Personal Cloud Node, аудит Design WCAG 2.1 и обновления Ed25519." />
   <meta property="og:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
   <meta property="og:locale" content="ru_RU" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Документация — Reeve" />
-  <meta name="twitter:description" content="Официальная документация Reeve: установка с проверкой подписи Ed25519, быстрый старт за 3 шага, настройка провайдеров моделей и ACP CLI, slash-команды, песочницы ОС и хуки, Design Studio, а также CLI плагинов и контракт безопасности." />
+  <meta name="twitter:description" content="Официальная документация Reeve: установка с проверкой GitHub/Gitee, флагманский CLI, 20 ACP CLI, slash-команды, ОС-песочницы команд и плагинов, Tri-Client и Personal Cloud Node, аудит Design WCAG 2.1 и обновления Ed25519." />
   <meta name="twitter:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261202-3" />
+  <link rel="stylesheet" href="/styles.css?v=20261206-1" />
 </head>
 <body data-page="docs">
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -45,7 +45,7 @@
           <img class="brand-icon brand-mark-dark" src="/assets/reeve-mark-dark.png" alt="Reeve" width="24" height="24" />
           <img class="brand-icon brand-mark-light" src="/assets/reeve-mark-light.png" alt="Reeve" width="24" height="24" />
           <span>Reeve</span>
-          <span class="version-chip">v0.1.030</span>
+          <span class="version-chip">v0.1.050</span>
         </a>
 
         <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
@@ -84,7 +84,7 @@
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <a class="btn btn-primary btn-sm" href="/ru/download" data-i18n="nav.cta">Скачать v0.1.031</a>
+          <a class="btn btn-primary btn-sm" href="/ru/download" data-i18n="nav.cta">Скачать v0.1.050</a>
           <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
@@ -98,11 +98,11 @@
     <section class="subpage-hero">
       <div class="container">
         <div class="subpage-hero-inner">
-          <span class="eyebrow">DOCUMENTATION · <span data-reeve-version>v0.1.030</span></span>
+          <span class="eyebrow">DOCUMENTATION · <span data-reeve-version>v0.1.050</span></span>
           <h1 class="subpage-title">
             <span class="hero-title-main" data-i18n="doc.title">Документация Reeve</span>
           </h1>
-          <p class="subpage-desc" data-i18n="doc.desc">Полное инженерное руководство: верифицированная установка, настройка моделей и ACP CLI, slash-команды, песочницы ОС и хуки, Design Studio и разработка нативных плагинов.</p>
+          <p class="subpage-desc" data-i18n="doc.desc">Полное инженерное руководство: установка GitHub/Gitee, флагманский CLI, 20 ACP CLI, slash-команды, ОС-песочницы команд и плагинов, Tri-Client и Personal Cloud Node, аудит WCAG 2.1 и разработка плагинов.</p>
         </div>
       </div>
     </section>
@@ -121,7 +121,7 @@
           <div class="docs-nav-group">
             <div class="docs-nav-heading" data-i18n="doc.g2">Harness и сценарии</div>
             <a href="#sandbox" class="docs-nav-link" data-i18n="doc.n4">5. Песочница ОС, подтверждения и хуки</a>
-            <a href="#aide-mobile" class="docs-nav-link" data-i18n="doc.n5">6. Design Studio, Aide и удалённый доступ</a>
+            <a href="#aide-mobile" class="docs-nav-link" data-i18n="doc.n5">6. Tri-Client, Cloud Node, Design и Aide</a>
           </div>
           <div class="docs-nav-group">
             <div class="docs-nav-heading" data-i18n="doc.g3">Расширения и безопасность</div>
@@ -144,10 +144,12 @@
 
               <div class="doc-code-card">
                 <div class="doc-code-head">
-                  <span>macOS (Apple Silicon) / Linux (x86_64)</span>
+                  <span>macOS (Apple Silicon) / Linux (x86_64) · GitHub / Gitee Mirror</span>
                   <button type="button" class="copy-mini-btn" data-copy-target="docUnixInstallEn" data-i18n="common.copy">Копировать</button>
                 </div>
-                <pre id="docUnixInstallEn">curl -fsSL https://github.com/MokitaStark/reeve-releases/releases/latest/download/install.sh | sh</pre>
+                <pre id="docUnixInstallEn">curl -fsSL https://github.com/MokitaStark/reeve-releases/releases/latest/download/install.sh | sh
+# Gitee mirror (same offline Ed25519 signature verification):
+curl -fsSL https://gitee.com/mokitaCheng/reeve-releases/raw/main/install.sh | REEVE_SOURCE=gitee sh</pre>
               </div>
 
               <div class="doc-code-card">
@@ -155,7 +157,19 @@
                   <span>Windows (x64 / ARM64 PowerShell)</span>
                   <button type="button" class="copy-mini-btn" data-copy-target="docWinInstallEn" data-i18n="common.copy">Копировать</button>
                 </div>
-                <pre id="docWinInstallEn">irm https://github.com/MokitaStark/reeve-releases/releases/latest/download/install.ps1 | iex</pre>
+                <pre id="docWinInstallEn">irm https://github.com/MokitaStark/reeve-releases/releases/latest/download/install.ps1 | iex
+# Gitee mirror:
+$env:REEVE_SOURCE="gitee"; irm https://gitee.com/mokitaCheng/reeve-releases/raw/main/install.ps1 | iex</pre>
+              </div>
+
+              <div class="doc-code-card">
+                <div class="doc-code-head">
+                  <span>Flagship Terminal CLI (Package Managers &amp; Self-Update)</span>
+                  <button type="button" class="copy-mini-btn" data-copy-target="docCliPkgInstallEn" data-i18n="common.copy">Копировать</button>
+                </div>
+                <pre id="docCliPkgInstallEn">brew install MokitaStark/tap/reeve      # macOS / Linux
+winget install MokitaStark.Reeve        # Windows (or scoop install reeve)
+reeve upgrade                           # Mandatory SHA-256 verified atomic upgrade</pre>
               </div>
 
               <h3>Get Running in 3 Steps</h3>
@@ -177,21 +191,21 @@
                 Reeve lets cloud model APIs and local ACP (Agent Client Protocol) CLI agents collaborate as equal peers inside the same project with zero vendor lock-in.
               </p>
               <ul class="doc-provider-strip" aria-label="Supported Model Providers">
-                <li class="compat-brand"><img class="compat-icon" src="/assets/models/anthropic.svg?v=20261202-3" alt="Claude" width="20" height="20" loading="lazy" /><span>Claude</span></li>
-                <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/openai.svg?v=20261202-3" alt="OpenAI" width="20" height="20" loading="lazy" /><span>OpenAI</span></li>
-                <li class="compat-brand"><img class="compat-icon" src="/assets/models/gemini.svg?v=20261202-3" alt="Gemini" width="20" height="20" loading="lazy" /><span>Gemini</span></li>
-                <li class="compat-brand"><img class="compat-icon" src="/assets/models/deepseek.svg?v=20261202-3" alt="DeepSeek" width="20" height="20" loading="lazy" /><span>DeepSeek</span></li>
-                <li class="compat-brand"><img class="compat-icon" src="/assets/models/qwen.svg?v=20261202-3" alt="Qwen" width="20" height="20" loading="lazy" /><span>Qwen</span></li>
-                <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/kimi.svg?v=20261202-3" alt="Kimi" width="20" height="20" loading="lazy" /><span>Kimi</span></li>
-                <li class="compat-brand"><img class="compat-icon" src="/assets/models/zhipu.svg?v=20261202-3" alt="GLM / Z.AI" width="20" height="20" loading="lazy" /><span>GLM / Z.AI</span></li>
-                <li class="compat-brand"><img class="compat-icon" src="/assets/models/minimax.svg?v=20261202-3" alt="MiniMax" width="20" height="20" loading="lazy" /><span>MiniMax</span></li>
-                <li class="compat-brand"><img class="compat-icon" src="/assets/models/siliconflow.svg?v=20261202-3" alt="SiliconFlow" width="20" height="20" loading="lazy" /><span>SiliconFlow</span></li>
-                <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/openrouter.svg?v=20261202-3" alt="OpenRouter" width="20" height="20" loading="lazy" /><span>OpenRouter</span></li>
-                <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/ollama.svg?v=20261202-3" alt="Ollama" width="20" height="20" loading="lazy" /><span>Ollama</span></li>
+                <li class="compat-brand"><img class="compat-icon" src="/assets/models/anthropic.svg?v=20261206-1" alt="Claude" width="20" height="20" loading="lazy" /><span>Claude</span></li>
+                <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/openai.svg?v=20261206-1" alt="OpenAI" width="20" height="20" loading="lazy" /><span>OpenAI</span></li>
+                <li class="compat-brand"><img class="compat-icon" src="/assets/models/gemini.svg?v=20261206-1" alt="Gemini" width="20" height="20" loading="lazy" /><span>Gemini</span></li>
+                <li class="compat-brand"><img class="compat-icon" src="/assets/models/deepseek.svg?v=20261206-1" alt="DeepSeek" width="20" height="20" loading="lazy" /><span>DeepSeek</span></li>
+                <li class="compat-brand"><img class="compat-icon" src="/assets/models/qwen.svg?v=20261206-1" alt="Qwen" width="20" height="20" loading="lazy" /><span>Qwen</span></li>
+                <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/kimi.svg?v=20261206-1" alt="Kimi" width="20" height="20" loading="lazy" /><span>Kimi</span></li>
+                <li class="compat-brand"><img class="compat-icon" src="/assets/models/zhipu.svg?v=20261206-1" alt="GLM / Z.AI" width="20" height="20" loading="lazy" /><span>GLM / Z.AI</span></li>
+                <li class="compat-brand"><img class="compat-icon" src="/assets/models/minimax.svg?v=20261206-1" alt="MiniMax" width="20" height="20" loading="lazy" /><span>MiniMax</span></li>
+                <li class="compat-brand"><img class="compat-icon" src="/assets/models/siliconflow.svg?v=20261206-1" alt="SiliconFlow" width="20" height="20" loading="lazy" /><span>SiliconFlow</span></li>
+                <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/openrouter.svg?v=20261206-1" alt="OpenRouter" width="20" height="20" loading="lazy" /><span>OpenRouter</span></li>
+                <li class="compat-brand"><img class="compat-icon compat-icon-mono" src="/assets/models/ollama.svg?v=20261206-1" alt="Ollama" width="20" height="20" loading="lazy" /><span>Ollama</span></li>
               </ul>
               <ul class="spec-list">
-                <li><span class="spec-check">✓</span><span><strong>Cloud model protocols</strong>: Native support for Anthropic Claude, OpenAI, Google Gemini, DeepSeek, and any OpenAI-Compatible custom gateway with global defaults for Temperature, Top P, Max Tokens, reasoning effort, and system prompts.</span></li>
-                <li><span class="spec-check">✓</span><span><strong>Local ACP CLI pool</strong>: Manages installed <strong>Claude Code, Codex, Gemini CLI, Aider, OpenCode, and Goose</strong> sessions with live usage and quota monitoring (<code>/api/metrics/acp-usage</code> &amp; <code>/api/metrics/acp-limits</code>).</span></li>
+                <li><span class="spec-check">✓</span><span><strong>Multi-protocol cloud models</strong>: Native Anthropic Claude, OpenAI (including <code>openai-responses</code> reasoning roundtrip), native Google Gemini streaming, DeepSeek, Qwen, Kimi, GLM, MiniMax, SiliconFlow, OpenRouter, Ollama, and custom gateways.</span></li>
+                <li><span class="spec-check">✓</span><span><strong>Local ACP CLI pool (20 official brand icons)</strong>: Manages installed <strong>Claude Code, Codex, Gemini CLI, Antigravity, Cursor, OpenCode, Qwen Code, Aider, Goose</strong> and more with live usage and quota monitoring (<code>/api/metrics/acp-usage</code> &amp; <code>/api/metrics/acp-limits</code>).</span></li>
                 <li><span class="spec-check">✓</span><span><strong>Multi-stage Model Orchestrator</strong>: Assign dedicated models to <code>plan</code>, <code>execute</code>, and <code>test</code> phases—fast direct replies for simple queries, automatic stage handoffs for complex tasks.</span></li>
                 <li><span class="spec-check">✓</span><span><strong>Global custom agent presets</strong>: Create, edit, and delete reusable agent personas under Settings → Agents (stored in <code>@reeve</code>) and invoke them anywhere with <code>@role</code>.</span></li>
               </ul>
@@ -297,8 +311,9 @@
                     <tr><td><code>/grill-me</code></td><td>Interview</td><td>Read-only structured interview mode to lock down specs and edge cases before coding</td></tr>
                     <tr><td><code>/checkpoints</code> · <code>/rollback</code></td><td>Recovery</td><td>Browse automatic per-turn file snapshots and execute conflict-aware rollbacks</td></tr>
                     <tr><td><code>/compact</code></td><td>Context</td><td>Compact long conversation threads manually or at high watermarks with a boundary summary card</td></tr>
-                    <tr><td><code>/create</code></td><td>Extensions</td><td>Generate a native plugin or theme from natural language, verified via <code>slotVerification</code></td></tr>
+                    <tr><td><code>/create</code></td><td>Extensions</td><td>Scaffold any of the 4 plugin kinds (<code>worker</code> / <code>config</code> / <code>theme</code> / <code>genui-style</code>) with structured approval cards &amp; SHA-256 anti-TOCTOU lock</td></tr>
                     <tr><td><code>/plugins</code> · <code>/usage</code></td><td>Workspace</td><td>Jump to the full-screen Extensions workspace (Plugins / Skills / MCP) or Usage dialog</td></tr>
+                    <tr><td><code>/mobile</code> · <code>/bill</code></td><td>Remote</td><td>Open mobile QR pairing over LAN/Tailscale / generate 2x Retina itemized token billing receipt</td></tr>
                     <tr><td><code>/screenshot</code> · <code>⌘⇧S</code></td><td>Capture</td><td>Native region capture, auto-hide fullscreen capture, or offscreen app-window snapshot</td></tr>
                     <tr><td><code>/perm-approve</code> · <code>/perm-full</code></td><td>Permissions</td><td>Toggle rapidly between Ask-to-Approve and Full-Access tool approval modes</td></tr>
                     <tr><td><code>Ctrl+B</code></td><td>Terminal</td><td>Detach a running <code>run_command</code> to a persistent background job with auto checkpoint on exit</td></tr>
@@ -318,12 +333,12 @@
               <p>
                 Reeve's Harness enforces least-privilege boundaries and defense in depth whenever agents run commands, patch files, or touch the network.
               </p>
-              <h3>OS-Level Sandbox Tiers (Settings → General)</h3>
+              <h3>OS-Level Execution Sandboxes (Commands + Worker Plugins)</h3>
               <ul class="spec-list">
-                <li><span class="spec-check">•</span><span><code>workspace_write</code> (Recommended): Restricts writes strictly to the active project workspace and temp dir; blocks out-of-tree writes and symlink escapes.</span></li>
+                <li><span class="spec-check">•</span><span><code>workspace_write</code> (Recommended): Restricts writes strictly to the active project workspace and temp dir; Windows enforces zero-CGO Win32 Job Objects + <code>CreateRestrictedToken</code> privilege drop.</span></li>
                 <li><span class="spec-check">•</span><span><code>read_only</code>: Pure read-only isolation ideal for code reviews, security audits, and verification runs.</span></li>
-                <li><span class="spec-check">•</span><span><code>off</code>: Disables kernel sandboxing while keeping workspace path checks, dangerous-command approvals, and SSRF protection active.</span></li>
-                <li><span class="spec-check">•</span><span><code>allowNetwork</code> toggle: Independently controls outbound network access inside sandboxes (macOS Seatbelt blocks inbound listening by default).</span></li>
+                <li><span class="spec-check">•</span><span><strong>Worker Plugin Runtime Sandbox (<code>plugin_sandbox</code>)</strong>: <code>spawnWorkerPlugin</code> maps manifest permissions straight into macOS Seatbelt, Linux <code>bwrap</code> + Landlock, and Windows boundaries to enforce file and network restrictions at runtime.</span></li>
+                <li><span class="spec-check">•</span><span><code>allowNetwork</code> toggle: Independently controls outbound network access (macOS Seatbelt denies inbound sockets; Linux <code>bwrap --unshare-net</code> bridges outbound traffic through a scoped Unix socket proxy).</span></li>
               </ul>
 
               <h3>11 Lifecycle Hooks</h3>
@@ -338,14 +353,26 @@
             
 
             <div data-active-lang-block="en">
-              <h2>6. Full-Screen Design Studio, Aide, LoopForge, 11 Languages &amp; Remote Access</h2>
+              <h2>6. Tri-Client Ecosystem: Native Mobile, Flagship CLI, Cloud Node, Design Studio &amp; Aide</h2>
               <ul class="spec-list">
-                <li><span class="spec-check">✓</span><span><strong>Full-Screen Design Studio (<code>Work / Aide / Design</code> 3-Space Switcher)</strong>: Lock visual tokens in <code>.reeve/DESIGN.md</code> and <code>.reeve/design-tokens.json</code>; explore desktop &amp; mobile variants on a 100% infinite dot-grid canvas with live streaming React / Vue / SVG / HTML previews, real-time AI edit activity tracking, multi-select curtain diff / merge / align actions, and one-click handoff back to Work.</span></li>
-                <li><span class="spec-check">✓</span><span><strong>Aide Personal Space</strong>: Combines Daily Briefing, Sparks, multimodal knowledge base, interactive force-directed knowledge graph, and media gallery. Promote any mature thread into a full Git project with one click.</span></li>
-                <li><span class="spec-check">✓</span><span><strong>LoopForge 2D Automation Canvas</strong>: 4-port Bezier flows with automatic rework return loops, natural-language flow generation, single-node dry runs, human approval gates, and standard 5-field Cron scheduling.</span></li>
-                <li><span class="spec-check">✓</span><span><strong>11-Language Instant Hot-Switch</strong>: Switch instantly without restart under Settings → General → Language &amp; Region across System Auto + 11 languages (English, Simplified/Traditional Chinese, Japanese, Korean, German, French, Spanish, Portuguese, Italian, Russian) without altering AI response language.</span></li>
-                <li><span class="spec-check">✓</span><span><strong>Remote Access (<code>/mobile</code> ready · Native App Coming Soon)</strong>: Enable LAN or Tailscale remote listening under Settings → Remote and pair via a 5-minute 6-digit code or QR to monitor sessions, approve tools, or trigger emergency stop from any phone browser. Native iOS &amp; Android apps are currently in polish.</span></li>
+                <li><span class="spec-check">✓</span><span><strong>Pure-Go Native Mobile (iOS / iPhone Duo / iPadOS / Android)</strong>: Powered by <code>packages/client</code> for seamless LAN/Tailscale ↔ Personal Cloud Node failover, low-latency remote desktop (trackpad, shortcuts, window/display switch, clipboard, emergency stop), <strong>iPhone Duo</strong> fold continuity &amp; 45°–120° Flex-Mode, <strong>iPadOS</strong> 3-column split/keyboard/mouse/multi-window, Voice ASR/Live, Share Sheet, AES-256-GCM offline reading, Home Screen Widgets, and App Store <code>PrivacyInfo.xcprivacy</code> compliance.</span></li>
+                <li><span class="spec-check">✓</span><span><strong>Flagship Terminal CLI (<code>apps/cli</code> · Pure-Go Bubble Tea)</strong>: Sub-second local attach via <code>0600</code> <code>runtime.token</code>, 60fps streaming TUI, <code>@</code> file/role refs, inline Diff annotations, <code>--worktree</code> sandboxes, <code>reeve run --json --cloud</code> headless CI, <code>attach</code>, <code>sync</code>, <code>schedule</code>, <code>node</code>, and SHA-256 verified <code>reeve upgrade</code>.</span></li>
+                <li><span class="spec-check">✓</span><span><strong>Personal Cloud Agent Node, E2EE Sync &amp; Aide Connectors</strong>: Deploy in 3 minutes via <code>reeve node init &amp;&amp; reeve node up</code> or Docker (with Fly.io / K8s / Render managed probes, quotas &amp; idle sleep/wake); PBKDF2 + AES-256-GCM layered sync enforces triple-layer <code>local_only</code> isolation; includes Deferred Offline Queue, APNs/FCM Push Relay, and signed inbound webhooks (<code>/api/webhooks/aide/{connectorId}</code>) for Email, ICS Calendar, RSS, Feishu, Slack, Telegram &amp; GitHub CI.</span></li>
+                <li><span class="spec-check">✓</span><span><strong>Design Studio WCAG 2.1 Audit &amp; LoopForge Hybrid Execution</strong>: Automated WCAG 2.1 contrast/typography/multi-viewport audit (<code>POST /design/audit</code>), per-node Local/Cloud hybrid LoopForge execution with zero-side-effect Dry-Run debugging, and full-workspace embedded Global Settings (<code>⌘,</code>) keeping the left Activity Rail accessible.</span></li>
+                <li><span class="spec-check">✓</span><span><strong>11-Language Instant Hot-Switch</strong>: Switch instantaneously without restart across System Auto + 11 languages without altering AI response language.</span></li>
               </ul>
+
+              <div class="doc-code-card">
+                <div class="doc-code-head">
+                  <span>Flagship CLI, Cloud Node &amp; Sync Quick Reference</span>
+                  <button type="button" class="copy-mini-btn" data-copy-target="docCloudCliCmdEn" data-i18n="common.copy">Копировать</button>
+                </div>
+                <pre id="docCloudCliCmdEn">reeve                                     # Launch 60fps flagship TUI (instant local attach)
+reeve run "fix failing CI" --json --cloud # Headless CI mode (--worktree / --node supported)
+reeve node init &amp;&amp; reeve node up          # 3-minute Personal Cloud Agent Node setup
+reeve sync status &amp;&amp; reeve sync now       # Inspect E2EE sync watermarks, local_only &amp; conflicts
+reeve schedule list                       # Manage Cloud Cron &amp; webhook jobs</pre>
+              </div>
             </div>
           </section>
 
@@ -417,8 +444,8 @@ reeve plugin reload my-plugin                     # Force-sync source and reload
   "downloadUrl": "https://github.com/your-github-handle/reeve-my-awesome-plugin/archive/refs/tags/v1.0.0.tar.gz",
   "sha256": "&lt;64-char-sha256&gt;",
   "kind": "worker",
-  "reeveVersion": "&gt;=0.1.031",
-  "updatedAt": "2026-12-01"
+  "reeveVersion": "&gt;=0.1.050",
+  "updatedAt": "2026-12-06"
 }</pre>
               </div>
               <div class="doc-code-card">
@@ -435,7 +462,7 @@ reeve plugin reload my-plugin                     # Force-sync source and reload
               <h3>Four Golden Rules &amp; Runtime Contract</h3>
               <ul class="spec-list">
                 <li><span class="spec-check">01</span><span><strong>Never pollute <code>stdout</code>; use <code>ctx.effect</code> for cleanup</strong>: Workers speak strict single-line JSON-Line over <code>stdin/stdout</code>—never call <code>console.log</code> (write diagnostics to <code>console.error</code> so they enter the redacted log ring). Register timers or connections via <code>ctx.effect</code> / <code>ctx.onDispose</code> for guaranteed LIFO teardown on stop, reload, or failed activation.</span></li>
-                <li><span class="spec-check">02</span><span><strong>Zero-dep official built-ins; verified external repo distribution</strong>: All 85 official plugins stay zero-<code>node_modules</code> offline (20 MB cap). Community and team plugins can be distributed from external GitHub repositories or self-hosted <code>registry.json</code> feeds with permission risk approval and <code>SHA-256</code> integrity verification.</span></li>
+                <li><span class="spec-check">02</span><span><strong>Zero-dep official built-ins with OS sandbox enforcement</strong>: All 86 official plugins stay zero-<code>node_modules</code> offline (20 MB cap); every Worker runs inside an OS-level sandbox bound to declared permissions, and external repos pass permission approval cards with <code>SHA-256</code> anti-TOCTOU locks.</span></li>
                 <li><span class="spec-check">03</span><span><strong>Declarative security, auth, config &amp; dependencies</strong>: Mark pure-query tools <code>"readOnly": true</code>; declare <code>manifest.auth</code> for unified OAuth 2.0 PKCE / CLI session / encrypted vault integration; use <code>configSchema</code> for native settings forms and <code>manifest.dependencies</code> for SemVer checks, cycle rejection (<code>409</code>), and reverse <code>DependedBy</code> warnings.</span></li>
                 <li><span class="spec-check">04</span><span><strong>Path boundary, redaction &amp; static media safety</strong>: Confine file I/O inside <code>context.project.rootPath</code> with symlink guards, set <code>redirect: 'error'</code> on authenticated requests, and ship zero-exec static metadata: up to 8 BCP-47 <code>locale/*.json</code> files, <code>docs/DETAIL.md</code> (≤128 KiB), and ≤4 <code>previews</code> (sanitized SVG + ≤4096×4096 bitmap guard).</span></li>
               </ul>
@@ -459,7 +486,7 @@ reeve plugin reload my-plugin                     # Force-sync source and reload
                 <a href="https://github.com/MokitaStark/reeve-releases/blob/main/update.pub" target="_blank" rel="noopener noreferrer" style="color:var(--accent); text-decoration:underline;">MokitaStark/reeve-releases/update.pub</a>.
               </p>
               <p>
-                The built-in updater (Settings → App Updates) fetches static signed assets directly to avoid GitHub API rate limits, supports Stable and Beta delta channels, and automatically hot-backs up your local SQLite database before swapping binaries.
+                The built-in updater (Settings → App Updates) supports <strong>Auto / GitHub / Gitee</strong> three-way mirror switching (automatically falling back to Gitee after 12s when GitHub is unreachable), fetches static signed assets to avoid API rate limits, and hot-backs up your local SQLite database before swapping binaries. The flagship CLI ships <code>reeve upgrade</code> with mandatory <code>checksums.txt</code> SHA-256 verification and atomic rollback.
               </p>
             </div>
           </section>
@@ -491,7 +518,7 @@ reeve plugin reload my-plugin                     # Force-sync source and reload
     </div>
   </footer>
 
-  <script src="/locales/ru.js?v=20261202-3"></script>
-  <script src="/app.js?v=20261202-3"></script>
+  <script src="/locales/ru.js?v=20261206-1"></script>
+  <script src="/app.js?v=20261206-1"></script>
 </body>
 </html>

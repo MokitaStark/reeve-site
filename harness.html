@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Agent Harness Architecture — Reeve</title>
-  <meta name="description" content="Explore Reeve's four-layer production Agent Harness: OS-level execution sandboxes (Seatbelt / bwrap + Landlock), concurrent Git Worktrees, lazy tool loading with LSP &amp; AST-Grep, 11 lifecycle Hooks, bidirectional MCP, and reeve eval." />
+  <meta name="description" content="Explore Reeve's four-layer production Agent Harness and eight pillars: cross-platform OS sandboxes for commands &amp; worker plugins, Local × Cloud dual-runtime, PBKDF2 + AES-256-GCM E2EE sync, deferred queues, LSP/AST-Grep, 11 lifecycle Hooks, bidirectional MCP, and reeve eval." />
   <link rel="canonical" href="https://usereeve.si/harness" />
   <link rel="alternate" hreflang="en" href="https://usereeve.si/harness" />
   <link rel="alternate" hreflang="zh-Hans" href="https://usereeve.si/zh/harness" />
@@ -22,15 +22,15 @@
   <meta property="og:site_name" content="Reeve" />
   <meta property="og:url" content="https://usereeve.si/harness" />
   <meta property="og:title" content="Agent Harness Architecture — Reeve" />
-  <meta property="og:description" content="Explore Reeve's four-layer production Agent Harness: OS-level execution sandboxes (Seatbelt / bwrap + Landlock), concurrent Git Worktrees, lazy tool loading with LSP &amp; AST-Grep, 11 lifecycle Hooks, bidirectional MCP, and reeve eval." />
+  <meta property="og:description" content="Explore Reeve's four-layer production Agent Harness and eight pillars: cross-platform OS sandboxes for commands &amp; worker plugins, Local × Cloud dual-runtime, PBKDF2 + AES-256-GCM E2EE sync, deferred queues, LSP/AST-Grep, 11 lifecycle Hooks, bidirectional MCP, and reeve eval." />
   <meta property="og:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Agent Harness Architecture — Reeve" />
-  <meta name="twitter:description" content="Explore Reeve's four-layer production Agent Harness: OS-level execution sandboxes (Seatbelt / bwrap + Landlock), concurrent Git Worktrees, lazy tool loading with LSP &amp; AST-Grep, 11 lifecycle Hooks, bidirectional MCP, and reeve eval." />
+  <meta name="twitter:description" content="Explore Reeve's four-layer production Agent Harness and eight pillars: cross-platform OS sandboxes for commands &amp; worker plugins, Local × Cloud dual-runtime, PBKDF2 + AES-256-GCM E2EE sync, deferred queues, LSP/AST-Grep, 11 lifecycle Hooks, bidirectional MCP, and reeve eval." />
   <meta name="twitter:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261202-3" />
+  <link rel="stylesheet" href="/styles.css?v=20261206-1" />
 </head>
 <body data-page="harness">
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -45,7 +45,7 @@
           <img class="brand-icon brand-mark-dark" src="/assets/reeve-mark-dark.png" alt="Reeve" width="24" height="24" />
           <img class="brand-icon brand-mark-light" src="/assets/reeve-mark-light.png" alt="Reeve" width="24" height="24" />
           <span>Reeve</span>
-          <span class="version-chip">v0.1.030</span>
+          <span class="version-chip">v0.1.050</span>
         </a>
 
         <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
@@ -84,7 +84,7 @@
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <a class="btn btn-primary btn-sm" href="/download" data-i18n="nav.cta">Download v0.1.031</a>
+          <a class="btn btn-primary btn-sm" href="/download" data-i18n="nav.cta">Download v0.1.050</a>
           <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
@@ -103,7 +103,7 @@
             <span class="hero-title-main" data-i18n="har.title1">Project-scoped</span>
             <span class="hero-title-muted" data-i18n="har.title2">Production Multi-Agent Harness.</span>
           </h1>
-          <p class="subpage-desc" data-i18n="har.desc">Reeve runs the full execution plane locally inside a native Go daemon: model loops, OS sandboxes, Git Worktree isolation, context compression, approval gates, checkpoints, bidirectional MCP, W3C tracing, and deterministic evals.</p>
+          <p class="subpage-desc" data-i18n="har.desc">Reeve runs one unified Go execution plane both locally and on your Personal Cloud Node: model loops, command &amp; Worker plugin OS sandboxes, Git Worktree isolation, Local × Cloud layered E2EE sync, deferred queues, bidirectional MCP, W3C tracing, and deterministic evals—keeping every agent across all three clients bounded, auditable, and reversible.</p>
         </div>
       </div>
     </section>
@@ -129,9 +129,10 @@
                 </div>
                 <div class="layer-pills">
                   <span class="layer-pill"><strong>Go/MyGo Native Desktop</strong> (Liquid Glass)</span>
-                  <span class="layer-pill"><strong>REST + SSE Stream Batching</strong></span>
+                  <span class="layer-pill"><strong>Pure-Go Native Mobile</strong> (iPhone / Duo / iPadOS / Android)</span>
+                  <span class="layer-pill"><strong>Flagship CLI</strong> (Bubble Tea TUI + Headless CI)</span>
+                  <span class="layer-pill"><strong>Shared Go SDK</strong> (<code>packages/client</code> · REST/SSE/WS)</span>
                   <span class="layer-pill"><strong>Exposed MCP Server</strong> (18 Tools)</span>
-                  <span class="layer-pill"><strong>/mobile Remote Console</strong> (LAN / Tailscale)</span>
                 </div>
               </div>
 
@@ -141,11 +142,11 @@
                   <span class="layer-name">Control Plane</span>
                 </div>
                 <div class="layer-pills">
-                  <span class="layer-pill"><strong>Project Boundary &amp; Role Model</strong></span>
-                  <span class="layer-pill"><strong>4-Column Task DAG State Machine</strong></span>
-                  <span class="layer-pill"><strong>Two-Tier Approval Gates</strong></span>
-                  <span class="layer-pill"><strong>Shared Blackboard (/board) &amp; Threads</strong></span>
-                  <span class="layer-pill"><strong>Auto Per-Turn Checkpoints (/checkpoints)</strong></span>
+                  <span class="layer-pill"><strong>Project Scope &amp; Capability Router</strong> (Local / Cloud / Hybrid)</span>
+                  <span class="layer-pill"><strong>Layered E2EE Bidirectional Sync</strong> (Triple <code>local_only</code> Guard)</span>
+                  <span class="layer-pill"><strong>Deferred Offline Queue &amp; APNs/FCM Push Relay</strong></span>
+                  <span class="layer-pill"><strong>4-Column Task DAG &amp; Two-Tier Approval Gates</strong></span>
+                  <span class="layer-pill"><strong>Shared Blackboard (/board) &amp; Auto Checkpoints</strong></span>
                 </div>
               </div>
 
@@ -155,13 +156,11 @@
                   <span class="layer-name">Execution Plane (Core Harness)</span>
                 </div>
                 <div class="layer-pills">
-                  <span class="layer-pill"><strong>Multi-Session Scheduler</strong> (workersWG)</span>
-                  <span class="layer-pill"><strong>Scoped R/W Lock</strong> (effectLock)</span>
-                  <span class="layer-pill"><strong>OS Sandbox</strong> (Seatbelt / bwrap+Landlock)</span>
-                  <span class="layer-pill"><strong>Git Worktree Parallel Isolation</strong></span>
-                  <span class="layer-pill"><strong>Async Background Ops</strong> (Ctrl+B)</span>
-                  <span class="layer-pill"><strong>Malformed Tool-Call Auto-Recovery</strong></span>
-                  <span class="layer-pill"><strong>W3C Span Tracing &amp; reeve eval</strong></span>
+                  <span class="layer-pill"><strong>Multi-Session Scheduler</strong> (workersWG + effectLock)</span>
+                  <span class="layer-pill"><strong>OS Command + Worker Plugin Sandbox</strong> (Seatbelt / bwrap+Landlock / Win Job)</span>
+                  <span class="layer-pill"><strong>Cloud Node Container Sandbox &amp; Managed Probes/Quotas</strong></span>
+                  <span class="layer-pill"><strong>Git Worktrees &amp; Verified Cloud Patch Handoff</strong></span>
+                  <span class="layer-pill"><strong>Async Background Ops (Ctrl+B) &amp; W3C Tracing / <code>reeve eval</code></strong></span>
                 </div>
               </div>
 
@@ -171,11 +170,11 @@
                   <span class="layer-name">Capability Plane</span>
                 </div>
                 <div class="layer-pills">
-                  <span class="layer-pill"><strong>Cloud Model APIs</strong> (Claude / OpenAI / Gemini / DeepSeek)</span>
-                  <span class="layer-pill"><strong>ACP Session Pool</strong> (6 Local Agent CLIs)</span>
-                  <span class="layer-pill"><strong>Production LSP + AST-Grep</strong></span>
-                  <span class="layer-pill"><strong>Browser Use (CDP) &amp; Computer Use</strong></span>
-                  <span class="layer-pill"><strong>11 Lifecycle Hooks &amp; <span data-plugin-count="total">85</span> Official Plugins</strong></span>
+                  <span class="layer-pill"><strong>Native Model Protocols</strong> (Claude / OpenAI Responses / Gemini / DeepSeek)</span>
+                  <span class="layer-pill"><strong>ACP Session Pool</strong> (20 Local Agent CLIs)</span>
+                  <span class="layer-pill"><strong>Production LSP + AST-Grep + Design WCAG 2.1 Audit</strong></span>
+                  <span class="layer-pill"><strong>Browser Use (CDP) &amp; Quasi-Realtime Computer Use Stream</strong></span>
+                  <span class="layer-pill"><strong>11 Lifecycle Hooks, Aide Connectors &amp; <span data-plugin-count="total">86</span> Official Plugins</strong></span>
                 </div>
               </div>
             </div>
@@ -194,8 +193,8 @@
               <span data-i18n="common.clickZoom">Expand ↗</span>
             </div>
             <div class="shot-stage" data-lightbox-group data-lightbox-caption="[ fig.01 ] OS Execution Sandbox & Two-Tier Tool Approval Settings" data-lightbox-caption-en="[ fig.01 ] OS Execution Sandbox & Two-Tier Tool Approval Settings">
-              <img class="shot-dark" src="/assets/shots/en/sandbox-settings-dark.webp?v=20261202-3" alt="Reeve OS sandbox and tool permissions UI screenshot (Dark)" loading="lazy" />
-              <img class="shot-light" src="/assets/shots/en/sandbox-settings-light.webp?v=20261202-3" alt="Reeve OS sandbox and tool permissions UI screenshot (Light)" loading="lazy" />
+              <img class="shot-dark" src="/assets/shots/en/sandbox-settings-dark.webp?v=20261206-1" alt="Reeve OS sandbox and tool permissions UI screenshot (Dark)" loading="lazy" />
+              <img class="shot-light" src="/assets/shots/en/sandbox-settings-light.webp?v=20261206-1" alt="Reeve OS sandbox and tool permissions UI screenshot (Light)" loading="lazy" />
             </div>
           </div>
 
@@ -209,8 +208,8 @@
               <span data-i18n="common.clickZoom">Expand ↗</span>
             </div>
             <div class="shot-stage" data-lightbox-group data-lightbox-caption="[ fig.02 ] Multi-Agent Parallel Topology & Step Replay Inspector" data-lightbox-caption-en="[ fig.02 ] Multi-Agent Parallel Topology & Step Replay Inspector">
-              <img class="shot-dark" src="/assets/shots/en/swarm-graph-dark.webp?v=20261202-3" alt="Reeve multi-agent collaboration topology replay screenshot (Dark)" loading="lazy" />
-              <img class="shot-light" src="/assets/shots/en/swarm-graph-light.webp?v=20261202-3" alt="Reeve multi-agent collaboration topology replay screenshot (Light)" loading="lazy" />
+              <img class="shot-dark" src="/assets/shots/en/swarm-graph-dark.webp?v=20261206-1" alt="Reeve multi-agent collaboration topology replay screenshot (Dark)" loading="lazy" />
+              <img class="shot-light" src="/assets/shots/en/swarm-graph-light.webp?v=20261206-1" alt="Reeve multi-agent collaboration topology replay screenshot (Light)" loading="lazy" />
             </div>
           </div>
         </div>
@@ -221,8 +220,8 @@
     <section class="section section-bordered">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">SIX PRODUCTION PILLARS</span>
-          <h2 class="section-title" data-i18n="har.pTitle">Six Production Harness Pillars</h2>
+          <span class="eyebrow">EIGHT PRODUCTION PILLARS</span>
+          <h2 class="section-title" data-i18n="har.pTitle">Eight Production Harness Pillars</h2>
           <p class="section-desc" data-i18n-html="har.pDesc">Wired end-to-end from backend runtime and local SQLite persistence to desktop UI, guarded by <code>-race</code> concurrency tests and deterministic regression gates.</p>
         </div>
 
@@ -233,17 +232,17 @@
             <div class="cell-kicker">01 · INTERNAL/SANDBOX</div>
             <h3 class="cell-title">Cross-Platform OS Sandboxes &amp; Defense in Depth</h3>
             <p class="cell-desc">
-              Wired across <code>run_command</code>, <code>code_exec</code>, and <code>/api/system/sandbox-capabilities</code> with <code>off</code>, <code>workspace_write</code>, and <code>read_only</code> tiers plus an independent <code>allowNetwork</code> toggle.
+              Wired across <code>run_command</code>, <code>code_exec</code>, <strong>Worker plugin subprocesses (<code>plugin_sandbox</code>)</strong>, and <code>/api/system/sandbox-capabilities</code> with <code>off</code>, <code>workspace_write</code>, and <code>read_only</code> tiers plus an independent <code>allowNetwork</code> toggle.
             </p>
             <div class="doc-table-wrap" style="margin:6px 0 0;">
               <table class="doc-table">
                 <thead>
-                  <tr><th>Platform</th><th>Kernel Isolation</th><th>Boundary Guards</th></tr>
+                  <tr><th scope="col">Platform</th><th scope="col">Kernel Isolation</th><th scope="col">Boundary Guards</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td><strong>macOS</strong></td><td>Dynamic Seatbelt profile</td><td>Blocks out-of-workspace writes &amp; inbound sockets</td></tr>
-                  <tr><td><strong>Linux</strong></td><td><code>bwrap</code> + zero-dep <code>Landlock</code></td><td>Kernel ABI detection &amp; live runtime probes</td></tr>
-                  <tr><td><strong>Windows</strong></td><td>Managed policy + process-tree cleanup</td><td>Symlink-escape &amp; SSRF metadata guards</td></tr>
+                  <tr><td><strong>macOS</strong></td><td>Dynamic Seatbelt profile</td><td>Blocks out-of-tree writes, unauthorized plugin net &amp; inbound sockets</td></tr>
+                  <tr><td><strong>Linux</strong></td><td><code>bwrap</code> + zero-dep <code>Landlock</code></td><td>ABI probes, <code>--unshare-net</code> Unix proxy bridge &amp; guards</td></tr>
+                  <tr><td><strong>Windows</strong></td><td>Job Object + Restricted Token</td><td>Process-tree teardown, Low Integrity &amp; SSRF guards</td></tr>
                 </tbody>
               </table>
             </div>
@@ -316,6 +315,32 @@
               <li><span class="spec-check">✓</span><span><strong>Single-source usage telemetry</strong>: Accurately tracks cloud tokens, prompt cache savings, tool compression ratios, and local ACP CLI quotas.</span></li>
             </ul>
           </article>
+
+          <article class="bento-cell span-6">
+            <div class="cell-kicker">07 · LOCAL × CLOUD &amp; E2EE SYNC</div>
+            <h3 class="cell-title">Dual-Runtime Capability Routing, E2EE Sync &amp; Managed Cloud Readiness</h3>
+            <p class="cell-desc">
+              Keeps your local SQLite (Schema v6) as the privacy source of truth while routing eligible tasks seamlessly to your 7×24 Personal Cloud Node.
+            </p>
+            <ul class="spec-list">
+              <li><span class="spec-check">✓</span><span><strong>Capability Router</strong>: Routes automatically by <code>local_only</code> / <code>cloud_capable</code> / <code>sandboxed_code</code> tags and host availability, with one-click per-chat target locks and audited Cloud Patch handoff.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Layered E2EE Sync (PBKDF2 + AES-256-GCM)</strong>: Incrementally syncs Aide spaces while enforcing a triple-layer <code>local_only</code> memory barrier (write, journal, pull); conflicts preserve both versions for manual resolution.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Deferred Queue &amp; Managed Hosting Controller</strong>: Offline mobile queueing with desktop wake approval, APNs/FCM Push Relay, plus non-waking <code>/healthz</code> &amp; <code>/readyz</code> probes, RPM/storage quotas, and idle sleep/sub-ms wake.</span></li>
+            </ul>
+          </article>
+
+          <article class="bento-cell span-6">
+            <div class="cell-kicker">08 · SHARED CORE &amp; TRI-CLIENT PROTOCOL</div>
+            <h3 class="cell-title">Shared Pure-Go Core, Flagship CLI &amp; Adaptive Native Mobile</h3>
+            <p class="cell-desc">
+              Desktop, Mobile, and Flagship CLI all share <code>packages/protocol</code>, <code>packages/client</code>, and <code>packages/ui</code>—eliminating shadow DTOs and client drift.
+            </p>
+            <ul class="spec-list">
+              <li><span class="spec-check">✓</span><span><strong>Unified <code>packages/client</code> SDK</strong>: Idempotent REST, resumable SSE, RFC 6455 WS backoff reconnects, and <code>EndpointResolver</code> multi-upstream failover.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Flagship CLI (<code>apps/cli</code>)</strong>: Bubble Tea 60fps TUI, <code>0600</code> <code>runtime.token</code> instant local attach, inline diff annotations, <code>reeve run --json --cloud</code> headless CI, and SHA-256 verified <code>reeve upgrade</code>.</span></li>
+              <li><span class="spec-check">✓</span><span><strong>Pure-Go Mobile (<code>apps/mobile-native</code>)</strong>: Quasi-realtime remote desktop stream, iPhone Duo fold continuity &amp; Flex-Mode, iPadOS split/keyboard/mouse/multi-window, encrypted offline cache, Share Sheet, and Home Screen Widgets.</span></li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
@@ -326,7 +351,7 @@
         <div class="portal-grid reveal">
           <a href="/plugins" class="portal-card">
             <span class="eyebrow" style="margin-bottom:4px;">NEXT · EXTENSIONS</span>
-            <h3 class="cell-title" data-i18n="har.n1Title">Browse 85 official extensions &amp; 7 native slots</h3>
+            <h3 class="cell-title" data-i18n="har.n1Title">Browse 86 official extensions &amp; 7 native slots</h3>
             <p class="cell-desc" data-i18n="har.n1Desc">See how Reeve mounts infrastructure tools and themes natively with zero WebView overhead.</p>
             <span class="portal-link" data-i18n="har.n1Link">Explore Plugins →</span>
           </a>
@@ -364,7 +389,7 @@
     </div>
   </footer>
 
-  <script src="/locales/en.js?v=20261202-3"></script>
-  <script src="/app.js?v=20261202-3"></script>
+  <script src="/locales/en.js?v=20261206-1"></script>
+  <script src="/app.js?v=20261206-1"></script>
 </body>
 </html>

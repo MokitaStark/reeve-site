@@ -39,7 +39,7 @@
   }
 
   const bundledPlugins = Array.isArray(window.REEVE_OFFICIAL_PLUGINS) ? window.REEVE_OFFICIAL_PLUGINS : [];
-  const bundledTotal = bundledPlugins.length || 85;
+  const bundledTotal = bundledPlugins.length || 86;
   const bundledThemes = bundledPlugins.length ? bundledPlugins.filter((p) => p.kind === "theme").length : 6;
   const bundledTools = Math.max(0, bundledTotal - bundledThemes);
 
@@ -47,7 +47,7 @@
   const cachedRegistry = readSessionCache("reeve-live-registry-v1");
 
   const liveState = {
-    version: (cachedRelease && cachedRelease.version) || "0.1.031",
+    version: (cachedRelease && cachedRelease.version) || "0.1.050",
     pluginTotal: (cachedRegistry && cachedRegistry.total) || bundledTotal,
     pluginTools: (cachedRegistry && cachedRegistry.tools) || bundledTools,
     pluginThemes: (cachedRegistry && cachedRegistry.themes) || bundledThemes
@@ -59,10 +59,12 @@
 
   const CLI_COMMANDS = {
     unix: "curl -fsSL https://github.com/MokitaStark/reeve-releases/releases/latest/download/install.sh | sh",
+    "unix-gitee": "curl -fsSL https://gitee.com/mokitaCheng/reeve-releases/raw/main/install.sh | REEVE_SOURCE=gitee sh",
     "unix-deps": "curl -fsSL https://github.com/MokitaStark/reeve-releases/releases/latest/download/install.sh | sh -s -- --install-deps",
     "unix-check": "curl -fsSL https://github.com/MokitaStark/reeve-releases/releases/latest/download/install.sh | sh -s -- --check-only",
     "unix-uninstall": "curl -fsSL https://github.com/MokitaStark/reeve-releases/releases/latest/download/install.sh | sh -s -- --uninstall",
-    windows: "irm https://github.com/MokitaStark/reeve-releases/releases/latest/download/install.ps1 | iex"
+    windows: "irm https://github.com/MokitaStark/reeve-releases/releases/latest/download/install.ps1 | iex",
+    "windows-gitee": '$env:REEVE_SOURCE="gitee"; irm https://gitee.com/mokitaCheng/reeve-releases/raw/main/install.ps1 | iex'
   };
 
   const LOCALE = window.REEVE_LOCALE || null;
@@ -1368,19 +1370,42 @@
   // --------------------------------------------------------------------------
   // 4. Download Page CLI Tabs & Unified Copy
   // --------------------------------------------------------------------------
-  const cliTabs = document.querySelectorAll("[data-cli-os]");
+  const cliTabs = Array.from(document.querySelectorAll("[data-cli-os]"));
   const cliCode = document.getElementById("cliInstallCode");
   if (cliTabs.length && cliCode) {
-    cliTabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const key = tab.getAttribute("data-cli-os");
-        cliTabs.forEach((tb) => tb.classList.toggle("active", tb === tab));
-        if (CLI_COMMANDS[key]) cliCode.textContent = CLI_COMMANDS[key];
+    const activateCliTab = (tab, moveFocus = false) => {
+      const key = tab.getAttribute("data-cli-os");
+      cliTabs.forEach((tb) => {
+        const selected = tb === tab;
+        tb.classList.toggle("active", selected);
+        tb.setAttribute("aria-selected", selected ? "true" : "false");
+        tb.setAttribute("tabindex", selected ? "0" : "-1");
+      });
+      if (CLI_COMMANDS[key]) cliCode.textContent = CLI_COMMANDS[key];
+      if (moveFocus) tab.focus();
+    };
+    cliTabs.forEach((tab, idx) => {
+      tab.setAttribute("tabindex", tab.classList.contains("active") ? "0" : "-1");
+      tab.addEventListener("click", () => activateCliTab(tab, false));
+      tab.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          activateCliTab(cliTabs[(idx + 1) % cliTabs.length], true);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          activateCliTab(cliTabs[(idx - 1 + cliTabs.length) % cliTabs.length], true);
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          activateCliTab(cliTabs[0], true);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          activateCliTab(cliTabs[cliTabs.length - 1], true);
+        }
       });
     });
     if (detectedPlatform === "win-x64") {
       const winTab = document.querySelector('[data-cli-os="windows"]');
-      if (winTab) winTab.click();
+      if (winTab) activateCliTab(winTab, false);
     }
   }
 
@@ -1541,7 +1566,8 @@
         { date: "2026-11-28T15:52:11Z", version: "0.1.025", login: "MokitaStark", message: "sync v0.1.025" },
         { date: "2026-11-30T05:10:49Z", version: "0.1.027", login: "MokitaStark", message: "sync v0.1.027" },
         { date: "2026-11-30T12:17:17Z", version: "0.1.028", login: "MokitaStark", message: "sync v0.1.028" },
-        { date: "2026-12-01T05:02:03Z", version: "0.1.030", login: "MokitaStark", message: "sync v0.1.030" }
+        { date: "2026-12-01T05:02:03Z", version: "0.1.030", login: "MokitaStark", message: "sync v0.1.030" },
+        { date: "2026-12-06T13:40:47Z", version: "0.1.050", login: "MokitaStark", message: "sync v0.1.050 (86 official plugins incl. aide-connectors)" }
       ]
     };
 
@@ -1968,7 +1994,7 @@
         const tms = Date.parse(tlArr[i].date || "") || 0;
         if (tms <= ts && tlArr[i].version) ver = tlArr[i].version;
       }
-      return ver || liveState.version || "0.1.030";
+      return ver || liveState.version || "0.1.050";
     }
 
     function getInterpolatedDateMs(norm) {

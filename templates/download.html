@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>下载与版本发布 — Reeve</title>
-  <meta name="description" content="下载 Reeve v0.1.030 官方 Ed25519 签名桌面客户端（macOS Apple Silicon、Windows x64/ARM64、Linux x86_64），获取一键验签安装脚本与近期版本更新日志。" />
+  <meta name="description" content="下载 Reeve v0.1.050 官方 Ed25519 签名桌面客户端（macOS Apple Silicon、Windows x64/ARM64、Linux x86_64）、旗舰 CLI（Homebrew / Scoop / Winget）与个人 Cloud Node，支持 GitHub 与 Gitee 双源一键验签安装。" />
   <link rel="canonical" href="https://usereeve.si/download.html" />
   <link rel="icon" type="image/png" href="./assets/favicon.png" />
   <link rel="stylesheet" href="./styles.css?v=20261201-5" />
@@ -22,7 +22,7 @@
           <img class="brand-icon brand-mark-dark" src="./assets/reeve-mark-dark.png" alt="Reeve" width="24" height="24" />
           <img class="brand-icon brand-mark-light" src="./assets/reeve-mark-light.png" alt="Reeve" width="24" height="24" />
           <span>Reeve</span>
-          <span class="version-chip">v0.1.030</span>
+          <span class="version-chip">v0.1.050</span>
         </a>
 
         <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
@@ -43,7 +43,7 @@
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <a class="btn btn-primary btn-sm" href="#installers" data-reeve-version>v0.1.030</a>
+          <a class="btn btn-primary btn-sm" href="#installers" data-reeve-version>v0.1.050</a>
           <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
@@ -56,13 +56,13 @@
     <section class="subpage-hero">
       <div class="container">
         <div class="subpage-hero-inner">
-          <span class="eyebrow">DOWNLOAD · DESKTOP <span data-reeve-version>v0.1.030</span></span>
+          <span class="eyebrow">DOWNLOAD · DESKTOP · CLI · CLOUD NODE · <span data-reeve-version>v0.1.050</span></span>
           <h1 class="subpage-title">
-            <span class="hero-title-main" data-i18n="dl.title1">下载 Reeve 桌面工作台，</span><br />
-            <span class="hero-title-muted" data-i18n="dl.title2">零依赖、Ed25519 验签即用。</span>
+            <span class="hero-title-main" data-i18n="dl.title1">下载 Reeve 全端套件，</span><br />
+            <span class="hero-title-muted" data-i18n="dl.title2">零依赖、双源镜像与 Ed25519 验签即用。</span>
           </h1>
           <p class="subpage-desc" data-i18n="dl.desc">
-            安装包已完整内置原生 Go 后台守护引擎、Production Agent Harness 与本地 SQLite 数据库。支持 macOS（Apple Silicon）、Windows（x64 / ARM64）与 Linux（x86_64）。
+            桌面安装包完整内置原生 Go 后台、Production Agent Harness、旗舰 CLI 与 86 款官方插件。支持 macOS（Apple Silicon）、Windows（x64 / ARM64）、Linux（x86_64），并提供 GitHub / Gitee 双源自动回退、独立 CLI 包管理器与个人 Cloud Node Docker 镜像。
           </p>
         </div>
       </div>
@@ -82,22 +82,24 @@
 
             <div class="install-cli-panel">
               <div class="install-cli-tabs">
-                <div class="cli-tab-group" role="tablist" aria-label="CLI Options">
-                  <button class="cli-tab active" type="button" data-cli-os="unix">macOS / Linux</button>
-                  <button class="cli-tab" type="button" data-cli-os="unix-deps" data-i18n="dl.tDeps">自动补齐依赖</button>
-                  <button class="cli-tab" type="button" data-cli-os="unix-check" data-i18n="dl.tCheck">仅环境诊断</button>
-                  <button class="cli-tab" type="button" data-cli-os="unix-uninstall" data-i18n="dl.tUninst">卸载 (保留数据)</button>
-                  <button class="cli-tab" type="button" data-cli-os="windows">Windows PowerShell</button>
+                <div class="cli-tab-group" role="tablist" aria-label="Install Command Options">
+                  <button class="cli-tab active" type="button" role="tab" aria-selected="true" data-cli-os="unix">macOS / Linux</button>
+                  <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli-os="unix-gitee" data-i18n="dl.tGiteeUnix">Gitee 镜像 (Unix)</button>
+                  <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli-os="windows">Windows PowerShell</button>
+                  <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli-os="windows-gitee" data-i18n="dl.tGiteeWin">Gitee 镜像 (Win)</button>
+                  <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli-os="unix-deps" data-i18n="dl.tDeps">自动补齐依赖</button>
+                  <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli-os="unix-check" data-i18n="dl.tCheck">仅环境诊断</button>
+                  <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli-os="unix-uninstall" data-i18n="dl.tUninst">卸载 (保留数据)</button>
                 </div>
                 <button class="copy-mini-btn" type="button" data-copy-target="cliInstallCode" data-i18n="common.copy">复制</button>
               </div>
-              <div class="cli-body">
+              <div class="cli-body" role="tabpanel">
                 <code id="cliInstallCode">curl -fsSL https://github.com/MokitaStark/reeve-releases/releases/latest/download/install.sh | sh</code>
               </div>
             </div>
 
             <div style="text-align:center; margin:36px 0 18px;">
-              <h2 class="section-title" style="font-size:24px;" data-i18n="dl.m2Title">方式二：直接下载官方签名安装包（v0.1.030）</h2>
+              <h2 class="section-title" style="font-size:24px;" data-i18n="dl.m2Title">方式二：直接下载官方签名安装包（v0.1.050）</h2>
             </div>
 
             <div class="platform-grid">
@@ -108,9 +110,9 @@
                     <span class="tag tag-blue">Apple Silicon</span>
                   </div>
                   <div class="platform-arch">arm64 (M1–M4) · macOS 12+</div>
-                  <div class="platform-file" style="margin-top:8px;" data-download-file="mac">reeve-0.1.030-arm64.dmg</div>
+                  <div class="platform-file" style="margin-top:8px;" data-download-file="mac">reeve-0.1.050-arm64.dmg</div>
                 </div>
-                <a class="btn btn-primary btn-sm" data-download-link="mac" href="https://github.com/MokitaStark/reeve-releases/releases/download/desktop-v0.1.030/reeve-0.1.030-arm64.dmg" data-i18n="dl.btnDmg">下载 .dmg 安装包</a>
+                <a class="btn btn-primary btn-sm" data-download-link="mac" href="https://github.com/MokitaStark/reeve-releases/releases/download/desktop-v0.1.050/reeve-0.1.050-arm64.dmg" data-i18n="dl.btnDmg">下载 .dmg 安装包</a>
               </div>
 
               <div class="platform-card" data-platform-card="win-x64">
@@ -120,9 +122,9 @@
                     <span class="tag">amd64</span>
                   </div>
                   <div class="platform-arch">Windows 10 / 11 Installer</div>
-                  <div class="platform-file" style="margin-top:8px;" data-download-file="win-x64">reeve-setup-0.1.030-amd64.exe</div>
+                  <div class="platform-file" style="margin-top:8px;" data-download-file="win-x64">reeve-setup-0.1.050-amd64.exe</div>
                 </div>
-                <a class="btn btn-secondary btn-sm" data-download-link="win-x64" href="https://github.com/MokitaStark/reeve-releases/releases/download/desktop-v0.1.030/reeve-setup-0.1.030-amd64.exe" data-i18n="dl.btnWinX64">下载 x64 .exe</a>
+                <a class="btn btn-secondary btn-sm" data-download-link="win-x64" href="https://github.com/MokitaStark/reeve-releases/releases/download/desktop-v0.1.050/reeve-setup-0.1.050-amd64.exe" data-i18n="dl.btnWinX64">下载 x64 .exe</a>
               </div>
 
               <div class="platform-card" data-platform-card="win-arm64">
@@ -132,9 +134,9 @@
                     <span class="tag">arm64</span>
                   </div>
                   <div class="platform-arch" data-i18n="dl.winArmSub">骁龙 / Surface 原生版</div>
-                  <div class="platform-file" style="margin-top:8px;" data-download-file="win-arm64">reeve-setup-0.1.030-arm64.exe</div>
+                  <div class="platform-file" style="margin-top:8px;" data-download-file="win-arm64">reeve-setup-0.1.050-arm64.exe</div>
                 </div>
-                <a class="btn btn-secondary btn-sm" data-download-link="win-arm64" href="https://github.com/MokitaStark/reeve-releases/releases/download/desktop-v0.1.030/reeve-setup-0.1.030-arm64.exe" data-i18n="dl.btnWinArm">下载 ARM64 .exe</a>
+                <a class="btn btn-secondary btn-sm" data-download-link="win-arm64" href="https://github.com/MokitaStark/reeve-releases/releases/download/desktop-v0.1.050/reeve-setup-0.1.050-arm64.exe" data-i18n="dl.btnWinArm">下载 ARM64 .exe</a>
               </div>
 
               <div class="platform-card" data-platform-card="linux">
@@ -144,17 +146,69 @@
                     <span class="tag">x86_64</span>
                   </div>
                   <div class="platform-arch">tar.gz · ~/.local/reeve.app</div>
-                  <div class="platform-file" style="margin-top:8px;" data-download-file="linux">reeve-0.1.030-linux-amd64.tar.gz</div>
+                  <div class="platform-file" style="margin-top:8px;" data-download-file="linux">reeve-0.1.050-linux-amd64.tar.gz</div>
                 </div>
-                <a class="btn btn-secondary btn-sm" data-download-link="linux" href="https://github.com/MokitaStark/reeve-releases/releases/download/desktop-v0.1.030/reeve-0.1.030-linux-amd64.tar.gz" data-i18n="dl.btnLinux">下载 .tar.gz</a>
+                <a class="btn btn-secondary btn-sm" data-download-link="linux" href="https://github.com/MokitaStark/reeve-releases/releases/download/desktop-v0.1.050/reeve-0.1.050-linux-amd64.tar.gz" data-i18n="dl.btnLinux">下载 .tar.gz</a>
               </div>
             </div>
 
+            <div style="text-align:center; margin:40px 0 18px;">
+              <h2 class="section-title" style="font-size:24px;" data-i18n="dl.m3Title">方式三：旗舰 CLI、个人 Cloud Node 与原生移动端</h2>
+              <p class="section-desc" style="font-size:14px; max-width:660px; margin:6px auto 0;" data-i18n="dl.m3Desc">
+                终端 Coding Agent 支持主流包管理器与 SHA-256 自更新；个人云节点支持 Docker / VPS 三分钟部署；移动端采用纯 Go 原生编译。
+              </p>
+            </div>
+
+            <div class="plugin-pillars-grid" style="margin-bottom:24px;">
+              <article class="platform-card">
+                <div>
+                  <div class="platform-top">
+                    <div class="platform-name" data-i18n="dl.cliCardTitle">旗舰 CLI（reeve）</div>
+                    <span class="tag tag-green">Brew · Scoop · Winget</span>
+                  </div>
+                  <p class="platform-arch" style="margin-top:8px; line-height:1.6;" data-i18n-html="dl.cliCardDesc">桌面端内置一键软链安装，或独立通过 Homebrew / Scoop / Winget 安装并使用 <code>reeve upgrade</code> 自更新。</p>
+                  <div class="platform-file" style="margin-top:10px;" id="cliBrewCmd">brew install MokitaStark/tap/reeve</div>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button class="btn btn-secondary btn-sm" type="button" data-copy-target="cliBrewCmd" data-i18n="common.copy">复制</button>
+                  <a class="btn btn-secondary btn-sm" href="./docs.html#aide-mobile" data-i18n="dl.cliCardBtn">CLI 指南 →</a>
+                </div>
+              </article>
+
+              <article class="platform-card">
+                <div>
+                  <div class="platform-top">
+                    <div class="platform-name" data-i18n="dl.nodeCardTitle">个人 Cloud Node</div>
+                    <span class="tag tag-amber">Docker · Fly · K8s</span>
+                  </div>
+                  <p class="platform-arch" style="margin-top:8px; line-height:1.6;" data-i18n-html="dl.nodeCardDesc">零 CGO 单二进制容器，默认启用 <code>workspace_write</code> 沙箱与 E2EE 分层同步，内置托管探针与配额。</p>
+                  <div class="platform-file" style="margin-top:10px;" id="cloudNodeCmd">reeve node init &amp;&amp; reeve node up</div>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button class="btn btn-secondary btn-sm" type="button" data-copy-target="cloudNodeCmd" data-i18n="common.copy">复制</button>
+                  <a class="btn btn-secondary btn-sm" href="./docs.html#aide-mobile" data-i18n="dl.nodeCardBtn">部署文档 →</a>
+                </div>
+              </article>
+
+              <article class="platform-card">
+                <div>
+                  <div class="platform-top">
+                    <div class="platform-name" data-i18n="dl.mobCardTitle">纯 Go 原生移动端</div>
+                    <span class="tag tag-blue">iOS · Duo · iPadOS</span>
+                  </div>
+                  <p class="platform-arch" style="margin-top:8px; line-height:1.6;" data-i18n-html="dl.mobCardDesc">支持 LAN/Tailscale 与 Cloud Node 双上游自动切换、准实时远程桌面操控、折叠屏悬停模式与桌面小组件，在桌面端按 <code>/mobile</code> 扫码配对。</p>
+                  <div class="platform-file" style="margin-top:10px;">dev.reeve.mobile · iOS / Android</div>
+                </div>
+                <a class="btn btn-secondary btn-sm" href="./docs.html#aide-mobile" data-i18n="dl.mobCardBtn">查看配对与全形态说明 →</a>
+              </article>
+            </div>
+
             <div class="trust-row">
-              <span data-i18n="dl.trust">全平台产物、增量差分包（.delta）与 SHA256SUMS 均经离线 Ed25519 私钥签名；应用内更新前自动备份本地数据库。</span>
+              <span data-i18n="dl.trust">全平台产物、增量差分包（.delta）与 SHA256SUMS 均经离线 Ed25519 私钥签名；支持自动 / GitHub / Gitee 三路更新源切换，升级前自动热备数据库。</span>
               <div class="trust-links">
                 <a href="https://github.com/MokitaStark/reeve-releases/blob/main/update.pub" target="_blank" rel="noopener noreferrer" data-i18n="dl.pubKey">Ed25519 公钥</a>
                 <a href="https://github.com/MokitaStark/reeve-releases/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">GitHub Releases</a>
+                <a href="https://gitee.com/mokitaCheng/reeve-releases/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl.giteeMirror">Gitee 国内镜像</a>
                 <a href="https://github.com/MokitaStark/reeve-releases/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" data-i18n="footer.changelog">完整更新日志</a>
               </div>
             </div>

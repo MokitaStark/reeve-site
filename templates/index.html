@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Reeve — 原生多智能体工程工作台与 Agent Harness</title>
-  <meta name="description" content="Reeve 是内置在 Go 原生桌面中的生产级 Multi-Agent Harness 与个人工作台。支持 /orchestrator、/swarm Git Worktree 沙箱并发、实时协作黑板、OS 级执行隔离、ACP 纳管本机 Agent CLI、LoopForge 2D 自动化画布与 85 款官方原生插件。" />
+  <meta name="description" content="Reeve 是跨桌面端、纯 Go 原生移动端与旗舰 CLI 的生产级 Multi-Agent Harness 与个人工作台。支持 Local × Cloud 双态执行、分层 E2EE 双向同步、/swarm Git Worktree 并发、OS 级命令与 Worker 插件强沙箱及 86 款官方扩展。" />
   <link rel="canonical" href="https://usereeve.si/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://usereeve.si/" />
   <meta property="og:title" content="Reeve — 原生多智能体工程工作台与 Agent Harness" />
-  <meta property="og:description" content="内置在 Go 原生桌面中的生产级 Multi-Agent Harness：OS 级沙箱、Git Worktree 并发、ACP CLI 混编、Design Board 与 85 款官方原生插件。" />
+  <meta property="og:description" content="跨原生桌面、纯 Go 移动端（iPhone Duo / iPadOS）与旗舰 CLI 的 Multi-Agent Harness：Personal Cloud Node、OS 级沙箱、Git Worktree 并发与 86 款官方扩展。" />
   <meta property="og:image" content="https://usereeve.si/assets/reeve-logo-dark.png" />
   <link rel="icon" type="image/png" href="./assets/favicon.png" />
   <link rel="stylesheet" href="./styles.css?v=20261201-5" />
@@ -27,7 +27,7 @@
           <img class="brand-icon brand-mark-dark" src="./assets/reeve-mark-dark.png" alt="Reeve" width="24" height="24" />
           <img class="brand-icon brand-mark-light" src="./assets/reeve-mark-light.png" alt="Reeve" width="24" height="24" />
           <span>Reeve</span>
-          <span class="version-chip">v0.1.030</span>
+          <span class="version-chip">v0.1.050</span>
         </a>
 
         <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
@@ -48,7 +48,7 @@
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <a class="btn btn-primary btn-sm" href="./download.html" data-i18n="nav.cta">下载 v0.1.030</a>
+          <a class="btn btn-primary btn-sm" href="./download.html" data-i18n="nav.cta">下载 v0.1.050</a>
           <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
@@ -64,7 +64,7 @@
         <div class="hero-header">
           <a href="./download.html" class="release-pill">
             <span class="release-pill-tag">NEW</span>
-            <span data-i18n="hero.badge">v0.1.030 · Design Board 多方案画板 · 85 款官方扩展 · Production Agent Harness</span>
+            <span data-i18n="hero.badge">v0.1.050 · 桌面 / 原生移动 / 旗舰 CLI 三端协同 · Personal Cloud Node · 86 款官方扩展</span>
             <span aria-hidden="true">→</span>
           </a>
 
@@ -74,11 +74,11 @@
           </h1>
 
           <p class="hero-subtitle" data-i18n="hero.subtitle">
-            不是简单的多模型聊天套壳，而是内置在 Go 原生桌面中的生产级 Agent Harness。在同一工作区编排云端模型与本机 Agent CLI，让多智能体在隔离 Git Worktree 与 OS 级沙箱中并行编码、共享黑板协作并安全交付。
+            不是简单的多模型聊天套壳，而是横跨原生桌面、纯 Go 移动端与旗舰 CLI 的生产级 Agent Harness。在同一工作区编排云端模型、本机 Agent CLI 与个人 Cloud Node，让多智能体在隔离 Git Worktree 与 OS 级沙箱中 7×24 并行协作并安全交付。
           </p>
 
           <div class="hero-cta-row">
-            <a id="heroPrimaryDownload" href="https://github.com/MokitaStark/reeve-releases/releases/download/desktop-v0.1.030/reeve-0.1.030-arm64.dmg" class="btn btn-primary">
+            <a id="heroPrimaryDownload" href="https://github.com/MokitaStark/reeve-releases/releases/download/desktop-v0.1.050/reeve-0.1.050-arm64.dmg" class="btn btn-primary">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span id="heroDownloadLabel" data-i18n="hero.downloadMac">下载 macOS (Apple Silicon)</span>
             </a>
@@ -93,10 +93,10 @@
           </div>
 
           <div class="hero-metrics">
-            <span><span class="dot"></span><span data-i18n="hero.m1">Go / MyGo 原生客户端（零 Electron）</span></span>
-            <span><span class="dot"></span><span data-i18n="hero.m2">实测帧构建 &lt; 1ms · 原生流畅交互</span></span>
-            <span><span class="dot"></span><span data-i18n="hero.m3">OS 级沙箱 + 每轮自动检查点</span></span>
-            <span><span class="dot"></span><span data-i18n="hero.m4">内嵌 SQLite · 零外部依赖</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m1">桌面 / 移动 / 旗舰 CLI 全栈纯 Go 原生</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m2">稳态帧构建 &lt; 1ms · 原生流畅交互</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m3">命令 + Worker 插件 OS 级强沙箱</span></span>
+            <span><span class="dot"></span><span data-i18n="hero.m4">Local-First SQLite + 可选 E2EE 个人云节点</span></span>
           </div>
         </div>
 
@@ -138,7 +138,7 @@
             <div class="shot-frame-bar">
               <div class="shot-fig-label">
                 <span class="shot-fig-code" id="heroFigCode">[ fig.01 · /swarm &amp; git-worktree ]</span>
-                <span data-i18n="hero.figMeta">Reeve Desktop v0.1.030 · Go/MyGo Native 2x Retina（随站点主题切换深/浅实机皮肤）</span>
+                <span data-i18n="hero.figMeta">Reeve Desktop v0.1.050 · Go/MyGo Native 2x Retina（随站点主题切换深/浅实机皮肤）</span>
               </div>
               <button type="button" id="heroShotZoom" class="shot-zoom-btn" data-i18n="common.zoom">放大原图 ↗</button>
             </div>
@@ -210,9 +210,9 @@
             <div class="spec-stat-sub" data-i18n="stat.s3Sub">双向 MCP · 含工作区补丁与原生 LSP</div>
           </div>
           <div class="spec-stat">
-            <div class="spec-stat-val" data-i18n="stat.s4Val">85 Built-in</div>
+            <div class="spec-stat-val" data-i18n="stat.s4Val">86 Built-in</div>
             <div class="spec-stat-label" data-i18n="stat.s4Label">官方内置插件与主题</div>
-            <div class="spec-stat-sub" data-i18n="stat.s4Sub">79 款官方工具与套件 + 6 套渐变主题</div>
+            <div class="spec-stat-sub" data-i18n="stat.s4Sub">80 款官方工具与连接器 + 6 套渐变主题</div>
           </div>
         </div>
       </div>
@@ -313,7 +313,7 @@
             </div>
             <div class="shot-card-body">
               <h3 data-i18n="bento.c2Title">OS 级执行沙箱与桌面伴侣形态</h3>
-              <p data-i18n-html="bento.c2Desc">macOS System Settings 风格居中毛玻璃弹窗，一键配置 <code>关闭 / 工作区可写 / 只读隔离</code> OS 沙箱、两级工具审批及菜单栏 / 灵动岛 / 伴宠球。</p>
+              <p data-i18n-html="bento.c2Desc">全工作区嵌入式全局设置页（保留左侧应用图标栏），一键配置 <code>关闭 / 工作区可写 / 只读隔离</code> 命令与 Worker 插件 OS 沙箱、两级审批及菜单栏 / 灵动岛 / 伴宠球。</p>
             </div>
           </article>
 
@@ -442,31 +442,62 @@
       </div>
     </section>
 
-    <!-- 03: Reeve Mobile Coming Soon (Restrained Teaser Banner) -->
+    <!-- 03: Three-Surface Ecosystem — Native Mobile, Flagship CLI & Personal Cloud Node -->
     <section class="section section-bordered" id="mobile-companion">
       <div class="container">
-        <div class="bezel-shell reveal">
-          <div style="padding:36px 34px; border-radius:calc(var(--r-xl) - 7px); background:var(--bg-surface); border:1px solid var(--hairline); display:flex; align-items:center; justify-content:space-between; gap:28px; flex-wrap:wrap;">
-            <div style="max-width:640px;">
-              <div class="section-kicker-row" style="margin-bottom:10px;">
-                <span class="section-index-pill">03</span>
-                <span>REEVE MOBILE · iOS &amp; ANDROID</span>
-                <span class="tag tag-amber" data-i18n="mob.badge">COMING SOON · 敬请期待</span>
-              </div>
-              <h2 class="section-title" style="font-size:clamp(1.45rem, 2.5vw, 1.95rem); margin-bottom:10px;" data-i18n="mob.title">移动端原生伴侣正在精雕细琢，敬请期待</h2>
-              <p class="section-desc" style="font-size:14.5px;" data-i18n-html="mob.desc">
-                我们正在深度打磨 iOS 与 Android 原生移动端客户端（支持局域网 mDNS 自动发现、远程审批与急停、桌面焦点同步与生物识别锁），打磨至与桌面端同等液态玻璃质感后正式发布。当前版本已支持在桌面端开启 <code>/mobile</code> 局域网与 Tailscale 轻量远程访问。
-              </p>
+        <div class="section-head reveal" style="display:flex; align-items:flex-end; justify-content:space-between; max-width:none; gap:24px; flex-wrap:wrap;">
+          <div style="max-width:740px;">
+            <div class="section-kicker-row">
+              <span class="section-index-pill">03</span>
+              <span>TRI-CLIENT × LOCAL &amp; CLOUD DUAL-RUNTIME</span>
+              <span class="tag tag-green" data-i18n="mob.badge">SHIPPED · M0–M4 全端就绪</span>
             </div>
+            <h2 class="section-title" data-i18n="mob.title">桌面端、纯 Go 移动端、旗舰 CLI 与个人云节点全栈闭环</h2>
+            <p class="section-desc" data-i18n-html="mob.desc">
+              一套共享 Go 协议底座（<code>packages/protocol</code> + <code>packages/client</code> + <code>packages/ui</code>）同时驱动三端原生客户端与 Local × Cloud 双态执行——合上电脑，手机与云端节点仍 7×24 延续你的 Aide 与工程交付。
+            </p>
+          </div>
+          <a href="./docs.html#aide-mobile" class="btn btn-secondary" data-i18n="mob.cta">查看三端与云节点手册 →</a>
+        </div>
 
-            <div style="display:flex; flex-direction:column; align-items:flex-start; gap:10px; min-width:220px;">
-              <div style="display:flex; flex-wrap:wrap; gap:6px;">
-                <span class="tag">iOS / Android Native</span>
-                <span class="tag">LAN Auto-Discovery</span>
-                <span class="tag">Remote Approval</span>
+        <div class="plugin-pillars-grid reveal">
+          <div class="bezel-shell">
+            <article class="eco-panel" style="height:100%;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <span class="mono" style="font-size:11px; color:var(--accent);">01 · PURE-GO NATIVE MOBILE</span>
+                <span class="tag tag-blue">iOS · Duo · iPadOS</span>
               </div>
-              <a href="./docs.html#aide-mobile" class="btn btn-secondary btn-sm" data-i18n="mob.cta">查看现有 /mobile 远程协同 →</a>
-            </div>
+              <h3 class="cell-title" style="font-size:17px;" data-i18n="mob.c1Title">纯 Go 原生移动端与准实时远程桌面</h3>
+              <p class="cell-desc" style="font-size:13.5px;" data-i18n-html="mob.c1Desc">
+                LAN / Tailscale 与个人 Cloud Node <strong>双上游无感切换</strong>；内置低延迟远程桌面操控（直触/虚拟触控板、快捷键条、多显示器与剪贴板同步、急停红线），全面适配 <strong>iPhone Duo 折叠屏</strong>（开合连续性与 45°–120° 悬停迷你笔记本）与 <strong>iPadOS 三栏分栏/外接键鼠/多窗</strong>，支持语音转写、Share Sheet 投喂、AES-256-GCM 离线阅读与桌面小组件。
+              </p>
+            </article>
+          </div>
+
+          <div class="bezel-shell">
+            <article class="eco-panel" style="height:100%;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <span class="mono" style="font-size:11px; color:var(--accent);">02 · FLAGSHIP CLI</span>
+                <span class="tag tag-green">Bubble Tea · Zero CGO</span>
+              </div>
+              <h3 class="cell-title" style="font-size:17px;" data-i18n-html="mob.c2Title">旗舰纯 Go 终端 Coding Agent（<code>reeve</code>）</h3>
+              <p class="cell-desc" style="font-size:13.5px;" data-i18n-html="mob.c2Desc">
+                通过 <code>0600</code> 权限 <code>runtime.token</code> 毫秒级免密附着本机桌面后台或直连云端节点：60fps 流式 TUI、<code>@</code> 文件/角色引用、键盘流内审批（<code>y/a/n/e</code>）、内联 Diff 行内批注返工、<code>--worktree</code> 沙箱与多 Agent 泳道；支持 <code>reeve run --json --cloud</code> 无头 CI、<code>attach</code>、<code>sync</code>、<code>schedule</code> 及 SHA-256 验签自更新 <code>reeve upgrade</code>（Homebrew / Scoop / Winget）。
+              </p>
+            </article>
+          </div>
+
+          <div class="bezel-shell">
+            <article class="eco-panel" style="height:100%;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <span class="mono" style="font-size:11px; color:var(--accent);">03 · PERSONAL CLOUD NODE</span>
+                <span class="tag tag-amber">E2EE · 7×24</span>
+              </div>
+              <h3 class="cell-title" style="font-size:17px;" data-i18n="mob.c3Title">个人 Cloud Agent Node、分层同步与连接器</h3>
+              <p class="cell-desc" style="font-size:13.5px;" data-i18n-html="mob.c3Desc">
+                Docker / VPS 三分钟一键部署（并预备 Fly.io / K8s / Render 托管探针、配额与休眠唤醒）；支持 PBKDF2 + AES-256-GCM <strong>分层双向 E2EE 同步</strong>（<code>local_only</code> 隐私记忆三重隔离绝不上云）、电脑关机时移动端排队执行<strong>离线指令队列</strong>、APNs/FCM 离线推送中继，以及邮件/日历 ICS/RSS/飞书/Slack/Telegram/GitHub 签名 Webhook 个人连接器。
+              </p>
+            </article>
           </div>
         </div>
       </div>
@@ -651,7 +682,7 @@ MCP Server (18 Tools): <span class="hl-green">workspace_search · apply_patch ·
               </tr>
               <tr>
                 <td data-i18n="cmp.r4k">模型与 CLI 协同</td>
-                <td class="col-reeve" data-i18n-html="cmp.r4v"><span class="cmp-check">✓</span>云端 API + ACP 纳管 6 大本机 CLI，支持 <code>plan → execute → test</code></td>
+                <td class="col-reeve" data-i18n-html="cmp.r4v"><span class="cmp-check">✓</span>云端原生协议 + ACP 纳管 20 款本机 CLI，支持 <code>plan → execute → test</code></td>
                 <td class="col-other" data-i18n="cmp.r4o">绑定单一供应商或割裂在多个终端窗口</td>
               </tr>
               <tr>
@@ -661,8 +692,13 @@ MCP Server (18 Tools): <span class="hl-green">workspace_search · apply_patch ·
               </tr>
               <tr>
                 <td data-i18n="cmp.r6k">插件界面扩展</td>
-                <td class="col-reeve" data-i18n-html="cmp.r6v"><span class="cmp-check">✓</span>7 大声明式原生插槽（零 WebView），85 款官方扩展 + <code>/create</code></td>
+                <td class="col-reeve" data-i18n-html="cmp.r6v"><span class="cmp-check">✓</span>7 大声明式原生插槽（零 WebView），86 款官方扩展 + Worker OS 沙箱 + <code>/create</code></td>
                 <td class="col-other" data-i18n="cmp.r6o">仅文本工具调用，或需维护独立前端工程</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp.r7k">多端与离机协同</td>
+                <td class="col-reeve" data-i18n-html="cmp.r7v"><span class="cmp-check">✓</span>原生桌面 + 纯 Go 移动（iPhone Duo / iPadOS / 准实时远控）+ 旗舰 CLI + E2EE 个人云节点</td>
+                <td class="col-other" data-i18n="cmp.r7o">仅限单台桌面，合盖离线即失联，终端与移动端割裂</td>
               </tr>
             </tbody>
           </table>
@@ -733,7 +769,7 @@ MCP Server (18 Tools): <span class="hl-green">workspace_search · apply_patch ·
             <span class="eyebrow" style="margin-bottom:4px;">PLUGINS &amp; SLOTS</span>
             <h3 class="cell-title" data-i18n="p1.title">原生插件生态与 7 大界面插槽</h3>
             <p class="cell-desc" data-i18n="p1.desc">
-              零 WebView、零 node_modules、进程隔离。浏览全部 85 款官方内置工具插件与主题（点击查看全部工具、插槽与权限详情），或用 /create 与官方 AI Skills 几分钟定制专属扩展。
+              零 WebView、OS 强沙箱、进程隔离。浏览全部 86 款官方内置工具插件与主题（含 Aide 个人连接器、23 款统一授权与 7 款声明式配置表单），或用 /create 四类型生成与官方 AI Skills 几分钟定制专属扩展。
             </p>
             <span class="portal-link" data-i18n="p1.link">进入插件生态专页 →</span>
           </a>

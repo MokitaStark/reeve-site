@@ -19,8 +19,8 @@ const TEMPLATES_DIR = path.join(ROOT, "templates");
 const LOCALES_DIR = path.join(ROOT, "locales");
 
 const SITE_ORIGIN = "https://usereeve.si";
-const ASSET_VER = "20261202-3";
-const DEFAULT_REEVE_VER = "0.1.031";
+const ASSET_VER = "20261206-1";
+const DEFAULT_REEVE_VER = "0.1.050";
 
 const LOCALE_ORDER = ["en", "zh", "zh-tw", "ja", "ko", "de", "fr", "es", "pt", "it", "ru"];
 
@@ -45,7 +45,7 @@ function loadWindowGlobal(relPath, globalKey) {
 }
 
 const PLUGINS = loadWindowGlobal("plugins-data.js", "REEVE_OFFICIAL_PLUGINS") || [];
-const PLUGIN_TOTAL = PLUGINS.length || 85;
+const PLUGIN_TOTAL = PLUGINS.length || 86;
 const PLUGIN_THEMES = PLUGINS.filter((p) => p && p.kind === "theme").length || 6;
 const PLUGIN_TOOLS = Math.max(0, PLUGIN_TOTAL - PLUGIN_THEMES);
 
@@ -301,9 +301,9 @@ function formatStaticContribDate(locale) {
       month: "short",
       day: "numeric",
       timeZone: "UTC"
-    }).format(new Date("2026-12-01T12:00:00Z"));
+    }).format(new Date("2026-12-06T12:00:00Z"));
   } catch {
-    return "2026-12-01";
+    return "2026-12-06";
   }
 }
 
